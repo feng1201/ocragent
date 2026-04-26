@@ -1,0 +1,73 @@
+# =====================================================================
+# builder_config.yaml
+# Main configuration for the dataset builder pipeline.
+# =====================================================================
+
+project:
+  name: "SemCom-Benchmark-v1"
+  version: "1.0.0"
+  seed: 42
+  base_dir: ".."           # relative to scripts/; resolved at runtime
+
+# -----------------------------------------------------------------------
+# Data source settings
+# -----------------------------------------------------------------------
+sources:
+
+  dailymail:
+    enabled: true
+    # Local tgz archive (no download needed)
+    local_tgz: "/root/DeepSeek-OCR/dataset/cnn/dailymail_stories.tgz"
+    # Random sample size (limited compute & API quota)
+    sample_size: 200
+    seed: 42
+    # Text length filter (words)
+    min_words: 80
+    max_words: 1200
+
+  arxiv:
+    enabled: true
+    # 4 categories relevant to the paper — 50 records each = 200 total
+    categories:
+      - "cs.IT"    # Information Theory  (core: channel, coding)
+      - "cs.NI"    # Networking and Internet Architecture
+      - "cs.CL"    # Computation and Language (tokenization, LLMs)
+      - "eess.SP"  # Signal Processing  (wireless systems)
+    max_per_category: 50
+    # Two-month window — deterministic snapshot
+    date_from: "2024-10-01"
+    date_to:   "2024-11-30"
+    # Text length filter (words)
+    min_words: 60
+    max_words: 400             # abstracts are short by nature
+
+# -----------------------------------------------------------------------
+# Output paths (relative to dataset_builder/)
+# -----------------------------------------------------------------------
+paths:
+  raw_dailymail: "data/raw/dailymail"
+  raw_arxiv:     "data/raw/arxiv_abstracts"
+  normalized:  "data/normalized"
+  annotated:   "data/annotated"
+  splits:      "data/splits"
+  subsets:     "data/subsets"
+  logs:        "logs"
+  reports:     "reports"
+
+# -----------------------------------------------------------------------
+# Normalization settings
+# -----------------------------------------------------------------------
+normalize:
+  tokenizer: "gpt2"          # tiktoken encoding name for token counting
+  text_field_arxiv: "abstract"
+
+# -----------------------------------------------------------------------
+# Cleaning settings
+# -----------------------------------------------------------------------
+clean:
+  remove_duplicates: true
+  min_word_count: 40
+  max_word_count: 1500
+  allowed_sources:
+    - "dailymail"
+    - "arxiv"

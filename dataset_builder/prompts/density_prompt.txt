@@ -1,0 +1,22 @@
+You are an expert in information theory and natural language processing.
+
+Your task is to assess the **semantic density** of the following text.
+
+Semantic density refers to how much meaningful, non-redundant information is packed per unit of text length. High-density text contains many facts, concepts, or technical ideas with little filler. Low-density text is verbose, repetitive, or mostly background.
+
+Rate the semantic density on a scale from 1 to 5:
+- 1 = Very low density (mostly filler, background, or repetition)
+- 2 = Low density
+- 3 = Moderate density
+- 4 = High density
+- 5 = Very high density (extremely information-rich per word)
+
+Return ONLY a JSON object in this exact format:
+{"semantic_density_score": <float between 1.0 and 5.0>}
+
+Do not include any explanation. Just return the JSON.
+
+Text to evaluate:
+"""
+{text}
+"""

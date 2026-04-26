@@ -1,0 +1,131 @@
+% \chapter{Results and Discussion}
+% The experimental evaluation, we present the validation of the Rejection Mechanism in the context of series task, which serves as the reliability foundation for our subsequent semantic communication framework. 
+
+% \section{Preliminary Validation: Trustworthy Sequence Task}
+% The effectiveness of the rejection-based approach was first established in our previous work accepted at ICASSP 2026. This study addressed the inherent uncertainty in sequence by allowing the model to "abstain" from making predictions when faced with unfamiliar or ambiguous data.
+
+% \section{Experimental Setup and Benchmarks}
+% % 我们使用三个广泛认可的基准数据集（ETT、天气和汇率）评估了双重拒绝机制。该框架与最先进的预测模型（即 TimeXer 和 iTransformer）集成，并采用 96 步的固定回溯窗口。我们将提出的方法与传统的拒绝基线方法进行了比较，包括蒙特卡罗 (MC) Dropout 和 K 近邻 (KNN) 方差估计。
+% We evaluated the dual rejection mechanism on three widely recognized time series benchmark datasets: ETT, Weather, and Exchange Rate. The framework was integrated with state-of-the-art forecasting models, namely TimeXer and iTransformer, using a fixed look-back window of 96 steps. Our proposed method was compared against traditional rejection baselines, including Monte-Carlo (MC) Dropout and K-Nearest Neighbors (KNN) variance estimation.
+
+% \section{Quantitative Analysis}
+% % 如表 1 所示，双重拒绝机制的整合始终降低了所有数据集和预测范围内的均方误差 ($MSE$)。
+% As shown in Table 1, the integration of the rejection mechanism consistently reduced the Mean Squared Error ($MSE$) across all datasets and forecasting horizons.
+
+% \begin{table}[t]
+%   \centering
+%   % \vspace{-30pt}
+%   \caption{Test MSE on four benchmarks using TimeXer and iTransformer with four rejection settings: no rejection (\textsc{Base}), KNN variance (\textsc{KNN}), MC-Dropout (\textsc{MC}), and our method (\textsc{Ours}). Lower values are better.}
+%   {\fontsize{12}{12}\selectfont
+%   % \hspace*{-0.5cm}
+%   % \setlength{\tabcolsep}{8pt}
+%   % \adjustbox{max size={0.47\textwidth}{\textheight}}{
+%     \begin{tabular}{c|c|cccc|cccc}
+%     \toprule
+%     \multicolumn{1}{c}{} &       & \multicolumn{4}{c|}{TimeXer}  & \multicolumn{4}{c}{iTransformer} \\
+%     \midrule
+%     Dataset && Base  & KNN   & MC    & Ours   & Base  & KNN   & MC    & Ours \\
+%     \midrule
+%     \multirow{4}[2]{*}{ETTh2} & 96    & 0.294  & 0.291  & 0.298  & 0.279  & 0.302  & 0.301  & 0.306  & 0.282  \\
+%           & 192   & 0.379  & 0.374  & 0.376  & 0.361  & 0.388  & 0.384  & 0.389  & 0.363  \\
+%           & 336   & 0.427  & 0.422  & 0.424  & 0.417  & 0.431  & 0.426  & 0.429  & 0.418  \\
+%           & 720   & 0.449  & 0.435  & 0.453  & 0.425  & 0.435  & 0.420  & 0.421  & 0.419  \\
+%     \midrule
+%     \multirow{4}[2]{*}{ETTm2} & 96    & 0.174  & 0.171  & 0.172  & 0.168  & 0.189  & 0.183  & 0.187  & 0.167  \\
+%           & 192   & 0.239  & 0.238  & 0.237  & 0.218  & 0.253  & 0.233  & 0.247  & 0.214  \\
+%           & 336   & 0.299  & 0.300  & 0.298  & 0.289  & 0.315  & 0.310  & 0.310  & 0.273  \\
+%           & 720   & 0.399  & 0.391  & 0.394  & 0.378  & 0.415  & 0.408  & 0.414  & 0.365  \\
+%     \midrule
+%     \multirow{4}[2]{*}{Exchange} & 96    & 0.087  & 0.084  & 0.092  & 0.084  & 0.094  & 0.090  & 0.096  & 0.089  \\
+%           & 192   & 0.183  & 0.160  & 0.187  & 0.174  & 0.187  & 0.177  & 0.187  & 0.176  \\
+%           & 336   & 0.343  & 0.338  & 0.292  & 0.335  & 0.337  & 0.336  & 0.339  & 0.327  \\
+%           & 720   & 0.875  & 0.871  & 0.875  & 0.862  & 0.865  & 0.865  & 0.879  & 0.862  \\
+%     \midrule
+%     \multirow{4}[2]{*}{Weather} & 96    & 0.169  & 0.163  & 0.172  & 0.160  & 0.192  & 0.180  & 0.192  & 0.177  \\
+%           & 192   & 0.216  & 0.214  & 0.219  & 0.212  & 0.240  & 0.231  & 0.239  & 0.230  \\
+%           & 336   & 0.270  & 0.259  & 0.274  & 0.259  & 0.292  & 0.283  & 0.291  & 0.283  \\
+%           & 720   & 0.347  & 0.342  & 0.349  & 0.330  & 0.367  & 0.362  & 0.365  & 0.352  \\
+%     \bottomrule
+%     \end{tabular}%
+%   \label{tab:addlabel}%
+%   }
+% \end{table}%
+% \section{Discussion of Significance}
+% % 结果表明，通过过滤掉低置信度的预测，该模型显著提高了整体可靠性。这种改进在长期预测中尤为显著，过滤掉不可靠的案例有效地抑制了误差累积。
+% The results demonstrate that by filtering out low-confidence predictions, the model significantly enhances its overall reliability. This improvement is particularly pronounced in long-range forecasts, where filtering unreliable cases effectively curbs error accumulation.
+
+
+
+% % 这些发现提供了强有力的经验证据，表明“拒绝选项”是管理序列数据不确定性的可行且有效的策略。在本论文中，这验证了将拒绝机制过渡到多智能体验证代理的可行性，该代理将在解码小说、新闻和学术论文传输过程中，在识别和拒绝“语义幻觉”方面发挥类似的作用。
+% These findings provide strong empirical evidence that the "Rejection Option" is a viable and effective strategy for managing uncertainty in sequence data. In the context of this thesis, this validates the transition of the rejection mechanism into a Multi-Agent Verification Agent, which will perform a similar role in identifying and rejecting "semantic hallucinations" during the decoding of novel, news, and academic paper transmissions.
+
+\chapter{Results and Discussion}
+
+In this section, we present the preliminary validation of the Rejection Mechanism in the context of series tasks, which serves as the reliability foundation for our subsequent semantic communication framework. This initial testing primarily aims to evaluate the viability and effectiveness of the rejection mechanism in handling uncertainty during sequence prediction tasks.
+
+\section{Preliminary Validation: Trustworthy Sequence Task}
+
+The effectiveness of the rejection-based approach was first established in our previous work accepted at ICASSP 2026. This study addressed the inherent uncertainty in sequence data by allowing the model to "abstain" from making predictions when faced with unfamiliar or ambiguous data. The core idea behind this mechanism is to reject low-confidence predictions, ensuring that only reliable forecasts are passed along for further analysis or decision-making. This not only enhances model reliability but also reduces the risk of introducing significant errors due to mispredictions in critical tasks.
+
+In the context of our current work, we build upon this foundational concept by testing the Rejection Mechanism specifically in sequence forecasting tasks, validating its ability to improve prediction accuracy and reliability in practical use cases such as time-series forecasting.
+
+\section{Experimental Setup and Benchmarks}
+
+To thoroughly evaluate the rejection-based framework, we used three widely recognized benchmark time series datasets: ETT (Electricity Transformer Temperature), Weather, and Exchange Rate. These datasets offer a variety of time-series prediction challenges, including seasonal patterns, volatility, and external factors.
+
+The framework was integrated with state-of-the-art forecasting models, namely TimeXer and iTransformer. Both of these models were selected due to their proven performance in handling long-range dependencies within time-series data. We utilized a fixed look-back window of 96 steps, which is common in time-series forecasting tasks.
+
+In our experiments, the proposed method was compared against traditional rejection baselines, including Monte-Carlo (MC) Dropout and K-Nearest Neighbors (KNN) variance estimation. These baselines serve as established techniques for handling uncertainty and provide a benchmark for evaluating the performance of the rejection mechanism in real-world forecasting scenarios.
+
+The results from the experimental setup will provide insight into the efficacy of our dual rejection mechanism and how it compares to existing techniques in terms of both accuracy and computational efficiency.
+
+\section{Quantitative Analysis}
+
+As shown in Table 1, the integration of the rejection mechanism consistently reduced the Mean Squared Error (MSE) across all datasets and forecasting horizons, demonstrating its effectiveness in managing uncertainty. The results highlight the improvement in forecasting accuracy when low-confidence predictions are filtered out, which is particularly noticeable in longer forecast horizons. This aligns with our hypothesis that error accumulation over time can be mitigated by rejecting unreliable predictions early in the process.
+
+\begin{table}[t]
+  \centering
+  % \vspace{-30pt}
+  \caption{Test MSE on four benchmarks using TimeXer and iTransformer with four rejection settings: no rejection (\textsc{Base}), KNN variance (\textsc{KNN}), MC-Dropout (\textsc{MC}), and our method (\textsc{Ours}). Lower values are better.}
+  {\fontsize{12}{12}\selectfont
+  % \hspace*{-0.5cm}
+  % \setlength{\tabcolsep}{8pt}
+  % \adjustbox{max size={0.47\textwidth}{\textheight}}{
+    \begin{tabular}{c|c|cccc|cccc}
+    \toprule
+    \multicolumn{1}{c}{} &       & \multicolumn{4}{c|}{TimeXer}  & \multicolumn{4}{c}{iTransformer} \\
+    \midrule
+    Dataset && Base  & KNN   & MC    & Ours   & Base  & KNN   & MC    & Ours \\
+    \midrule
+    \multirow{4}[2]{*}{ETTh2} & 96    & 0.294  & 0.291  & 0.298  & 0.279  & 0.302  & 0.301  & 0.306  & 0.282  \\
+          & 192   & 0.379  & 0.374  & 0.376  & 0.361  & 0.388  & 0.384  & 0.389  & 0.363  \\
+          & 336   & 0.427  & 0.422  & 0.424  & 0.417  & 0.431  & 0.426  & 0.429  & 0.418  \\
+          & 720   & 0.449  & 0.435  & 0.453  & 0.425  & 0.435  & 0.420  & 0.421  & 0.419  \\
+    \midrule
+    \multirow{4}[2]{*}{ETTm2} & 96    & 0.174  & 0.171  & 0.172  & 0.168  & 0.189  & 0.183  & 0.187  & 0.167  \\
+          & 192   & 0.239  & 0.238  & 0.237  & 0.218  & 0.253  & 0.233  & 0.247  & 0.214  \\
+          & 336   & 0.299  & 0.300  & 0.298  & 0.289  & 0.315  & 0.310  & 0.310  & 0.273  \\
+          & 720   & 0.399  & 0.391  & 0.394  & 0.378  & 0.415  & 0.408  & 0.414  & 0.365  \\
+    \midrule
+    \multirow{4}[2]{*}{Exchange} & 96    & 0.087  & 0.084  & 0.092  & 0.084  & 0.094  & 0.090  & 0.096  & 0.089  \\
+          & 192   & 0.183  & 0.160  & 0.187  & 0.174  & 0.187  & 0.177  & 0.187  & 0.176  \\
+          & 336   & 0.343  & 0.338  & 0.292  & 0.335  & 0.337  & 0.336  & 0.339  & 0.327  \\
+          & 720   & 0.875  & 0.871  & 0.875  & 0.862  & 0.865  & 0.865  & 0.879  & 0.862  \\
+    \midrule
+    \multirow{4}[2]{*}{Weather} & 96    & 0.169  & 0.163  & 0.172  & 0.160  & 0.192  & 0.180  & 0.192  & 0.177  \\
+          & 192   & 0.216  & 0.214  & 0.219  & 0.212  & 0.240  & 0.231  & 0.239  & 0.230  \\
+          & 336   & 0.270  & 0.259  & 0.274  & 0.259  & 0.292  & 0.283  & 0.291  & 0.283  \\
+          & 720   & 0.347  & 0.342  & 0.349  & 0.330  & 0.367  & 0.362  & 0.365  & 0.352  \\
+    \bottomrule
+    \end{tabular}%
+  \label{tab:addlabel}%
+  }
+\end{table}%
+
+\section{Discussion of Significance}
+
+The results demonstrate that by filtering out low-confidence predictions, the model significantly enhances its overall reliability. This improvement is particularly pronounced in long-range forecasts, where filtering unreliable cases effectively curbs error accumulation. As time-series forecasting often involves predicting distant future values based on current observations, the longer the forecast horizon, the more pronounced the negative effect of uncertain predictions. By rejecting low-confidence predictions early on, the system prevents the model from making erroneous forecasts that could otherwise lead to large cumulative errors.
+
+These findings provide strong empirical evidence that the Rejection Option is a viable and effective strategy for managing uncertainty in sequence data. The ability to abstain from making predictions under conditions of uncertainty or ambiguity is a significant advantage, as it ensures that the model only commits to reliable outputs. This validates the role of the rejection mechanism in improving the quality of time-series forecasting, especially in scenarios where the data may be incomplete, noisy, or subject to abrupt changes.
+
+In the context of this thesis, this experimental validation lays the groundwork for integrating the rejection mechanism into the broader framework of semantic communication. Specifically, it demonstrates the feasibility of transitioning the rejection mechanism into a Multi-Agent Verification Agent. This agent will play a crucial role during the decoding process of complex textual data (e.g., novels, news articles, academic papers), where it will help identify and reject semantic hallucinations or misleading information that could result from errors in decoding or misinterpretation of the semantic content.

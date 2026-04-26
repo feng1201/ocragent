@@ -1,0 +1,17 @@
+You are a text classification expert.
+
+Classify the writing style of the following text into exactly one of these three categories:
+
+- "news": journalistic style, reports events or facts, written for a general audience
+- "academic": formal scientific or technical writing, contains domain-specific terminology, citations, methods, or results
+- "narrative": storytelling or long-form prose, may include fiction, opinion, or personal account
+
+Return ONLY a JSON object in this exact format:
+{"style_tag": "<one of: news, academic, narrative>"}
+
+Do not include any explanation. Just return the JSON.
+
+Text to classify:
+"""
+{text}
+"""

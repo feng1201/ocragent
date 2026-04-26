@@ -1,0 +1,52 @@
+Loaded 5 arxiv records; avg_chars=1393
+
+=== base_size=640, crop_mode=False ===
+You are using a model of type deepseek_vl_v2 to instantiate a model of type DeepseekOCR. This is not supported for all configurations of models and can yield errors.
+DeepseekV2ForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly overwritten. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+Some weights of DeepseekOCRForCausalLM were not initialized from the model checkpoint at /root/OCR/DeepSeek-OCR and are newly initialized: ['model.vision_model.embeddings.position_ids']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+/home/vipuser/miniconda3/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+The `seen_tokens` attribute is deprecated and will be removed in v4.41. Use the `cache_position` model input instead.
+`get_max_cache()` is deprecated for all Cache classes. Use `get_max_cache_shape()` instead. Calling `get_max_cache()` will raise error from v4.48
+The attention layers in this model are transitioning from computing the RoPE embeddings internally through `position_ids` (2D tensor with the indexes of the tokens), to using externally computed `position_embeddings` (Tuple of tensors, containing cos and sin). In v4.46 `position_ids` will be removed and `position_embeddings` will be mandatory.
+/home/vipuser/miniconda3/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+  [1/5] render_tok=111  CR=2.72x  DecOnly=0.845  +Ver=0.845  action=accept_first
+  [2/5] render_tok=111  CR=2.34x  DecOnly=0.800  +Ver=0.800  action=accept_first
+  [3/5] render_tok=111  CR=1.86x  DecOnly=0.014  +Ver=0.000  action=reject
+  [4/5] render_tok=111  CR=1.59x  DecOnly=0.949  +Ver=0.949  action=accept_revised
+  [5/5] render_tok=111  CR=2.68x  DecOnly=0.367  +Ver=0.367  action=accept_first
+  >> AVG: render_tok=111  CR=2.24x  DecOnly=59.5%  +Ver=59.2%
+
+=== base_size=1024, crop_mode=False ===
+You are using a model of type deepseek_vl_v2 to instantiate a model of type DeepseekOCR. This is not supported for all configurations of models and can yield errors.
+Some weights of DeepseekOCRForCausalLM were not initialized from the model checkpoint at /root/OCR/DeepSeek-OCR and are newly initialized: ['model.vision_model.embeddings.position_ids']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+  [1/5] render_tok=273  CR=1.11x  DecOnly=0.989  +Ver=0.989  action=accept_first
+  [2/5] render_tok=273  CR=0.95x  DecOnly=0.993  +Ver=0.993  action=accept_first
+  [3/5] render_tok=273  CR=0.76x  DecOnly=0.997  +Ver=0.997  action=accept_first
+  [4/5] render_tok=273  CR=0.65x  DecOnly=0.990  +Ver=0.990  action=accept_first
+  [5/5] render_tok=273  CR=1.09x  DecOnly=0.991  +Ver=0.991  action=accept_first
+  >> AVG: render_tok=273  CR=0.91x  DecOnly=99.2%  +Ver=99.2%
+
+=== base_size=512, crop_mode=False ===
+You are using a model of type deepseek_vl_v2 to instantiate a model of type DeepseekOCR. This is not supported for all configurations of models and can yield errors.
+Some weights of DeepseekOCRForCausalLM were not initialized from the model checkpoint at /root/OCR/DeepSeek-OCR and are newly initialized: ['model.vision_model.embeddings.position_ids']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+  [1/5] render_tok=73  CR=4.14x  DecOnly=0.293  +Ver=0.293  action=accept_revised
+  [2/5] render_tok=73  CR=3.56x  DecOnly=0.005  +Ver=0.000  action=reject
+  [3/5] render_tok=73  CR=2.84x  DecOnly=0.245  +Ver=0.245  action=accept_first
+  [4/5] render_tok=73  CR=2.42x  DecOnly=0.209  +Ver=0.000  action=reject
+  [5/5] render_tok=73  CR=4.07x  DecOnly=0.216  +Ver=0.000  action=reject
+  >> AVG: render_tok=73  CR=3.41x  DecOnly=19.4%  +Ver=10.8%
+
+========================================================================
+Config                      RenderTok   CR      DecOnly%    +Ver%     
+========================================================================
+bs=640  crop=False             111         2.24    59.5        59.2      
+bs=1024 crop=False             273         0.91    99.2        99.2      
+bs=512  crop=False             73          3.41    19.4        10.8      

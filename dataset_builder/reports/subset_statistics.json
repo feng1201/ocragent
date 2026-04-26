@@ -1,0 +1,10 @@
+{
+  "dense_semantic": 85,
+  "short_text": 9,
+  "medium_text": 94,
+  "long_text": 89,
+  "high_compression": 6,
+  "news_only": 100,
+  "academic_only": 92,
+  "quality_passed": 145
+}

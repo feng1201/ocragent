@@ -1,0 +1,49 @@
+\chapter{Future Work}
+
+
+% Building upon the empirical success of the rejection mechanism validated in our preliminary series task experiments, the next phase of this research will focus on the full-scale implementation and optimization of the Multi-Agent Collaborative Framework. The planned trajectory for future work includes the following key objectives:
+
+% Implementation of the Agentic Receiver: We will transition from the current statistical rejection model to a dynamic dual-agent architecture. This involves the building of the Decoder Agent (LLM-A) for high-fidelity text synthesis from vision tokens and the development of the Verifier Agent (LLM-B) to act as a semantic auditor.
+
+% System-Wide Benchmarking on High-Density Content: We will conduct experiments will evaluate the framework's performance on complex, high-density textual data such as academic papers, news reports, and long-form novels. We will specifically measure the trade-off between the compression ratio and the reconstruction reliability.
+
+
+% Optimization of the Optical Compression Pipeline: We plan to further optimize the pre-trained optical encoding modules to enhance the robustness of vision tokens against channel noise, ensuring that the input provided to the Decoder Agent remains high-quality even in adverse transmission conditions.
+
+% By completing these steps, the research will provide a comprehensive and trustworthy solution for next-generation semantic communication, ensuring that efficiency gains do not come at the cost of informational integrity.
+% \section{Future Work}
+
+Building upon the empirical success of the rejection mechanism validated in our preliminary series task experiments, the next phase of this research will focus on the full-scale implementation and optimization of the Multi-Agent Collaborative Framework. The goal is to develop a comprehensive, real-world solution for semantic communication, where both efficiency and reliability are optimized. The planned trajectory for future work includes the following key objectives:
+
+\section{Implementation of the Agentic Receiver}
+
+Building on the statistical rejection model, we will transition to a dynamic dual-agent architecture for more sophisticated and accurate decoding. The development of the Decoder Agent (LLM-A) will focus on high-fidelity text synthesis from the vision tokens. This agent will be responsible for reconstructing the original semantic content from the compact visual representations. The Verifier Agent (LLM-B) will play a crucial role as a semantic auditor by evaluating the integrity of the reconstructed output. The verifier will assess the degree of semantic alignment between the reconstructed text and the original content, using advanced techniques such as cosine similarity or semantic embeddings.
+
+The interaction between these agents will be structured in such a way that LLM-A generates potential outputs, and LLM-B either approves or rejects them based on the quality of the reconstruction. The integration of these two agents will allow for real-time adjustments and provide enhanced reliability by actively identifying and rejecting outputs that may contain errors or hallucinations, ensuring that the final transmitted content remains faithful to the original meaning.
+
+\section{System-Wide Benchmarking on High-Density Content}
+
+The next phase will include extensive benchmarking to evaluate the framework's performance on complex, high-density textual data such as academic papers, news reports, and long-form novels. These datasets, rich in contextual nuance, present challenges in both compression and semantic fidelity. We will measure the trade-off between compression ratio and reconstruction reliability, assessing how well the framework balances the reduction in token count with the preservation of meaning and context.
+
+To evaluate the effectiveness of our system, we will conduct comparative studies against state-of-the-art models in the fields of text summarization and semantic communication, such as GPT-based models or transformer-based models like BERT and T5. Key performance metrics, such as BLEU score, ROUGE score, and Mean Squared Error (MSE), will be used to quantify the system’s ability to preserve meaning while achieving high compression rates. Additionally, we plan to test the system’s robustness in real-world environments, simulating different communication conditions (e.g., noisy channels or high-latency networks) to assess its resilience and performance under adverse conditions.
+
+\section{Optimization of the Optical Compression Pipeline}
+
+In order to further enhance the efficiency and robustness of our approach, we will focus on the optimization of the optical compression pipeline. Currently, the visual tokens produced by the optical encoding module are highly dependent on the quality of the input image. As such, it is imperative to refine the pre-trained optical encoding modules to improve their performance in noisy or distorted environments. This will ensure that the vision tokens fed to the Decoder Agent are of the highest quality, even under challenging transmission conditions.
+
+These advancements will push the boundaries of semantic communication, providing a scalable and efficient solution that ensures both efficiency gains and informational integrity. The integration of these components will pave the way for a new era of communication technologies capable of delivering high-quality, reliable semantic content across various domains.
+% One of the key areas of optimization will involve the development of noise-resistant encoding methods. These methods could include the use of error-correcting codes or robust visual representations that are less sensitive to distortions. Furthermore, we will explore the possibility of incorporating adaptive encoding techniques, where the encoding process dynamically adjusts based on the characteristics of the transmission channel, such as bandwidth and noise levels. This will allow the system to maintain high-quality visual tokens even in fluctuating conditions.
+
+% \subsection{Exploration of Real-World Applications}
+
+% Beyond the core development of the system, we will also explore real-world applications for the semantic communication framework. One promising area is the use of our system in multilingual communication, where the ability to preserve semantic meaning across different languages will be critical. The framework will be tested on datasets from different linguistic domains, with an emphasis on cross-lingual information transfer.
+
+% Another area of focus will be data privacy in semantic communication. As the system will often handle sensitive textual content, such as academic research or confidential reports, ensuring the security and privacy of the transmitted data is essential. We will explore integrating encryption and data masking techniques within the communication pipeline, allowing for secure transmission without compromising semantic integrity.
+
+% \subsection{Scalability and Integration with Existing Systems}
+
+% Finally, an important objective will be to demonstrate the scalability of the framework and its integration with existing communication systems. As the amount of data being transmitted increases, ensuring the framework can handle large-scale deployments efficiently will be critical. We will conduct stress tests to assess the system’s performance when scaling up the number of users or data size.
+
+% Additionally, we will explore how our framework can be integrated into existing cloud-based communication platforms or distributed networks, where the optimization of both bandwidth and computational resources will be essential for efficient operation. The final system should be capable of real-time semantic communication, providing high-quality data transmission even in large-scale, complex environments.
+
+% By completing these steps, the research will provide a comprehensive and trustworthy solution for next-generation semantic communication. We aim to ensure that the efficiency gains do not come at the cost of informational integrity, enabling secure, scalable, and reliable communication across a variety of real-world applications. Our future work will further refine the model, optimize its components, and expand its applicability to ensure it can meet the evolving demands of modern communication systems.

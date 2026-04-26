@@ -1,0 +1,63 @@
+{
+  "validation_passed": true,
+  "num_errors": 0,
+  "errors": [],
+  "split_stats": {
+    "arxiv_test": {
+      "total": 92,
+      "sources": {
+        "arxiv": 92
+      },
+      "avg_word_count": 175.5,
+      "avg_token_count": 240.3,
+      "annotation_coverage": {
+        "key_claims": 0.989,
+        "style_tag": 1.0,
+        "semantic_density_score": 1.0,
+        "quality_filter_pass": 1.0
+      }
+    },
+    "arxiv_val": {
+      "total": 93,
+      "sources": {
+        "arxiv": 93
+      },
+      "avg_word_count": 168.1,
+      "avg_token_count": 227.9,
+      "annotation_coverage": {
+        "key_claims": 1.0,
+        "style_tag": 0.989,
+        "semantic_density_score": 1.0,
+        "quality_filter_pass": 1.0
+      }
+    },
+    "dailymail_test": {
+      "total": 100,
+      "sources": {
+        "dailymail": 100
+      },
+      "avg_word_count": 594.1,
+      "avg_token_count": 743.2,
+      "annotation_coverage": {
+        "key_claims": 0.99,
+        "style_tag": 1.0,
+        "semantic_density_score": 1.0,
+        "quality_filter_pass": 1.0
+      }
+    },
+    "dailymail_val": {
+      "total": 100,
+      "sources": {
+        "dailymail": 100
+      },
+      "avg_word_count": 628.0,
+      "avg_token_count": 784.7,
+      "annotation_coverage": {
+        "key_claims": 0.98,
+        "style_tag": 0.99,
+        "semantic_density_score": 1.0,
+        "quality_filter_pass": 1.0
+      }
+    }
+  }
+}

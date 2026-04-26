@@ -1,0 +1,315 @@
+[init] current arxiv_test.jsonl has 110 records
+[init] screened=428, unused=318
+[init] top-5 unused by clean DecOnly: arxiv-long-0349=0.88, arxiv-long-0080=0.88, arxiv-long-0234=0.88, arxiv-long-0118=0.88, arxiv-long-0236=0.88
+[resume] 318 candidates to screen
+[load] loading DeepSeek-OCR...
+You are using a model of type deepseek_vl_v2 to instantiate a model of type DeepseekOCR. This is not supported for all configurations of models and can yield errors.
+DeepseekV2ForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly overwritten. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+Some weights of DeepseekOCRForCausalLM were not initialized from the model checkpoint at /root/OCR/DeepSeek-OCR and are newly initialized: ['model.vision_model.embeddings.position_ids']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+/home/vipuser/miniconda3/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+The `seen_tokens` attribute is deprecated and will be removed in v4.41. Use the `cache_position` model input instead.
+`get_max_cache()` is deprecated for all Cache classes. Use `get_max_cache_shape()` instead. Calling `get_max_cache()` will raise error from v4.48
+The attention layers in this model are transitioning from computing the RoPE embeddings internally through `position_ids` (2D tensor with the indexes of the tokens), to using externally computed `position_embeddings` (Tuple of tensors, containing cos and sin). In v4.46 `position_ids` will be removed and `position_embeddings` will be mandatory.
+/home/vipuser/miniconda3/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+  [  1] arxiv-long-0349      clean=0.88 dec15=0.322 ver=0.571 fail  passed=0/80  action=accept_revised    t=158s
+  [  2] arxiv-long-0080      clean=0.88 dec15=0.849 ver=0.000 fail  passed=0/80  action=reject            t=89s
+  [  3] arxiv-long-0234      clean=0.88 dec15=0.773 ver=0.773 fail  passed=0/80  action=accept_first      t=67s
+  [  4] arxiv-long-0118      clean=0.88 dec15=0.794 ver=0.800 fail  passed=0/80  action=accept_revised    t=105s
+  [  5] arxiv-long-0236      clean=0.88 dec15=0.951 ver=0.831 fail  passed=0/80  action=accept_revised    t=134s
+  [  6] arxiv-long-0021      clean=0.87 dec15=0.983 ver=0.982 PASS  passed=1/80  action=accept_revised    t=140s
+  [  7] arxiv-long-0360      clean=0.87 dec15=0.631 ver=0.631 fail  passed=1/80  action=accept_first      t=50s
+  [  8] arxiv-long-0211      clean=0.87 dec15=0.848 ver=0.848 fail  passed=1/80  action=accept_first      t=129s
+  [  9] arxiv-long-0366      clean=0.87 dec15=0.544 ver=0.925 fail  passed=1/80  action=accept_revised    t=156s
+  [ 10] arxiv-long-0017      clean=0.87 dec15=0.256 ver=0.000 fail  passed=1/80  action=reject            t=87s
+[TRIPWIRE] first 10: 1 passed — continue.
+  [ 11] arxiv-long-0083      clean=0.87 dec15=0.341 ver=0.000 fail  passed=1/80  action=reject            t=77s
+  [ 12] arxiv-long-0210      clean=0.87 dec15=0.943 ver=0.943 fail  passed=1/80  action=accept_first      t=53s
+  [ 13] arxiv-long-0181      clean=0.87 dec15=0.991 ver=0.991 PASS  passed=2/80  action=accept_first      t=59s
+  [ 14] arxiv-long-0392      clean=0.86 dec15=0.974 ver=0.974 PASS  passed=3/80  action=accept_first      t=51s
+  [ 15] arxiv-long-0167      clean=0.86 dec15=0.863 ver=0.863 fail  passed=3/80  action=accept_first      t=88s
+  [ 16] arxiv-long-0186      clean=0.86 dec15=0.760 ver=0.760 fail  passed=3/80  action=accept_revised    t=129s
+  [ 17] arxiv-long-0120      clean=0.86 dec15=0.516 ver=0.944 fail  passed=3/80  action=accept_revised    t=137s
+  [ 18] arxiv-long-0150      clean=0.86 dec15=0.975 ver=0.973 PASS  passed=4/80  action=accept_revised    t=126s
+  [ 19] arxiv-long-0132      clean=0.86 dec15=0.907 ver=0.907 fail  passed=4/80  action=accept_first      t=58s
+  [ 20] arxiv-long-0168      clean=0.86 dec15=0.736 ver=0.736 fail  passed=4/80  action=accept_first      t=116s
+  [ 21] arxiv-long-0258      clean=0.86 dec15=0.387 ver=0.994 PASS  passed=5/80  action=accept_revised    t=152s
+  [ 22] arxiv-long-0128      clean=0.85 dec15=0.978 ver=0.978 PASS  passed=6/80  action=accept_first      t=160s
+  [ 23] arxiv-long-0126      clean=0.85 dec15=0.986 ver=0.976 PASS  passed=7/80  action=accept_revised    t=116s
+  [ 24] arxiv-long-0300      clean=0.85 dec15=0.750 ver=0.750 fail  passed=7/80  action=accept_first      t=122s
+  [ 25] arxiv-long-0006      clean=0.85 dec15=0.674 ver=0.674 fail  passed=7/80  action=accept_first      t=114s
+  [ 26] arxiv-long-0237      clean=0.85 dec15=0.809 ver=0.961 PASS  passed=8/80  action=accept_revised    t=112s
+  [ 27] arxiv-long-0053      clean=0.85 dec15=0.737 ver=0.993 PASS  passed=9/80  action=accept_revised    t=112s
+  [ 28] arxiv-long-0391      clean=0.85 dec15=0.835 ver=0.979 PASS  passed=10/80  action=accept_revised    t=125s
+  [ 29] arxiv-long-0044      clean=0.85 dec15=0.311 ver=0.000 fail  passed=10/80  action=reject            t=118s
+  [ 30] arxiv-long-0169      clean=0.85 dec15=0.768 ver=0.000 fail  passed=10/80  action=reject            t=96s
+  [ 31] arxiv-long-0067      clean=0.84 dec15=0.659 ver=0.977 PASS  passed=11/80  action=accept_revised    t=118s
+  [ 32] arxiv-long-0158      clean=0.84 dec15=0.943 ver=0.682 fail  passed=11/80  action=accept_revised    t=132s
+  [ 33] arxiv-long-0105      clean=0.84 dec15=0.739 ver=0.739 fail  passed=11/80  action=accept_revised    t=98s
+  [ 34] arxiv-long-0268      clean=0.84 dec15=0.954 ver=0.954 PASS  passed=12/80  action=accept_first      t=113s
+  [ 35] arxiv-long-0333      clean=0.84 dec15=0.987 ver=0.987 PASS  passed=13/80  action=accept_first      t=65s
+  [ 36] arxiv-long-0153      clean=0.84 dec15=0.268 ver=0.857 fail  passed=13/80  action=accept_revised    t=108s
+  [ 37] arxiv-long-0371      clean=0.84 dec15=0.799 ver=0.799 fail  passed=13/80  action=accept_first      t=69s
+  [ 38] arxiv-long-0110      clean=0.83 dec15=0.705 ver=0.705 fail  passed=13/80  action=accept_first      t=129s
+  [ 39] arxiv-long-0096      clean=0.83 dec15=0.892 ver=0.892 fail  passed=13/80  action=accept_first      t=61s
+  [ 40] arxiv-long-0365      clean=0.83 dec15=0.805 ver=0.970 PASS  passed=14/80  action=accept_revised    t=129s
+  [ 41] arxiv-long-0223      clean=0.83 dec15=0.727 ver=0.727 fail  passed=14/80  action=accept_first      t=113s
+  [ 42] arxiv-long-0294      clean=0.83 dec15=0.424 ver=0.424 fail  passed=14/80  action=accept_first      t=152s
+  [ 43] arxiv-long-0135      clean=0.82 dec15=0.951 ver=0.951 PASS  passed=15/80  action=accept_first      t=56s
+  [ 44] arxiv-long-0179      clean=0.82 dec15=0.806 ver=0.806 fail  passed=15/80  action=accept_first      t=93s
+  [ 45] arxiv-long-0209      clean=0.82 dec15=0.394 ver=0.916 fail  passed=15/80  action=accept_revised    t=116s
+  [ 46] arxiv-long-0327      clean=0.82 dec15=0.737 ver=0.979 PASS  passed=16/80  action=accept_revised    t=108s
+  [ 47] arxiv-long-0071      clean=0.82 dec15=0.864 ver=0.864 fail  passed=16/80  action=accept_first      t=128s
+  [ 48] arxiv-long-0198      clean=0.81 dec15=0.830 ver=0.830 fail  passed=16/80  action=accept_first      t=97s
+  [ 49] arxiv-long-0355      clean=0.81 dec15=0.397 ver=0.660 fail  passed=16/80  action=accept_revised    t=122s
+  [ 50] arxiv-long-0356      clean=0.81 dec15=0.971 ver=0.971 PASS  passed=17/80  action=accept_first      t=514s
+  [ 51] arxiv-long-0119      clean=0.81 dec15=0.964 ver=0.964 PASS  passed=18/80  action=accept_first      t=129s
+  [ 52] arxiv-long-0259      clean=0.81 dec15=0.813 ver=0.813 fail  passed=18/80  action=accept_first      t=116s
+  [ 53] arxiv-long-0418      clean=0.81 dec15=0.808 ver=0.808 fail  passed=18/80  action=accept_first      t=53s
+  [ 54] arxiv-long-0369      clean=0.80 dec15=0.954 ver=0.954 PASS  passed=19/80  action=accept_first      t=81s
+  [ 55] arxiv-long-0318      clean=0.80 dec15=0.973 ver=0.973 PASS  passed=20/80  action=accept_first      t=606s
+  [ 56] arxiv-long-0270      clean=0.80 dec15=0.848 ver=0.848 fail  passed=20/80  action=accept_first      t=98s
+  [ 57] arxiv-long-0350      clean=0.80 dec15=0.389 ver=0.389 fail  passed=20/80  action=accept_revised    t=95s
+  [ 58] arxiv-long-0061      clean=0.80 dec15=0.541 ver=0.980 PASS  passed=21/80  action=accept_revised    t=128s
+  [ 59] arxiv-long-0015      clean=0.80 dec15=0.430 ver=0.430 fail  passed=21/80  action=accept_first      t=109s
+  [ 60] arxiv-long-0177      clean=0.80 dec15=0.333 ver=0.000 fail  passed=21/80  action=reject            t=119s
+  [ 61] arxiv-long-0403      clean=0.80 dec15=0.812 ver=0.812 fail  passed=21/80  action=accept_revised    t=113s
+  [ 62] arxiv-long-0077      clean=0.80 dec15=0.246 ver=0.000 fail  passed=21/80  action=reject            t=91s
+  [ 63] arxiv-long-0149      clean=0.79 dec15=0.834 ver=0.834 fail  passed=21/80  action=accept_first      t=120s
+  [ 64] arxiv-long-0007      clean=0.79 dec15=0.875 ver=0.875 fail  passed=21/80  action=accept_first      t=139s
+  [ 65] arxiv-long-0295      clean=0.79 dec15=0.419 ver=0.811 fail  passed=21/80  action=accept_revised    t=129s
+  [ 66] arxiv-long-0010      clean=0.79 dec15=0.953 ver=0.948 fail  passed=21/80  action=accept_revised    t=125s
+  [ 67] arxiv-long-0413      clean=0.79 dec15=0.583 ver=0.583 fail  passed=21/80  action=accept_first      t=106s
+  [ 68] arxiv-long-0005      clean=0.79 dec15=0.804 ver=0.804 fail  passed=21/80  action=accept_first      t=147s
+  [ 69] arxiv-long-0335      clean=0.79 dec15=0.824 ver=0.710 fail  passed=21/80  action=accept_revised    t=147s
+  [ 70] arxiv-long-0060      clean=0.79 dec15=0.861 ver=0.861 fail  passed=21/80  action=accept_first      t=65s
+  [ 71] arxiv-long-0292      clean=0.78 dec15=0.779 ver=0.779 fail  passed=21/80  action=accept_first      t=120s
+  [ 72] arxiv-long-0276      clean=0.78 dec15=0.963 ver=0.963 PASS  passed=22/80  action=accept_first      t=125s
+  [ 73] arxiv-long-0331      clean=0.78 dec15=0.663 ver=0.663 fail  passed=22/80  action=accept_first      t=117s
+  [ 74] arxiv-long-0139      clean=0.78 dec15=0.762 ver=0.450 fail  passed=22/80  action=accept_revised    t=88s
+  [ 75] arxiv-long-0048      clean=0.78 dec15=0.857 ver=0.857 fail  passed=22/80  action=accept_first      t=75s
+  [ 76] arxiv-long-0283      clean=0.78 dec15=0.948 ver=0.962 PASS  passed=23/80  action=accept_revised    t=117s
+  [ 77] arxiv-long-0008      clean=0.78 dec15=0.826 ver=0.826 fail  passed=23/80  action=accept_first      t=114s
+  [ 78] arxiv-long-0305      clean=0.77 dec15=0.775 ver=0.775 fail  passed=23/80  action=accept_first      t=69s
+  [ 79] arxiv-long-0309      clean=0.77 dec15=0.908 ver=0.908 fail  passed=23/80  action=accept_first      t=117s
+  [ 80] arxiv-long-0074      clean=0.77 dec15=0.390 ver=0.745 fail  passed=23/80  action=accept_revised    t=175s
+  [ 81] arxiv-long-0243      clean=0.77 dec15=0.975 ver=0.975 PASS  passed=24/80  action=accept_revised    t=98s
+  [ 82] arxiv-long-0134      clean=0.77 dec15=0.668 ver=0.668 fail  passed=24/80  action=accept_first      t=139s
+  [ 83] arxiv-long-0238      clean=0.77 dec15=0.974 ver=0.974 PASS  passed=25/80  action=accept_revised    t=101s
+  [ 84] arxiv-long-0100      clean=0.77 dec15=0.939 ver=0.959 PASS  passed=26/80  action=accept_revised    t=116s
+  [ 85] arxiv-long-0188      clean=0.77 dec15=0.377 ver=0.723 fail  passed=26/80  action=accept_revised    t=137s
+  [ 86] arxiv-long-0024      clean=0.76 dec15=0.648 ver=0.648 fail  passed=26/80  action=accept_first      t=102s
+  [ 87] arxiv-long-0131      clean=0.76 dec15=0.998 ver=0.998 PASS  passed=27/80  action=accept_first      t=127s
+  [ 88] arxiv-long-0147      clean=0.76 dec15=0.705 ver=0.705 fail  passed=27/80  action=accept_first      t=74s
+  [ 89] arxiv-long-0042      clean=0.75 dec15=0.553 ver=0.553 fail  passed=27/80  action=accept_first      t=98s
+  [ 90] arxiv-long-0093      clean=0.75 dec15=0.868 ver=0.868 fail  passed=27/80  action=accept_first      t=82s
+  [ 91] arxiv-long-0056      clean=0.75 dec15=0.978 ver=0.978 PASS  passed=28/80  action=accept_first      t=48s
+  [ 92] arxiv-long-0224      clean=0.75 dec15=0.952 ver=0.952 PASS  passed=29/80  action=accept_first      t=96s
+  [ 93] arxiv-long-0301      clean=0.75 dec15=0.804 ver=0.804 fail  passed=29/80  action=accept_first      t=69s
+  [ 94] arxiv-long-0154      clean=0.75 dec15=0.348 ver=0.939 fail  passed=29/80  action=accept_revised    t=135s
+  [ 95] arxiv-long-0411      clean=0.75 dec15=0.712 ver=0.962 PASS  passed=30/80  action=accept_revised    t=142s
+  [ 96] arxiv-long-0200      clean=0.75 dec15=0.979 ver=0.979 PASS  passed=31/80  action=accept_first      t=137s
+  [ 97] arxiv-long-0233      clean=0.75 dec15=0.720 ver=0.720 fail  passed=31/80  action=accept_first      t=86s
+  [ 98] arxiv-long-0387      clean=0.75 dec15=0.800 ver=0.468 fail  passed=31/80  action=accept_revised    t=112s
+  [ 99] arxiv-long-0296      clean=0.75 dec15=0.402 ver=0.973 PASS  passed=32/80  action=accept_revised    t=529s
+  [100] arxiv-long-0152      clean=0.75 dec15=0.363 ver=0.469 fail  passed=32/80  action=accept_revised    t=96s
+  [101] arxiv-long-0402      clean=0.74 dec15=0.422 ver=0.971 PASS  passed=33/80  action=accept_revised    t=114s
+  [102] arxiv-long-0138      clean=0.74 dec15=0.748 ver=0.748 fail  passed=33/80  action=accept_first      t=95s
+  [103] arxiv-long-0201      clean=0.74 dec15=0.977 ver=0.977 PASS  passed=34/80  action=accept_first      t=107s
+  [104] arxiv-long-0281      clean=0.74 dec15=0.967 ver=0.967 PASS  passed=35/80  action=accept_first      t=126s
+  [105] arxiv-long-0143      clean=0.73 dec15=0.557 ver=0.335 fail  passed=35/80  action=accept_revised    t=93s
+  [106] arxiv-long-0386      clean=0.73 dec15=0.393 ver=0.393 fail  passed=35/80  action=accept_first      t=88s
+  [107] arxiv-long-0190      clean=0.73 dec15=0.667 ver=0.667 fail  passed=35/80  action=accept_revised    t=91s
+  [108] arxiv-long-0257      clean=0.73 dec15=0.574 ver=0.738 fail  passed=35/80  action=accept_revised    t=121s
+  [109] arxiv-long-0382      clean=0.73 dec15=0.299 ver=0.976 PASS  passed=36/80  action=accept_revised    t=123s
+  [110] arxiv-long-0063      clean=0.73 dec15=0.544 ver=0.544 fail  passed=36/80  action=accept_first      t=63s
+  [111] arxiv-long-0235      clean=0.73 dec15=0.282 ver=0.282 fail  passed=36/80  action=accept_revised    t=109s
+  [112] arxiv-long-0114      clean=0.72 dec15=0.726 ver=0.726 fail  passed=36/80  action=accept_revised    t=104s
+  [113] arxiv-long-0312      clean=0.72 dec15=0.472 ver=0.980 PASS  passed=37/80  action=accept_revised    t=115s
+  [114] arxiv-long-0265      clean=0.72 dec15=0.882 ver=0.882 fail  passed=37/80  action=accept_first      t=171s
+  [115] arxiv-long-0164      clean=0.72 dec15=0.412 ver=0.412 fail  passed=37/80  action=accept_first      t=64s
+  [116] arxiv-long-0232      clean=0.72 dec15=0.967 ver=0.967 PASS  passed=38/80  action=accept_revised    t=113s
+  [117] arxiv-long-0079      clean=0.72 dec15=0.530 ver=0.040 fail  passed=38/80  action=accept_revised    t=117s
+  [118] arxiv-long-0396      clean=0.72 dec15=0.965 ver=0.965 PASS  passed=39/80  action=accept_revised    t=102s
+  [119] arxiv-long-0148      clean=0.71 dec15=0.828 ver=0.000 fail  passed=39/80  action=reject            t=89s
+  [120] arxiv-long-0145      clean=0.71 dec15=0.586 ver=0.586 fail  passed=39/80  action=accept_first      t=51s
+  [121] arxiv-long-0367      clean=0.71 dec15=0.781 ver=0.781 fail  passed=39/80  action=accept_first      t=94s
+  [122] arxiv-long-0336      clean=0.71 dec15=0.622 ver=0.622 fail  passed=39/80  action=accept_first      t=150s
+  [123] arxiv-long-0409      clean=0.71 dec15=0.971 ver=0.971 PASS  passed=40/80  action=accept_first      t=142s
+  [124] arxiv-long-0089      clean=0.71 dec15=0.387 ver=0.387 fail  passed=40/80  action=accept_first      t=183s
+  [125] arxiv-long-0046      clean=0.71 dec15=0.348 ver=0.000 fail  passed=40/80  action=reject            t=111s
+  [126] arxiv-long-0421      clean=0.71 dec15=0.370 ver=0.370 fail  passed=40/80  action=accept_revised    t=110s
+  [127] arxiv-long-0397      clean=0.71 dec15=0.975 ver=0.975 PASS  passed=41/80  action=accept_first      t=80s
+  [128] arxiv-long-0058      clean=0.71 dec15=0.978 ver=0.978 PASS  passed=42/80  action=accept_first      t=114s
+  [129] arxiv-long-0028      clean=0.70 dec15=0.949 ver=0.949 fail  passed=42/80  action=accept_first      t=118s
+  [130] arxiv-long-0407      clean=0.70 dec15=0.801 ver=0.804 fail  passed=42/80  action=accept_revised    t=135s
+  [131] arxiv-long-0214      clean=0.70 dec15=0.994 ver=0.994 PASS  passed=43/80  action=accept_revised    t=168s
+  [132] arxiv-long-0353      clean=0.70 dec15=0.307 ver=0.061 fail  passed=43/80  action=accept_revised    t=111s
+  [133] arxiv-long-0112      clean=0.70 dec15=0.881 ver=0.881 fail  passed=43/80  action=accept_first      t=127s
+  [134] arxiv-long-0104      clean=0.70 dec15=0.942 ver=0.942 fail  passed=43/80  action=accept_first      t=183s
+  [135] arxiv-long-0155      clean=0.69 dec15=0.941 ver=0.941 fail  passed=43/80  action=accept_revised    t=106s
+  [136] arxiv-long-0004      clean=0.69 dec15=0.866 ver=0.869 fail  passed=43/80  action=accept_revised    t=168s
+  [137] arxiv-long-0151      clean=0.68 dec15=0.730 ver=0.730 fail  passed=43/80  action=accept_first      t=73s
+  [138] arxiv-long-0385      clean=0.68 dec15=0.764 ver=0.764 fail  passed=43/80  action=accept_first      t=150s
+  [139] arxiv-long-0013      clean=0.68 dec15=0.599 ver=0.599 fail  passed=43/80  action=accept_first      t=120s
+  [140] arxiv-long-0427      clean=0.68 dec15=0.361 ver=0.000 fail  passed=43/80  action=reject            t=160s
+  [141] arxiv-long-0290      clean=0.68 dec15=0.760 ver=0.760 fail  passed=43/80  action=accept_first      t=66s
+  [142] arxiv-long-0332      clean=0.68 dec15=0.975 ver=0.975 PASS  passed=44/80  action=accept_revised    t=149s
+  [143] arxiv-long-0323      clean=0.68 dec15=0.976 ver=0.976 PASS  passed=45/80  action=accept_first      t=145s
+  [144] arxiv-long-0001      clean=0.68 dec15=0.266 ver=0.000 fail  passed=45/80  action=reject            t=132s
+  [145] arxiv-long-0229      clean=0.68 dec15=0.625 ver=0.625 fail  passed=45/80  action=accept_first      t=100s
+  [146] arxiv-long-0049      clean=0.67 dec15=0.380 ver=0.380 fail  passed=45/80  action=accept_first      t=66s
+  [147] arxiv-long-0082      clean=0.67 dec15=0.812 ver=0.966 PASS  passed=46/80  action=accept_revised    t=103s
+  [148] arxiv-long-0171      clean=0.67 dec15=0.962 ver=0.962 PASS  passed=47/80  action=accept_first      t=134s
+  [149] arxiv-long-0410      clean=0.67 dec15=0.919 ver=0.919 fail  passed=47/80  action=accept_first      t=101s
+  [150] arxiv-long-0127      clean=0.67 dec15=0.706 ver=0.706 fail  passed=47/80  action=accept_first      t=148s
+  [151] arxiv-long-0239      clean=0.67 dec15=0.939 ver=0.947 fail  passed=47/80  action=accept_revised    t=170s
+  [152] arxiv-long-0240      clean=0.67 dec15=0.470 ver=0.470 fail  passed=47/80  action=accept_first      t=206s
+  [153] arxiv-long-0325      clean=0.67 dec15=0.671 ver=0.826 fail  passed=47/80  action=accept_revised    t=629s
+  [154] arxiv-long-0278      clean=0.67 dec15=0.281 ver=0.000 fail  passed=47/80  action=reject            t=193s
+  [155] arxiv-long-0165      clean=0.67 dec15=0.815 ver=0.000 fail  passed=47/80  action=reject            t=116s
+  [156] arxiv-long-0380      clean=0.66 dec15=0.962 ver=0.962 PASS  passed=48/80  action=accept_first      t=184s
+  [157] arxiv-long-0222      clean=0.66 dec15=0.634 ver=0.634 fail  passed=48/80  action=accept_first      t=102s
+  [158] arxiv-long-0159      clean=0.66 dec15=0.931 ver=0.931 fail  passed=48/80  action=accept_revised    t=153s
+  [159] arxiv-long-0288      clean=0.66 dec15=0.965 ver=0.965 PASS  passed=49/80  action=accept_first      t=122s
+  [160] arxiv-long-0124      clean=0.66 dec15=0.465 ver=0.465 fail  passed=49/80  action=accept_first      t=169s
+  [161] arxiv-long-0066      clean=0.65 dec15=0.755 ver=0.755 fail  passed=49/80  action=accept_first      t=149s
+  [162] arxiv-long-0308      clean=0.65 dec15=0.728 ver=0.728 fail  passed=49/80  action=accept_first      t=141s
+  [163] arxiv-long-0256      clean=0.65 dec15=0.777 ver=0.777 fail  passed=49/80  action=accept_first      t=118s
+  [164] arxiv-long-0070      clean=0.65 dec15=0.690 ver=0.690 fail  passed=49/80  action=accept_first      t=141s
+  [165] arxiv-long-0136      clean=0.65 dec15=0.781 ver=0.987 PASS  passed=50/80  action=accept_revised    t=131s
+  [166] arxiv-long-0241      clean=0.65 dec15=0.654 ver=0.654 fail  passed=50/80  action=accept_revised    t=140s
+  [167] arxiv-long-0220      clean=0.65 dec15=0.257 ver=0.257 fail  passed=50/80  action=accept_first      t=138s
+  [168] arxiv-long-0036      clean=0.65 dec15=0.743 ver=0.743 fail  passed=50/80  action=accept_first      t=100s
+  [169] arxiv-long-0378      clean=0.64 dec15=0.757 ver=0.757 fail  passed=50/80  action=accept_first      t=162s
+  [170] arxiv-long-0069      clean=0.64 dec15=0.309 ver=0.760 fail  passed=50/80  action=accept_revised    t=187s
+  [171] arxiv-long-0250      clean=0.64 dec15=0.729 ver=0.847 fail  passed=50/80  action=accept_revised    t=123s
+  [172] arxiv-long-0199      clean=0.63 dec15=0.631 ver=0.631 fail  passed=50/80  action=accept_first      t=65s
+  [173] arxiv-long-0195      clean=0.63 dec15=0.821 ver=0.821 fail  passed=50/80  action=accept_first      t=151s
+  [174] arxiv-long-0113      clean=0.62 dec15=0.734 ver=0.734 fail  passed=50/80  action=accept_first      t=138s
+  [175] arxiv-long-0252      clean=0.62 dec15=0.955 ver=0.955 PASS  passed=51/80  action=accept_revised    t=113s
+  [176] arxiv-long-0203      clean=0.62 dec15=0.719 ver=0.719 fail  passed=51/80  action=accept_revised    t=239s
+  [177] arxiv-long-0416      clean=0.61 dec15=0.610 ver=0.928 fail  passed=51/80  action=accept_revised    t=209s
+  [178] arxiv-long-0311      clean=0.61 dec15=0.289 ver=0.990 PASS  passed=52/80  action=accept_revised    t=176s
+  [179] arxiv-long-0262      clean=0.60 dec15=0.248 ver=0.274 fail  passed=52/80  action=accept_revised    t=128s
+  [180] arxiv-long-0406      clean=0.59 dec15=0.954 ver=0.785 fail  passed=52/80  action=accept_revised    t=147s
+  [181] arxiv-long-0230      clean=0.59 dec15=0.434 ver=0.434 fail  passed=52/80  action=accept_first      t=106s
+  [182] arxiv-long-0274      clean=0.59 dec15=0.964 ver=0.964 PASS  passed=53/80  action=accept_first      t=145s
+  [183] arxiv-long-0040      clean=0.59 dec15=0.824 ver=0.824 fail  passed=53/80  action=accept_first      t=161s
+  [184] arxiv-long-0287      clean=0.59 dec15=0.344 ver=0.000 fail  passed=53/80  action=reject            t=206s
+  [185] arxiv-long-0422      clean=0.58 dec15=0.245 ver=0.000 fail  passed=53/80  action=reject            t=133s
+  [186] arxiv-long-0161      clean=0.58 dec15=0.947 ver=0.965 PASS  passed=54/80  action=accept_revised    t=163s
+  [187] arxiv-long-0116      clean=0.57 dec15=0.794 ver=0.794 fail  passed=54/80  action=accept_revised    t=122s
+  [188] arxiv-long-0064      clean=0.56 dec15=0.845 ver=0.845 fail  passed=54/80  action=accept_revised    t=114s
+  [189] arxiv-long-0109      clean=0.56 dec15=0.802 ver=0.802 fail  passed=54/80  action=accept_first      t=63s
+  [190] arxiv-long-0379      clean=0.55 dec15=0.481 ver=0.481 fail  passed=54/80  action=accept_first      t=116s
+  [191] arxiv-long-0384      clean=0.54 dec15=0.654 ver=0.654 fail  passed=54/80  action=accept_first      t=103s
+  [192] arxiv-long-0185      clean=0.54 dec15=0.444 ver=0.955 PASS  passed=55/80  action=accept_revised    t=147s
+  [193] arxiv-long-0345      clean=0.54 dec15=0.742 ver=0.742 fail  passed=55/80  action=accept_first      t=114s
+  [194] arxiv-long-0094      clean=0.54 dec15=0.479 ver=0.000 fail  passed=55/80  action=reject            t=106s
+  [195] arxiv-long-0280      clean=0.54 dec15=0.934 ver=0.934 fail  passed=55/80  action=accept_first      t=105s
+  [196] arxiv-long-0043      clean=0.53 dec15=0.354 ver=0.000 fail  passed=55/80  action=reject            t=161s
+  [197] arxiv-long-0216      clean=0.52 dec15=0.924 ver=0.924 fail  passed=55/80  action=accept_first      t=70s
+  [198] arxiv-long-0357      clean=0.51 dec15=0.743 ver=0.733 fail  passed=55/80  action=accept_revised    t=107s
+  [199] arxiv-long-0253      clean=0.51 dec15=0.751 ver=0.751 fail  passed=55/80  action=accept_first      t=115s
+  [200] arxiv-long-0129      clean=0.51 dec15=0.973 ver=0.973 PASS  passed=56/80  action=accept_first      t=73s
+  [201] arxiv-long-0284      clean=0.50 dec15=0.876 ver=0.977 PASS  passed=57/80  action=accept_revised    t=158s
+  [202] arxiv-long-0037      clean=0.49 dec15=0.952 ver=0.952 PASS  passed=58/80  action=accept_first      t=84s
+  [203] arxiv-long-0273      clean=0.49 dec15=0.728 ver=0.728 fail  passed=58/80  action=accept_first      t=162s
+  [204] arxiv-long-0313      clean=0.49 dec15=0.449 ver=0.662 fail  passed=58/80  action=accept_revised    t=149s
+  [205] arxiv-long-0099      clean=0.48 dec15=0.972 ver=0.972 PASS  passed=59/80  action=accept_first      t=154s
+  [206] arxiv-long-0072      clean=0.48 dec15=0.748 ver=0.909 fail  passed=59/80  action=accept_revised    t=110s
+  [207] arxiv-long-0140      clean=0.47 dec15=0.806 ver=0.806 fail  passed=59/80  action=accept_first      t=111s
+  [208] arxiv-long-0156      clean=0.47 dec15=0.191 ver=0.963 PASS  passed=60/80  action=accept_revised    t=160s
+  [209] arxiv-long-0073      clean=0.47 dec15=0.436 ver=0.436 fail  passed=60/80  action=accept_first      t=161s
+  [210] arxiv-long-0320      clean=0.47 dec15=0.278 ver=0.964 PASS  passed=61/80  action=accept_revised    t=109s
+  [211] arxiv-long-0405      clean=0.46 dec15=0.933 ver=0.933 fail  passed=61/80  action=accept_first      t=136s
+  [212] arxiv-long-0393      clean=0.46 dec15=0.535 ver=0.535 fail  passed=61/80  action=accept_first      t=95s
+  [213] arxiv-long-0306      clean=0.46 dec15=0.927 ver=0.927 fail  passed=61/80  action=accept_first      t=165s
+  [214] arxiv-long-0248      clean=0.46 dec15=0.445 ver=0.000 fail  passed=61/80  action=reject            t=122s
+  [215] arxiv-long-0219      clean=0.46 dec15=0.973 ver=0.973 PASS  passed=62/80  action=accept_first      t=78s
+  [216] arxiv-long-0003      clean=0.45 dec15=0.812 ver=0.812 fail  passed=62/80  action=accept_first      t=128s
+  [217] arxiv-long-0091      clean=0.45 dec15=0.958 ver=0.962 PASS  passed=63/80  action=accept_revised    t=165s
+  [218] arxiv-long-0050      clean=0.44 dec15=0.838 ver=0.838 fail  passed=63/80  action=accept_revised    t=108s
+  [219] arxiv-long-0121      clean=0.44 dec15=0.438 ver=0.438 fail  passed=63/80  action=accept_revised    t=84s
+  [220] arxiv-long-0289      clean=0.44 dec15=0.932 ver=0.932 fail  passed=63/80  action=accept_first      t=74s
+  [221] arxiv-long-0417      clean=0.44 dec15=0.747 ver=0.747 fail  passed=63/80  action=accept_first      t=114s
+  [222] arxiv-long-0264      clean=0.43 dec15=0.979 ver=0.979 PASS  passed=64/80  action=accept_first      t=170s
+  [223] arxiv-long-0395      clean=0.43 dec15=0.573 ver=0.573 fail  passed=64/80  action=accept_first      t=82s
+  [224] arxiv-long-0142      clean=0.42 dec15=0.802 ver=0.802 fail  passed=64/80  action=accept_first      t=589s
+  [225] arxiv-long-0108      clean=0.42 dec15=0.641 ver=0.641 fail  passed=64/80  action=accept_first      t=167s
+  [226] arxiv-long-0346      clean=0.42 dec15=0.752 ver=0.752 fail  passed=64/80  action=accept_first      t=146s
+  [227] arxiv-long-0271      clean=0.42 dec15=0.412 ver=0.412 fail  passed=64/80  action=accept_first      t=77s
+  [228] arxiv-long-0205      clean=0.42 dec15=0.414 ver=0.414 fail  passed=64/80  action=accept_first      t=79s
+  [229] arxiv-long-0085      clean=0.41 dec15=0.317 ver=0.317 fail  passed=64/80  action=accept_first      t=137s
+  [230] arxiv-long-0390      clean=0.41 dec15=0.769 ver=0.769 fail  passed=64/80  action=accept_first      t=144s
+  [231] arxiv-long-0002      clean=0.41 dec15=0.753 ver=0.753 fail  passed=64/80  action=accept_first      t=143s
+  [232] arxiv-long-0408      clean=0.41 dec15=0.833 ver=0.833 fail  passed=64/80  action=accept_first      t=59s
+  [233] arxiv-long-0376      clean=0.41 dec15=0.959 ver=0.959 PASS  passed=65/80  action=accept_first      t=149s
+  [234] arxiv-long-0162      clean=0.41 dec15=0.977 ver=0.977 PASS  passed=66/80  action=accept_first      t=168s
+  [235] arxiv-long-0180      clean=0.40 dec15=0.982 ver=0.982 PASS  passed=67/80  action=accept_first      t=73s
+  [236] arxiv-long-0343      clean=0.40 dec15=0.284 ver=0.750 fail  passed=67/80  action=accept_revised    t=162s
+  [237] arxiv-long-0315      clean=0.40 dec15=0.322 ver=0.000 fail  passed=67/80  action=reject            t=101s
+  [238] arxiv-long-0163      clean=0.39 dec15=0.938 ver=0.938 fail  passed=67/80  action=accept_first      t=104s
+  [239] arxiv-long-0227      clean=0.39 dec15=0.968 ver=0.968 PASS  passed=68/80  action=accept_first      t=77s
+  [240] arxiv-long-0404      clean=0.39 dec15=0.377 ver=0.000 fail  passed=68/80  action=reject            t=128s
+  [241] arxiv-long-0364      clean=0.39 dec15=0.940 ver=0.982 PASS  passed=69/80  action=accept_revised    t=132s
+  [242] arxiv-long-0260      clean=0.39 dec15=0.396 ver=0.956 PASS  passed=70/80  action=accept_revised    t=156s
+  [243] arxiv-long-0383      clean=0.38 dec15=0.930 ver=0.977 PASS  passed=71/80  action=accept_revised    t=161s
+  [244] arxiv-long-0372      clean=0.37 dec15=0.670 ver=0.670 fail  passed=71/80  action=accept_first      t=130s
+  [245] arxiv-long-0086      clean=0.37 dec15=0.605 ver=0.000 fail  passed=71/80  action=reject            t=139s
+  [246] arxiv-long-0101      clean=0.36 dec15=0.355 ver=0.000 fail  passed=71/80  action=reject            t=155s
+  [247] arxiv-long-0090      clean=0.36 dec15=0.374 ver=0.000 fail  passed=71/80  action=reject            t=99s
+  [248] arxiv-long-0307      clean=0.36 dec15=0.356 ver=0.485 fail  passed=71/80  action=accept_revised    t=138s
+  [249] arxiv-long-0398      clean=0.36 dec15=0.697 ver=0.697 fail  passed=71/80  action=accept_first      t=63s
+  [250] arxiv-long-0125      clean=0.36 dec15=0.933 ver=0.933 fail  passed=71/80  action=accept_first      t=108s
+  [251] arxiv-long-0012      clean=0.36 dec15=0.407 ver=0.000 fail  passed=71/80  action=reject            t=125s
+  [252] arxiv-long-0026      clean=0.35 dec15=0.463 ver=0.791 fail  passed=71/80  action=accept_revised    t=594s
+  [253] arxiv-long-0212      clean=0.35 dec15=0.928 ver=0.729 fail  passed=71/80  action=accept_revised    t=132s
+  [254] arxiv-long-0263      clean=0.35 dec15=0.275 ver=0.000 fail  passed=71/80  action=reject            t=66s
+  [255] arxiv-long-0286      clean=0.34 dec15=0.456 ver=0.000 fail  passed=71/80  action=reject            t=129s
+  [256] arxiv-long-0213      clean=0.34 dec15=0.352 ver=0.000 fail  passed=71/80  action=reject            t=163s
+  [257] arxiv-long-0354      clean=0.34 dec15=0.974 ver=0.974 PASS  passed=72/80  action=accept_first      t=95s
+  [258] arxiv-long-0362      clean=0.34 dec15=0.349 ver=0.979 PASS  passed=73/80  action=accept_revised    t=157s
+  [259] arxiv-long-0381      clean=0.33 dec15=0.329 ver=0.329 fail  passed=73/80  action=accept_first      t=136s
+  [260] arxiv-long-0187      clean=0.33 dec15=0.365 ver=0.000 fail  passed=73/80  action=reject            t=103s
+  [261] arxiv-long-0316      clean=0.33 dec15=0.990 ver=0.990 PASS  passed=74/80  action=accept_first      t=153s
+  [262] arxiv-long-0182      clean=0.33 dec15=0.984 ver=0.984 PASS  passed=75/80  action=accept_first      t=150s
+  [263] arxiv-long-0293      clean=0.32 dec15=0.305 ver=0.305 fail  passed=75/80  action=accept_revised    t=113s
+  [264] arxiv-long-0298      clean=0.32 dec15=0.952 ver=0.952 PASS  passed=76/80  action=accept_first      t=106s
+  [265] arxiv-long-0247      clean=0.32 dec15=0.972 ver=0.652 fail  passed=76/80  action=accept_revised    t=134s
+  [266] arxiv-long-0019      clean=0.32 dec15=0.679 ver=0.987 PASS  passed=77/80  action=accept_revised    t=139s
+  [267] arxiv-long-0032      clean=0.32 dec15=0.284 ver=0.284 fail  passed=77/80  action=accept_first      t=108s
+  [268] arxiv-long-0389      clean=0.32 dec15=0.315 ver=0.043 fail  passed=77/80  action=accept_revised    t=96s
+  [269] arxiv-long-0204      clean=0.32 dec15=0.311 ver=0.000 fail  passed=77/80  action=reject            t=97s
+  [270] arxiv-long-0097      clean=0.32 dec15=0.983 ver=0.983 PASS  passed=78/80  action=accept_first      t=156s
+  [271] arxiv-long-0115      clean=0.31 dec15=0.759 ver=0.735 fail  passed=78/80  action=accept_revised    t=168s
+  [272] arxiv-long-0244      clean=0.31 dec15=0.309 ver=0.000 fail  passed=78/80  action=reject            t=88s
+  [273] arxiv-long-0368      clean=0.30 dec15=0.498 ver=0.937 fail  passed=78/80  action=accept_revised    t=126s
+  [274] arxiv-long-0191      clean=0.30 dec15=0.294 ver=0.038 fail  passed=78/80  action=accept_revised    t=96s
+  [275] arxiv-long-0178      clean=0.29 dec15=0.288 ver=0.800 fail  passed=78/80  action=accept_revised    t=121s
+  [276] arxiv-long-0314      clean=0.28 dec15=0.302 ver=0.816 fail  passed=78/80  action=accept_revised    t=124s
+  [277] arxiv-long-0197      clean=0.28 dec15=0.249 ver=0.000 fail  passed=78/80  action=reject            t=172s
+  [278] arxiv-long-0328      clean=0.26 dec15=0.302 ver=0.851 fail  passed=78/80  action=accept_revised    t=153s
+  [279] arxiv-long-0133      clean=0.25 dec15=0.657 ver=0.657 fail  passed=78/80  action=accept_first      t=99s
+  [280] arxiv-long-0419      clean=0.24 dec15=0.258 ver=0.000 fail  passed=78/80  action=reject            t=134s
+  [281] arxiv-long-0087      clean=0.24 dec15=0.847 ver=0.000 fail  passed=78/80  action=reject            t=120s
+  [282] arxiv-long-0081      clean=0.24 dec15=0.860 ver=0.860 fail  passed=78/80  action=accept_first      t=129s
+  [283] arxiv-long-0358      clean=0.23 dec15=0.955 ver=0.955 PASS  passed=79/80  action=accept_first      t=52s
+  [284] arxiv-long-0330      clean=0.23 dec15=0.248 ver=0.782 fail  passed=79/80  action=accept_revised    t=134s
+  [285] arxiv-long-0068      clean=0.22 dec15=0.904 ver=0.000 fail  passed=79/80  action=reject            t=138s
+  [286] arxiv-long-0374      clean=0.20 dec15=0.220 ver=0.676 fail  passed=79/80  action=accept_revised    t=116s
+  [287] arxiv-long-0075      clean=0.16 dec15=0.187 ver=0.000 fail  passed=79/80  action=reject            t=84s
+  [288] arxiv-long-0246      clean=0.15 dec15=0.701 ver=0.000 fail  passed=79/80  action=reject            t=125s
+  [289] arxiv-long-0055      clean=0.08 dec15=0.968 ver=0.699 fail  passed=79/80  action=accept_revised    t=134s
+  [290] arxiv-long-0261      clean=0.07 dec15=0.694 ver=0.694 fail  passed=79/80  action=accept_first      t=98s
+  [291] arxiv-long-0342      clean=0.05 dec15=0.883 ver=0.975 PASS  passed=80/80  action=accept_revised    t=117s
+[stop] reached target 80 new passing records
+
+[done] screened 291 fresh candidates in 623.9 min
+[done] total passing (+Ver >= 0.95): 80 (target 80)

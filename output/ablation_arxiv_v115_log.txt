@@ -1,0 +1,1059 @@
+2026-04-15 10:51:20,210 [INFO] Using default tokenizer.
+2026-04-15 10:51:20,212 [INFO] Loading model...
+2026-04-15 10:51:24,017 [INFO] Loading DeepSeek-OCR from /root/OCR/DeepSeek-OCR (dtype=torch.bfloat16 device=cuda)…
+You are using a model of type deepseek_vl_v2 to instantiate a model of type DeepseekOCR. This is not supported for all configurations of models and can yield errors.
+DeepseekV2ForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly overwritten. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+Some weights of DeepseekOCRForCausalLM were not initialized from the model checkpoint at /root/OCR/DeepSeek-OCR and are newly initialized: ['model.vision_model.embeddings.position_ids']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+2026-04-15 10:51:32,557 [INFO] DeepSeek-OCR loaded.
+2026-04-15 10:51:32,558 [INFO] Model loaded. Starting experiments.
+2026-04-15 10:51:32,562 [INFO] Resumed 35 records for arxiv@15dB
+2026-04-15 10:51:32,562 [INFO] [arxiv@15dB] Running 80 remaining (of 115 total)
+2026-04-15 10:51:32,562 [INFO] [arxiv@15dB] [36/115] arxiv-long-0021
+/home/vipuser/miniconda3/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+The `seen_tokens` attribute is deprecated and will be removed in v4.41. Use the `cache_position` model input instead.
+`get_max_cache()` is deprecated for all Cache classes. Use `get_max_cache_shape()` instead. Calling `get_max_cache()` will raise error from v4.48
+The attention layers in this model are transitioning from computing the RoPE embeddings internally through `position_ids` (2D tensor with the indexes of the tokens), to using externally computed `position_embeddings` (Tuple of tensors, containing cos and sin). In v4.46 `position_ids` will be removed and `position_embeddings` will be mandatory.
+2026-04-15 10:52:44,686 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+/home/vipuser/miniconda3/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+2026-04-15 10:54:06,323 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|36/115|action=accept_first|dec_only=0.9800|+ver=0.9800|CR=2.08x|154s
+2026-04-15 10:54:07,482 [INFO] [arxiv@15dB] [37/115] arxiv-long-0181
+2026-04-15 10:55:15,593 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 10:56:28,937 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|37/115|action=accept_revised|dec_only=0.3498|+ver=0.7991|CR=1.92x|141s
+2026-04-15 10:56:30,070 [INFO] [arxiv@15dB] [38/115] arxiv-long-0392
+2026-04-15 10:58:11,406 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 10:59:11,413 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|38/115|action=accept_first|dec_only=0.9669|+ver=0.9669|CR=2.13x|161s
+2026-04-15 10:59:12,577 [INFO] [arxiv@15dB] [39/115] arxiv-long-0150
+2026-04-15 11:00:25,140 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 11:01:03,151 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|39/115|action=reject|dec_only=0.3712|+ver=0.0000|CR=2.22x|111s
+2026-04-15 11:01:04,242 [INFO] [arxiv@15dB] [40/115] arxiv-long-0258
+2026-04-15 11:02:10,230 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 11:02:52,956 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|40/115|action=accept_revised|dec_only=0.3880|+ver=0.1252|CR=2.50x|109s
+2026-04-15 11:02:54,069 [INFO] [arxiv@15dB] [41/115] arxiv-long-0128
+2026-04-15 11:04:08,450 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 11:05:24,564 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|41/115|action=accept_revised|dec_only=0.9748|+ver=0.9726|CR=1.98x|150s
+2026-04-15 11:05:25,738 [INFO] [arxiv@15dB] [42/115] arxiv-long-0126
+2026-04-15 11:06:40,446 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 11:07:52,787 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|42/115|action=accept_revised|dec_only=0.9864|+ver=0.9821|CR=2.20x|147s
+2026-04-15 11:07:53,960 [INFO] [arxiv@15dB] [43/115] arxiv-long-0237
+2026-04-15 11:09:00,113 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 11:10:22,934 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|43/115|action=accept_revised|dec_only=0.4234|+ver=0.7509|CR=2.15x|149s
+2026-04-15 11:10:24,057 [INFO] [arxiv@15dB] [44/115] arxiv-long-0053
+2026-04-15 11:11:31,561 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 11:12:33,832 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|44/115|action=accept_revised|dec_only=0.7310|+ver=0.8074|CR=1.88x|130s
+2026-04-15 11:12:34,950 [INFO] [arxiv@15dB] [45/115] arxiv-long-0391
+2026-04-15 11:13:53,289 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 11:15:17,717 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|45/115|action=accept_revised|dec_only=0.9027|+ver=0.9773|CR=2.60x|163s
+2026-04-15 11:15:18,940 [INFO] [arxiv@15dB] [46/115] arxiv-long-0067
+2026-04-15 11:16:25,874 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 11:17:58,753 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|46/115|action=accept_revised|dec_only=0.6582|+ver=0.9742|CR=1.59x|160s
+2026-04-15 11:17:59,820 [INFO] [arxiv@15dB] [47/115] arxiv-long-0268
+2026-04-15 11:19:08,816 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 11:20:20,139 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|47/115|action=accept_first|dec_only=0.9540|+ver=0.9540|CR=1.93x|140s
+2026-04-15 11:20:21,260 [INFO] [arxiv@15dB] [48/115] arxiv-long-0333
+2026-04-15 11:21:51,763 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|48/115|action=accept_first|dec_only=0.9903|+ver=0.9903|CR=2.50x|91s
+2026-04-15 11:21:53,029 [INFO] [arxiv@15dB] [49/115] arxiv-long-0365
+2026-04-15 11:23:36,979 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 11:24:41,257 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|49/115|action=accept_revised|dec_only=0.4369|+ver=0.9655|CR=2.18x|168s
+2026-04-15 11:24:42,447 [INFO] [arxiv@15dB] [50/115] arxiv-long-0135
+2026-04-15 11:27:03,851 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 11:28:03,324 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|50/115|action=accept_revised|dec_only=0.4620|+ver=0.4620|CR=2.92x|201s
+2026-04-15 11:28:04,591 [INFO] [arxiv@15dB] [51/115] arxiv-long-0327
+2026-04-15 11:29:19,489 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 11:30:35,120 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|51/115|action=accept_revised|dec_only=0.9568|+ver=0.9754|CR=1.98x|151s
+2026-04-15 11:30:36,289 [INFO] [arxiv@15dB] [52/115] arxiv-long-0356
+2026-04-15 11:31:55,834 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 11:33:16,552 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|52/115|action=accept_revised|dec_only=0.6808|+ver=0.7020|CR=1.85x|160s
+2026-04-15 11:33:17,626 [INFO] [arxiv@15dB] [53/115] arxiv-long-0119
+2026-04-15 11:34:56,835 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 11:35:34,391 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|53/115|action=accept_first|dec_only=0.7764|+ver=0.7764|CR=1.91x|137s
+2026-04-15 11:35:35,493 [INFO] [arxiv@15dB] [54/115] arxiv-long-0369
+2026-04-15 11:37:08,297 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 11:37:45,781 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|54/115|action=accept_first|dec_only=0.9518|+ver=0.9518|CR=2.23x|130s
+2026-04-15 11:37:46,955 [INFO] [arxiv@15dB] [55/115] arxiv-long-0318
+2026-04-15 11:39:03,223 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 11:40:39,698 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|55/115|action=accept_revised|dec_only=0.9591|+ver=0.6925|CR=2.39x|173s
+2026-04-15 11:40:40,934 [INFO] [arxiv@15dB] [56/115] arxiv-long-0061
+2026-04-15 11:41:50,215 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 11:43:13,742 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|56/115|action=accept_revised|dec_only=0.8039|+ver=0.7667|CR=1.99x|153s
+2026-04-15 11:43:14,905 [INFO] [arxiv@15dB] [57/115] arxiv-long-0276
+2026-04-15 11:44:20,861 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 11:45:18,129 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|57/115|action=accept_first|dec_only=0.9640|+ver=0.9640|CR=1.89x|123s
+2026-04-15 11:45:19,267 [INFO] [arxiv@15dB] [58/115] arxiv-long-0283
+2026-04-15 11:46:18,648 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 11:48:03,075 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|58/115|action=accept_revised|dec_only=0.8207|+ver=0.9864|CR=2.05x|164s
+2026-04-15 11:48:04,253 [INFO] [arxiv@15dB] [59/115] arxiv-long-0243
+2026-04-15 11:49:04,557 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 11:50:21,658 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|59/115|action=accept_revised|dec_only=0.7825|+ver=0.7703|CR=2.44x|137s
+2026-04-15 11:50:22,806 [INFO] [arxiv@15dB] [60/115] arxiv-long-0238
+2026-04-15 11:51:43,535 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 11:53:13,038 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|60/115|action=accept_first|dec_only=0.7973|+ver=0.7973|CR=2.04x|170s
+2026-04-15 11:53:14,141 [INFO] [arxiv@15dB] [61/115] arxiv-long-0100
+2026-04-15 11:54:08,091 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|61/115|action=accept_first|dec_only=0.9550|+ver=0.9550|CR=1.59x|54s
+2026-04-15 11:54:09,195 [INFO] [arxiv@15dB] [62/115] arxiv-long-0131
+2026-04-15 11:55:25,188 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 11:56:21,253 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|62/115|action=accept_revised|dec_only=0.9961|+ver=0.9961|CR=2.35x|132s
+2026-04-15 11:56:22,479 [INFO] [arxiv@15dB] [63/115] arxiv-long-0056
+2026-04-15 11:57:43,942 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|63/115|action=accept_first|dec_only=0.9800|+ver=0.9800|CR=2.18x|81s
+2026-04-15 11:57:45,113 [INFO] [arxiv@15dB] [64/115] arxiv-long-0224
+2026-04-15 11:58:57,892 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 11:59:31,413 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|64/115|action=accept_first|dec_only=0.9631|+ver=0.9631|CR=2.03x|106s
+2026-04-15 11:59:32,565 [INFO] [arxiv@15dB] [65/115] arxiv-long-0411
+2026-04-15 12:00:53,683 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|65/115|action=accept_first|dec_only=0.7912|+ver=0.7912|CR=2.82x|81s
+2026-04-15 12:00:54,887 [INFO] [arxiv@15dB] [66/115] arxiv-long-0200
+2026-04-15 12:02:06,489 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 12:03:14,428 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|66/115|action=accept_first|dec_only=0.9736|+ver=0.9736|CR=2.29x|140s
+2026-04-15 12:03:15,591 [INFO] [arxiv@15dB] [67/115] arxiv-long-0296
+2026-04-15 12:04:28,438 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 12:05:40,888 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|67/115|action=accept_revised|dec_only=0.3990|+ver=0.7674|CR=2.53x|145s
+2026-04-15 12:05:42,064 [INFO] [arxiv@15dB] [68/115] arxiv-long-0402
+2026-04-15 12:06:43,580 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 12:07:55,496 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|68/115|action=accept_revised|dec_only=0.5183|+ver=0.9808|CR=1.80x|133s
+2026-04-15 12:07:56,582 [INFO] [arxiv@15dB] [69/115] arxiv-long-0201
+2026-04-15 12:09:15,105 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 12:10:12,415 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|69/115|action=accept_revised|dec_only=0.9540|+ver=0.9536|CR=2.14x|136s
+2026-04-15 12:10:13,554 [INFO] [arxiv@15dB] [70/115] arxiv-long-0281
+2026-04-15 12:11:20,077 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|70/115|action=accept_first|dec_only=0.5830|+ver=0.5830|CR=2.29x|67s
+2026-04-15 12:11:21,183 [INFO] [arxiv@15dB] [71/115] arxiv-long-0382
+2026-04-15 12:12:20,288 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 12:14:13,013 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|71/115|action=accept_revised|dec_only=0.7299|+ver=0.7651|CR=2.19x|172s
+2026-04-15 12:14:14,163 [INFO] [arxiv@15dB] [72/115] arxiv-long-0312
+2026-04-15 12:15:28,233 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 12:16:45,816 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|72/115|action=accept_revised|dec_only=0.3654|+ver=0.9769|CR=2.53x|152s
+2026-04-15 12:16:47,035 [INFO] [arxiv@15dB] [73/115] arxiv-long-0232
+2026-04-15 12:18:02,476 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 12:18:47,921 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|73/115|action=accept_revised|dec_only=0.8451|+ver=0.8451|CR=2.34x|121s
+2026-04-15 12:18:49,073 [INFO] [arxiv@15dB] [74/115] arxiv-long-0396
+2026-04-15 12:19:49,624 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 12:20:34,649 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|74/115|action=accept_first|dec_only=0.8465|+ver=0.8465|CR=2.20x|106s
+2026-04-15 12:20:35,843 [INFO] [arxiv@15dB] [75/115] arxiv-long-0409
+2026-04-15 12:21:52,908 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 12:23:00,908 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|75/115|action=accept_revised|dec_only=0.9770|+ver=0.7092|CR=2.09x|145s
+2026-04-15 12:23:02,024 [INFO] [arxiv@15dB] [76/115] arxiv-long-0397
+2026-04-15 12:24:10,385 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 12:25:14,634 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|76/115|action=reject|dec_only=0.3356|+ver=0.0000|CR=2.07x|133s
+2026-04-15 12:25:15,712 [INFO] [arxiv@15dB] [77/115] arxiv-long-0058
+2026-04-15 12:26:31,935 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 12:27:13,103 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|77/115|action=accept_revised|dec_only=0.9516|+ver=0.0424|CR=2.20x|117s
+2026-04-15 12:27:14,194 [INFO] [arxiv@15dB] [78/115] arxiv-long-0214
+2026-04-15 12:28:29,419 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 12:30:14,586 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|78/115|action=accept_first|dec_only=0.9857|+ver=0.9857|CR=2.16x|180s
+2026-04-15 12:30:15,765 [INFO] [arxiv@15dB] [79/115] arxiv-long-0332
+2026-04-15 12:31:47,944 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 12:33:22,698 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|79/115|action=accept_first|dec_only=0.7203|+ver=0.7203|CR=2.73x|187s
+2026-04-15 12:33:23,954 [INFO] [arxiv@15dB] [80/115] arxiv-long-0323
+2026-04-15 12:35:00,400 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 12:36:05,542 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|80/115|action=accept_first|dec_only=0.8771|+ver=0.8771|CR=2.12x|162s
+2026-04-15 12:36:06,673 [INFO] [arxiv@15dB] [81/115] arxiv-long-0082
+2026-04-15 12:37:08,790 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 12:38:13,338 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|81/115|action=accept_revised|dec_only=0.5991|+ver=0.9667|CR=1.76x|127s
+2026-04-15 12:38:14,481 [INFO] [arxiv@15dB] [82/115] arxiv-long-0171
+2026-04-15 12:39:57,200 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 12:41:08,154 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|82/115|action=accept_first|dec_only=0.6558|+ver=0.6558|CR=2.18x|174s
+2026-04-15 12:41:09,330 [INFO] [arxiv@15dB] [83/115] arxiv-long-0380
+2026-04-15 12:42:48,510 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 12:44:10,765 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|83/115|action=accept_first|dec_only=0.7742|+ver=0.7742|CR=2.49x|181s
+2026-04-15 12:44:11,886 [INFO] [arxiv@15dB] [84/115] arxiv-long-0288
+2026-04-15 12:45:06,954 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 12:45:38,187 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|84/115|action=accept_revised|dec_only=0.9636|+ver=0.0830|CR=2.08x|86s
+2026-04-15 12:45:39,260 [INFO] [arxiv@15dB] [85/115] arxiv-long-0136
+2026-04-15 12:46:30,897 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 12:47:28,736 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|85/115|action=accept_revised|dec_only=0.2659|+ver=0.9863|CR=1.72x|109s
+2026-04-15 12:47:29,860 [INFO] [arxiv@15dB] [86/115] arxiv-long-0252
+2026-04-15 12:48:31,210 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 12:49:24,030 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|86/115|action=accept_first|dec_only=0.9516|+ver=0.9516|CR=2.37x|114s
+2026-04-15 12:49:25,243 [INFO] [arxiv@15dB] [87/115] arxiv-long-0311
+2026-04-15 12:50:31,772 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 12:51:28,153 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|87/115|action=accept_revised|dec_only=0.2925|+ver=0.9763|CR=2.08x|123s
+2026-04-15 12:51:29,269 [INFO] [arxiv@15dB] [88/115] arxiv-long-0274
+2026-04-15 12:52:25,615 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 12:53:26,780 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|88/115|action=accept_first|dec_only=0.9379|+ver=0.9379|CR=2.21x|118s
+2026-04-15 12:53:27,979 [INFO] [arxiv@15dB] [89/115] arxiv-long-0161
+2026-04-15 12:54:40,545 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 12:56:19,186 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|89/115|action=accept_revised|dec_only=0.9515|+ver=0.9654|CR=1.82x|171s
+2026-04-15 12:56:20,299 [INFO] [arxiv@15dB] [90/115] arxiv-long-0185
+2026-04-15 12:57:18,815 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 12:59:08,099 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|90/115|action=accept_revised|dec_only=0.5103|+ver=0.9789|CR=2.26x|168s
+2026-04-15 12:59:09,270 [INFO] [arxiv@15dB] [91/115] arxiv-long-0129
+2026-04-15 13:00:23,448 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 13:01:25,861 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|91/115|action=accept_first|dec_only=0.9771|+ver=0.9771|CR=1.93x|137s
+2026-04-15 13:01:26,989 [INFO] [arxiv@15dB] [92/115] arxiv-long-0284
+2026-04-15 13:02:38,277 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 13:03:21,655 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|92/115|action=accept_first|dec_only=0.7666|+ver=0.7666|CR=2.24x|115s
+2026-04-15 13:03:22,829 [INFO] [arxiv@15dB] [93/115] arxiv-long-0037
+2026-04-15 13:04:36,856 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|93/115|action=accept_first|dec_only=0.9255|+ver=0.9255|CR=2.89x|74s
+2026-04-15 13:04:38,185 [INFO] [arxiv@15dB] [94/115] arxiv-long-0099
+2026-04-15 13:06:05,178 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 13:07:04,997 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|94/115|action=accept_first|dec_only=0.7255|+ver=0.7255|CR=2.19x|147s
+2026-04-15 13:07:06,168 [INFO] [arxiv@15dB] [95/115] arxiv-long-0156
+2026-04-15 13:08:09,451 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 13:09:13,835 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|95/115|action=accept_revised|dec_only=0.2002|+ver=0.9751|CR=2.12x|128s
+2026-04-15 13:09:14,984 [INFO] [arxiv@15dB] [96/115] arxiv-long-0320
+2026-04-15 13:10:14,204 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 13:11:22,386 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|96/115|action=accept_revised|dec_only=0.2744|+ver=0.9660|CR=1.87x|127s
+2026-04-15 13:11:23,556 [INFO] [arxiv@15dB] [97/115] arxiv-long-0219
+2026-04-15 13:12:28,942 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 13:13:37,033 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|97/115|action=reject|dec_only=0.5028|+ver=0.0000|CR=2.53x|133s
+2026-04-15 13:13:38,109 [INFO] [arxiv@15dB] [98/115] arxiv-long-0091
+2026-04-15 13:15:02,881 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 13:16:22,890 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|98/115|action=accept_revised|dec_only=0.9609|+ver=0.9656|CR=2.71x|165s
+2026-04-15 13:16:24,213 [INFO] [arxiv@15dB] [99/115] arxiv-long-0264
+2026-04-15 13:17:25,573 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 13:18:43,705 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|99/115|action=accept_revised|dec_only=0.9641|+ver=0.9366|CR=2.72x|139s
+2026-04-15 13:18:44,969 [INFO] [arxiv@15dB] [100/115] arxiv-long-0376
+2026-04-15 13:19:56,930 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 13:20:59,718 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|100/115|action=accept_revised|dec_only=0.9621|+ver=0.8030|CR=1.72x|135s
+2026-04-15 13:21:00,805 [INFO] [arxiv@15dB] [101/115] arxiv-long-0162
+2026-04-15 13:22:12,994 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 13:22:49,491 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|101/115|action=accept_first|dec_only=0.9648|+ver=0.9648|CR=2.47x|109s
+2026-04-15 13:22:50,675 [INFO] [arxiv@15dB] [102/115] arxiv-long-0180
+2026-04-15 13:24:06,499 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 13:25:20,637 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|102/115|action=accept_first|dec_only=0.9727|+ver=0.9727|CR=2.15x|150s
+2026-04-15 13:25:21,787 [INFO] [arxiv@15dB] [103/115] arxiv-long-0227
+2026-04-15 13:26:34,787 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|103/115|action=accept_first|dec_only=0.9644|+ver=0.9644|CR=2.18x|73s
+2026-04-15 13:26:35,943 [INFO] [arxiv@15dB] [104/115] arxiv-long-0364
+2026-04-15 13:27:49,397 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 13:29:02,931 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|104/115|action=accept_revised|dec_only=0.9530|+ver=0.9592|CR=2.31x|147s
+2026-04-15 13:29:04,125 [INFO] [arxiv@15dB] [105/115] arxiv-long-0260
+2026-04-15 13:30:15,332 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 13:31:31,878 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|105/115|action=accept_first|dec_only=0.3967|+ver=0.3967|CR=2.51x|148s
+2026-04-15 13:31:33,040 [INFO] [arxiv@15dB] [106/115] arxiv-long-0383
+2026-04-15 13:33:26,072 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 13:34:31,538 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|106/115|action=accept_revised|dec_only=0.9603|+ver=0.8475|CR=2.70x|179s
+2026-04-15 13:34:32,763 [INFO] [arxiv@15dB] [107/115] arxiv-long-0354
+2026-04-15 13:35:46,065 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|107/115|action=accept_first|dec_only=0.9702|+ver=0.9702|CR=2.45x|73s
+2026-04-15 13:35:47,240 [INFO] [arxiv@15dB] [108/115] arxiv-long-0362
+2026-04-15 13:36:56,513 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 13:38:18,822 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|108/115|action=accept_revised|dec_only=0.3475|+ver=0.9752|CR=2.40x|152s
+2026-04-15 13:38:20,049 [INFO] [arxiv@15dB] [109/115] arxiv-long-0316
+2026-04-15 13:39:11,076 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|109/115|action=accept_first|dec_only=0.9825|+ver=0.9825|CR=1.65x|51s
+2026-04-15 13:39:12,161 [INFO] [arxiv@15dB] [110/115] arxiv-long-0182
+2026-04-15 13:40:26,502 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 13:41:06,537 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|110/115|action=reject|dec_only=0.3144|+ver=0.0000|CR=2.38x|114s
+2026-04-15 13:41:07,629 [INFO] [arxiv@15dB] [111/115] arxiv-long-0298
+2026-04-15 13:42:17,194 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 13:43:19,103 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|111/115|action=accept_first|dec_only=0.2655|+ver=0.2655|CR=1.85x|131s
+2026-04-15 13:43:20,275 [INFO] [arxiv@15dB] [112/115] arxiv-long-0019
+2026-04-15 13:44:24,039 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 13:45:43,412 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|112/115|action=accept_revised|dec_only=0.6789|+ver=0.4864|CR=2.15x|143s
+2026-04-15 13:45:44,543 [INFO] [arxiv@15dB] [113/115] arxiv-long-0097
+2026-04-15 13:47:02,729 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|113/115|action=accept_first|dec_only=0.9864|+ver=0.9864|CR=2.58x|78s
+2026-04-15 13:47:04,034 [INFO] [arxiv@15dB] [114/115] arxiv-long-0358
+2026-04-15 13:47:56,749 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|114/115|action=accept_first|dec_only=0.9710|+ver=0.9710|CR=1.83x|53s
+2026-04-15 13:47:57,890 [INFO] [arxiv@15dB] [115/115] arxiv-long-0342
+2026-04-15 13:49:09,018 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|115/115|action=accept_first|dec_only=0.8784|+ver=0.8784|CR=1.72x|71s
+SUMMARY|arxiv|15dB|N=115|DecOnly=81.74%|+Ver=88.00%|CR=2.22x|Accept=97%
+2026-04-15 13:49:27,891 [INFO] Resumed 10 records for arxiv@20dB
+2026-04-15 13:49:27,891 [INFO] [arxiv@20dB] Running 105 remaining (of 115 total)
+2026-04-15 13:49:27,891 [INFO] [arxiv@20dB] [11/115] arxiv-long-0023
+2026-04-15 13:50:28,004 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 13:51:50,102 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|11/115|action=accept_revised|dec_only=0.7710|+ver=0.6831|CR=2.41x|142s
+2026-04-15 13:51:51,271 [INFO] [arxiv@20dB] [12/115] arxiv-long-0039
+2026-04-15 13:53:09,228 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|12/115|action=accept_first|dec_only=0.9610|+ver=0.9610|CR=2.41x|78s
+2026-04-15 13:53:10,400 [INFO] [arxiv@20dB] [13/115] arxiv-long-0041
+2026-04-15 13:54:46,848 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 13:55:49,562 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|13/115|action=accept_first|dec_only=0.6797|+ver=0.6797|CR=2.51x|159s
+2026-04-15 13:55:50,757 [INFO] [arxiv@20dB] [14/115] arxiv-long-0045
+2026-04-15 13:56:59,150 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 13:58:10,269 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|14/115|action=reject|dec_only=0.0407|+ver=0.0000|CR=2.13x|140s
+2026-04-15 13:58:11,334 [INFO] [arxiv@20dB] [15/115] arxiv-long-0052
+2026-04-15 13:59:22,969 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 14:00:18,787 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|15/115|action=accept_first|dec_only=0.3654|+ver=0.3654|CR=2.40x|127s
+2026-04-15 14:00:19,953 [INFO] [arxiv@20dB] [16/115] arxiv-long-0054
+2026-04-15 14:01:39,399 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 14:02:33,405 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|16/115|action=accept_first|dec_only=0.9545|+ver=0.9545|CR=2.07x|133s
+2026-04-15 14:02:34,547 [INFO] [arxiv@20dB] [17/115] arxiv-long-0092
+2026-04-15 14:03:38,221 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 14:04:43,280 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|17/115|action=accept_first|dec_only=0.7537|+ver=0.7537|CR=2.05x|129s
+2026-04-15 14:04:44,414 [INFO] [arxiv@20dB] [18/115] arxiv-long-0107
+2026-04-15 14:06:08,674 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 14:07:15,802 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|18/115|action=accept_first|dec_only=0.6412|+ver=0.6412|CR=2.09x|151s
+2026-04-15 14:07:16,973 [INFO] [arxiv@20dB] [19/115] arxiv-long-0117
+2026-04-15 14:08:24,409 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 14:09:52,575 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|19/115|action=accept_first|dec_only=0.9962|+ver=0.9962|CR=2.49x|156s
+2026-04-15 14:09:53,782 [INFO] [arxiv@20dB] [20/115] arxiv-long-0173
+2026-04-15 14:11:14,028 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 14:13:01,703 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|20/115|action=accept_revised|dec_only=0.6661|+ver=0.6596|CR=2.00x|188s
+2026-04-15 14:13:02,944 [INFO] [arxiv@20dB] [21/115] arxiv-long-0183
+2026-04-15 14:14:17,089 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 14:16:02,376 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|21/115|action=accept_revised|dec_only=0.9648|+ver=0.8549|CR=2.24x|179s
+2026-04-15 14:16:03,537 [INFO] [arxiv@20dB] [22/115] arxiv-long-0189
+2026-04-15 14:17:12,337 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 14:18:24,740 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|22/115|action=accept_first|dec_only=0.4593|+ver=0.4593|CR=2.59x|141s
+2026-04-15 14:18:25,977 [INFO] [arxiv@20dB] [23/115] arxiv-long-0215
+2026-04-15 14:19:37,391 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 14:20:44,635 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|23/115|action=accept_first|dec_only=0.7088|+ver=0.7088|CR=2.65x|139s
+2026-04-15 14:20:45,879 [INFO] [arxiv@20dB] [24/115] arxiv-long-0228
+2026-04-15 14:22:09,358 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|24/115|action=accept_first|dec_only=0.9342|+ver=0.9342|CR=2.73x|83s
+2026-04-15 14:22:10,645 [INFO] [arxiv@20dB] [25/115] arxiv-long-0245
+2026-04-15 14:22:52,210 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|25/115|action=accept_first|dec_only=0.5529|+ver=0.5529|CR=2.28x|42s
+2026-04-15 14:22:53,330 [INFO] [arxiv@20dB] [26/115] arxiv-long-0279
+2026-04-15 14:24:07,478 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 14:25:14,360 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|26/115|action=accept_revised|dec_only=0.2913|+ver=0.9612|CR=1.98x|141s
+2026-04-15 14:25:15,513 [INFO] [arxiv@20dB] [27/115] arxiv-long-0310
+2026-04-15 14:26:18,061 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 14:27:51,011 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|27/115|action=accept_revised|dec_only=0.7650|+ver=0.8188|CR=2.24x|156s
+2026-04-15 14:27:52,148 [INFO] [arxiv@20dB] [28/115] arxiv-long-0322
+2026-04-15 14:29:06,346 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|28/115|action=accept_first|dec_only=0.8183|+ver=0.8183|CR=2.46x|74s
+2026-04-15 14:29:07,506 [INFO] [arxiv@20dB] [29/115] arxiv-long-0324
+2026-04-15 14:30:17,067 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 14:30:55,668 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|29/115|action=accept_first|dec_only=0.9694|+ver=0.9694|CR=2.16x|108s
+2026-04-15 14:30:56,803 [INFO] [arxiv@20dB] [30/115] arxiv-long-0337
+2026-04-15 14:32:07,265 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 14:33:02,056 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|30/115|action=accept_first|dec_only=0.9818|+ver=0.9818|CR=2.16x|125s
+2026-04-15 14:33:03,296 [INFO] [arxiv@20dB] [31/115] arxiv-long-0347
+2026-04-15 14:34:00,358 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 14:35:27,380 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|31/115|action=accept_revised|dec_only=0.0297|+ver=0.7381|CR=2.23x|144s
+2026-04-15 14:35:28,495 [INFO] [arxiv@20dB] [32/115] arxiv-long-0361
+2026-04-15 14:36:35,264 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 14:37:31,273 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|32/115|action=accept_revised|dec_only=0.3014|+ver=0.7511|CR=2.20x|123s
+2026-04-15 14:37:32,436 [INFO] [arxiv@20dB] [33/115] arxiv-long-0401
+2026-04-15 14:38:41,812 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 14:39:58,282 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|33/115|action=accept_revised|dec_only=0.9536|+ver=0.8757|CR=2.11x|146s
+2026-04-15 14:39:59,464 [INFO] [arxiv@20dB] [34/115] arxiv-long-0415
+2026-04-15 14:41:18,363 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|34/115|action=accept_first|dec_only=0.9289|+ver=0.9289|CR=2.76x|79s
+2026-04-15 14:41:19,656 [INFO] [arxiv@20dB] [35/115] arxiv-long-0420
+2026-04-15 14:42:47,946 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 14:44:16,603 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|35/115|action=accept_first|dec_only=0.7532|+ver=0.7532|CR=2.11x|177s
+2026-04-15 14:44:17,706 [INFO] [arxiv@20dB] [36/115] arxiv-long-0021
+2026-04-15 14:45:48,633 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 14:46:33,108 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|36/115|action=accept_first|dec_only=0.5762|+ver=0.5762|CR=2.08x|135s
+2026-04-15 14:46:34,266 [INFO] [arxiv@20dB] [37/115] arxiv-long-0181
+2026-04-15 14:47:45,222 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 14:49:04,134 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|37/115|action=accept_revised|dec_only=0.3521|+ver=0.7653|CR=1.92x|150s
+2026-04-15 14:49:05,237 [INFO] [arxiv@20dB] [38/115] arxiv-long-0392
+2026-04-15 14:49:55,722 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 14:50:23,841 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|38/115|action=accept_first|dec_only=0.6225|+ver=0.6225|CR=2.13x|79s
+2026-04-15 14:50:24,943 [INFO] [arxiv@20dB] [39/115] arxiv-long-0150
+2026-04-15 14:51:41,975 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 14:52:25,397 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|39/115|action=accept_first|dec_only=0.8623|+ver=0.8623|CR=2.22x|120s
+2026-04-15 14:52:26,731 [INFO] [arxiv@20dB] [40/115] arxiv-long-0258
+2026-04-15 14:53:40,329 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 14:54:56,451 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|40/115|action=accept_revised|dec_only=0.3849|+ver=0.7923|CR=2.50x|150s
+2026-04-15 14:54:57,617 [INFO] [arxiv@20dB] [41/115] arxiv-long-0128
+2026-04-15 14:55:57,191 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 14:56:29,569 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|41/115|action=reject|dec_only=0.1237|+ver=0.0000|CR=1.98x|92s
+2026-04-15 14:56:30,596 [INFO] [arxiv@20dB] [42/115] arxiv-long-0126
+2026-04-15 14:57:58,783 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 14:59:13,133 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|42/115|action=accept_first|dec_only=0.9666|+ver=0.9666|CR=2.20x|163s
+2026-04-15 14:59:14,310 [INFO] [arxiv@20dB] [43/115] arxiv-long-0237
+2026-04-15 15:00:18,105 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 15:01:19,546 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|43/115|action=accept_first|dec_only=0.9159|+ver=0.9159|CR=2.15x|125s
+2026-04-15 15:01:20,741 [INFO] [arxiv@20dB] [44/115] arxiv-long-0053
+2026-04-15 15:03:22,967 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 15:04:42,490 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|44/115|action=accept_first|dec_only=0.8726|+ver=0.8726|CR=1.88x|202s
+2026-04-15 15:04:43,650 [INFO] [arxiv@20dB] [45/115] arxiv-long-0391
+2026-04-15 15:05:57,892 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 15:07:16,618 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|45/115|action=accept_revised|dec_only=0.9348|+ver=0.9902|CR=2.60x|153s
+2026-04-15 15:07:17,868 [INFO] [arxiv@20dB] [46/115] arxiv-long-0067
+2026-04-15 15:08:49,754 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|46/115|action=accept_first|dec_only=0.6922|+ver=0.6922|CR=1.59x|92s
+2026-04-15 15:08:50,867 [INFO] [arxiv@20dB] [47/115] arxiv-long-0268
+2026-04-15 15:10:14,025 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 15:11:41,751 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|47/115|action=accept_first|dec_only=0.8503|+ver=0.8503|CR=1.93x|171s
+2026-04-15 15:11:42,909 [INFO] [arxiv@20dB] [48/115] arxiv-long-0333
+2026-04-15 15:13:02,744 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 15:14:35,918 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|48/115|action=accept_first|dec_only=0.9396|+ver=0.9396|CR=2.50x|173s
+2026-04-15 15:14:37,154 [INFO] [arxiv@20dB] [49/115] arxiv-long-0365
+2026-04-15 15:15:59,420 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 15:17:37,817 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|49/115|action=accept_revised|dec_only=0.8406|+ver=0.7810|CR=2.18x|181s
+2026-04-15 15:17:38,930 [INFO] [arxiv@20dB] [50/115] arxiv-long-0135
+2026-04-15 15:19:13,624 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 15:20:21,561 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|50/115|action=accept_revised|dec_only=0.8120|+ver=0.8316|CR=2.92x|163s
+2026-04-15 15:20:22,773 [INFO] [arxiv@20dB] [51/115] arxiv-long-0327
+2026-04-15 15:21:42,879 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 15:22:48,261 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|51/115|action=accept_first|dec_only=0.6223|+ver=0.6223|CR=1.98x|145s
+2026-04-15 15:22:49,438 [INFO] [arxiv@20dB] [52/115] arxiv-long-0356
+2026-04-15 15:23:46,608 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 15:25:11,016 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|52/115|action=accept_first|dec_only=0.9730|+ver=0.9730|CR=1.85x|142s
+2026-04-15 15:25:12,154 [INFO] [arxiv@20dB] [53/115] arxiv-long-0119
+2026-04-15 15:26:22,111 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 15:26:55,660 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|53/115|action=reject|dec_only=0.0080|+ver=0.0000|CR=1.91x|104s
+2026-04-15 15:26:56,715 [INFO] [arxiv@20dB] [54/115] arxiv-long-0369
+2026-04-15 15:28:56,490 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 15:31:26,413 [INFO] Retrying request to /chat/completions in 0.472540 seconds
+2026-04-15 15:32:41,315 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|54/115|action=accept_first|dec_only=0.9872|+ver=0.9872|CR=2.23x|345s
+2026-04-15 15:32:42,528 [INFO] [arxiv@20dB] [55/115] arxiv-long-0318
+2026-04-15 15:34:05,576 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|55/115|action=accept_first|dec_only=0.9598|+ver=0.9598|CR=2.39x|83s
+2026-04-15 15:34:06,774 [INFO] [arxiv@20dB] [56/115] arxiv-long-0061
+2026-04-15 15:35:24,138 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 15:36:10,936 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|56/115|action=accept_revised|dec_only=0.4039|+ver=0.7719|CR=1.99x|124s
+2026-04-15 15:36:12,083 [INFO] [arxiv@20dB] [57/115] arxiv-long-0276
+2026-04-15 15:37:16,418 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 15:38:15,749 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|57/115|action=accept_revised|dec_only=0.0296|+ver=0.7134|CR=1.89x|124s
+2026-04-15 15:38:16,849 [INFO] [arxiv@20dB] [58/115] arxiv-long-0283
+2026-04-15 15:39:31,498 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 15:40:48,367 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|58/115|action=accept_revised|dec_only=0.7299|+ver=0.6661|CR=2.05x|152s
+2026-04-15 15:40:49,568 [INFO] [arxiv@20dB] [59/115] arxiv-long-0243
+2026-04-15 15:41:56,725 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 15:43:03,040 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|59/115|action=accept_first|dec_only=0.9618|+ver=0.9618|CR=2.44x|133s
+2026-04-15 15:43:04,228 [INFO] [arxiv@20dB] [60/115] arxiv-long-0238
+2026-04-15 15:44:23,764 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|60/115|action=accept_first|dec_only=0.4135|+ver=0.4135|CR=2.04x|80s
+2026-04-15 15:44:24,954 [INFO] [arxiv@20dB] [61/115] arxiv-long-0100
+2026-04-15 15:45:39,920 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 15:46:41,211 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|61/115|action=accept_revised|dec_only=0.3629|+ver=0.9908|CR=1.59x|136s
+2026-04-15 15:46:42,310 [INFO] [arxiv@20dB] [62/115] arxiv-long-0131
+2026-04-15 15:47:58,916 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 15:49:15,256 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|62/115|action=accept_revised|dec_only=0.8994|+ver=0.5177|CR=2.35x|153s
+2026-04-15 15:49:16,463 [INFO] [arxiv@20dB] [63/115] arxiv-long-0056
+2026-04-15 15:50:27,043 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 15:51:38,220 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|63/115|action=accept_revised|dec_only=0.7984|+ver=0.4886|CR=2.18x|142s
+2026-04-15 15:51:39,364 [INFO] [arxiv@20dB] [64/115] arxiv-long-0224
+2026-04-15 15:52:47,751 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 15:54:19,094 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|64/115|action=accept_first|dec_only=0.9552|+ver=0.9552|CR=2.03x|160s
+2026-04-15 15:54:20,232 [INFO] [arxiv@20dB] [65/115] arxiv-long-0411
+2026-04-15 15:55:32,727 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 15:56:44,362 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|65/115|action=accept_first|dec_only=0.7639|+ver=0.7639|CR=2.82x|144s
+2026-04-15 15:56:45,624 [INFO] [arxiv@20dB] [66/115] arxiv-long-0200
+2026-04-15 15:58:08,963 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 15:59:18,710 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|66/115|action=accept_revised|dec_only=0.9190|+ver=0.9777|CR=2.29x|153s
+2026-04-15 15:59:19,878 [INFO] [arxiv@20dB] [67/115] arxiv-long-0296
+2026-04-15 16:00:31,580 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 16:01:41,289 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|67/115|action=accept_first|dec_only=0.9671|+ver=0.9671|CR=2.53x|141s
+2026-04-15 16:01:42,472 [INFO] [arxiv@20dB] [68/115] arxiv-long-0402
+2026-04-15 16:03:29,780 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 16:04:06,331 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|68/115|action=accept_first|dec_only=0.9514|+ver=0.9514|CR=1.80x|144s
+2026-04-15 16:04:07,445 [INFO] [arxiv@20dB] [69/115] arxiv-long-0201
+2026-04-15 16:06:09,564 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 16:07:30,171 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|69/115|action=accept_revised|dec_only=0.9839|+ver=0.9374|CR=2.14x|203s
+2026-04-15 16:07:31,360 [INFO] [arxiv@20dB] [70/115] arxiv-long-0281
+2026-04-15 16:09:17,759 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 16:10:30,746 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|70/115|action=accept_first|dec_only=0.9774|+ver=0.9774|CR=2.29x|179s
+2026-04-15 16:10:31,905 [INFO] [arxiv@20dB] [71/115] arxiv-long-0382
+2026-04-15 16:11:57,909 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 16:12:44,167 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|71/115|action=accept_revised|dec_only=0.9824|+ver=0.7271|CR=2.19x|132s
+2026-04-15 16:12:45,282 [INFO] [arxiv@20dB] [72/115] arxiv-long-0312
+2026-04-15 16:13:49,685 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 16:15:01,967 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|72/115|action=accept_first|dec_only=0.6316|+ver=0.6316|CR=2.53x|137s
+2026-04-15 16:15:03,204 [INFO] [arxiv@20dB] [73/115] arxiv-long-0232
+2026-04-15 16:16:16,587 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 16:17:03,340 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|73/115|action=reject|dec_only=0.0107|+ver=0.0000|CR=2.34x|120s
+2026-04-15 16:17:04,408 [INFO] [arxiv@20dB] [74/115] arxiv-long-0396
+2026-04-15 16:18:26,258 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 16:18:57,047 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|74/115|action=accept_first|dec_only=0.9616|+ver=0.9616|CR=2.20x|113s
+2026-04-15 16:18:58,228 [INFO] [arxiv@20dB] [75/115] arxiv-long-0409
+2026-04-15 16:19:58,594 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 16:21:18,521 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|75/115|action=accept_first|dec_only=0.7192|+ver=0.7192|CR=2.09x|140s
+2026-04-15 16:21:19,689 [INFO] [arxiv@20dB] [76/115] arxiv-long-0397
+2026-04-15 16:22:07,354 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 16:22:52,147 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|76/115|action=reject|dec_only=0.0166|+ver=0.0000|CR=2.07x|92s
+2026-04-15 16:22:53,170 [INFO] [arxiv@20dB] [77/115] arxiv-long-0058
+2026-04-15 16:23:52,622 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 16:24:44,967 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|77/115|action=accept_first|dec_only=0.9222|+ver=0.9222|CR=2.20x|112s
+2026-04-15 16:24:46,143 [INFO] [arxiv@20dB] [78/115] arxiv-long-0214
+2026-04-15 16:25:54,171 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 16:27:01,212 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|78/115|action=accept_revised|dec_only=0.5818|+ver=0.3393|CR=2.16x|135s
+2026-04-15 16:27:02,309 [INFO] [arxiv@20dB] [79/115] arxiv-long-0332
+2026-04-15 16:28:17,026 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 16:29:25,474 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|79/115|action=accept_first|dec_only=0.9929|+ver=0.9929|CR=2.73x|143s
+2026-04-15 16:29:26,694 [INFO] [arxiv@20dB] [80/115] arxiv-long-0323
+2026-04-15 16:30:27,881 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 16:31:09,031 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|80/115|action=accept_first|dec_only=0.9412|+ver=0.9412|CR=2.12x|102s
+2026-04-15 16:31:10,213 [INFO] [arxiv@20dB] [81/115] arxiv-long-0082
+2026-04-15 16:32:12,500 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 16:33:07,679 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|81/115|action=accept_first|dec_only=0.7884|+ver=0.7884|CR=1.76x|117s
+2026-04-15 16:33:08,746 [INFO] [arxiv@20dB] [82/115] arxiv-long-0171
+2026-04-15 16:34:21,481 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 16:35:26,025 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|82/115|action=accept_first|dec_only=0.7416|+ver=0.7416|CR=2.18x|137s
+2026-04-15 16:35:27,112 [INFO] [arxiv@20dB] [83/115] arxiv-long-0380
+2026-04-15 16:36:55,177 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 16:38:17,942 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|83/115|action=accept_first|dec_only=0.8004|+ver=0.8004|CR=2.49x|171s
+2026-04-15 16:38:19,068 [INFO] [arxiv@20dB] [84/115] arxiv-long-0288
+2026-04-15 16:39:39,259 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 16:40:23,548 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|84/115|action=reject|dec_only=0.0324|+ver=0.0000|CR=2.08x|124s
+2026-04-15 16:40:24,607 [INFO] [arxiv@20dB] [85/115] arxiv-long-0136
+2026-04-15 16:41:10,544 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 16:42:09,622 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|85/115|action=accept_revised|dec_only=0.6866|+ver=0.8578|CR=1.72x|105s
+2026-04-15 16:42:10,690 [INFO] [arxiv@20dB] [86/115] arxiv-long-0252
+2026-04-15 16:43:42,434 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 16:45:21,593 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|86/115|action=accept_revised|dec_only=0.6822|+ver=0.8750|CR=2.37x|191s
+2026-04-15 16:45:22,744 [INFO] [arxiv@20dB] [87/115] arxiv-long-0311
+2026-04-15 16:46:28,822 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 16:47:26,289 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|87/115|action=accept_revised|dec_only=0.7612|+ver=0.9410|CR=2.08x|124s
+2026-04-15 16:47:27,442 [INFO] [arxiv@20dB] [88/115] arxiv-long-0274
+2026-04-15 16:48:30,023 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 16:49:38,543 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|88/115|action=accept_revised|dec_only=0.0138|+ver=0.9526|CR=2.21x|131s
+2026-04-15 16:49:39,673 [INFO] [arxiv@20dB] [89/115] arxiv-long-0161
+2026-04-15 16:50:15,630 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 16:51:10,826 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|89/115|action=accept_revised|dec_only=0.0574|+ver=0.9634|CR=1.82x|91s
+2026-04-15 16:51:11,875 [INFO] [arxiv@20dB] [90/115] arxiv-long-0185
+2026-04-15 16:52:16,441 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 16:53:22,685 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|90/115|action=accept_first|dec_only=0.8634|+ver=0.8634|CR=2.26x|131s
+2026-04-15 16:53:23,816 [INFO] [arxiv@20dB] [91/115] arxiv-long-0129
+2026-04-15 16:54:25,911 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 16:55:49,559 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|91/115|action=accept_revised|dec_only=0.4660|+ver=0.8507|CR=1.93x|146s
+2026-04-15 16:55:50,675 [INFO] [arxiv@20dB] [92/115] arxiv-long-0284
+2026-04-15 16:57:56,888 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|92/115|action=accept_first|dec_only=0.9171|+ver=0.9171|CR=2.24x|126s
+2026-04-15 16:57:58,122 [INFO] [arxiv@20dB] [93/115] arxiv-long-0037
+2026-04-15 16:59:11,194 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|93/115|action=accept_first|dec_only=0.7526|+ver=0.7526|CR=2.89x|73s
+2026-04-15 16:59:12,438 [INFO] [arxiv@20dB] [94/115] arxiv-long-0099
+2026-04-15 17:00:10,533 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 17:01:28,572 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|94/115|action=accept_revised|dec_only=0.4818|+ver=0.7021|CR=2.19x|136s
+2026-04-15 17:01:29,755 [INFO] [arxiv@20dB] [95/115] arxiv-long-0156
+2026-04-15 17:02:39,567 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 17:04:01,667 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|95/115|action=accept_revised|dec_only=0.8488|+ver=0.9840|CR=2.12x|152s
+2026-04-15 17:04:02,841 [INFO] [arxiv@20dB] [96/115] arxiv-long-0320
+2026-04-15 17:05:01,393 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 17:06:06,800 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|96/115|action=accept_first|dec_only=0.6296|+ver=0.6296|CR=1.87x|124s
+2026-04-15 17:06:07,863 [INFO] [arxiv@20dB] [97/115] arxiv-long-0219
+2026-04-15 17:07:21,881 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 17:08:40,800 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|97/115|action=reject|dec_only=0.4582|+ver=0.0000|CR=2.53x|153s
+2026-04-15 17:08:41,883 [INFO] [arxiv@20dB] [98/115] arxiv-long-0091
+2026-04-15 17:09:44,747 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 17:10:51,276 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|98/115|action=accept_revised|dec_only=0.4493|+ver=0.9510|CR=2.71x|129s
+2026-04-15 17:10:52,499 [INFO] [arxiv@20dB] [99/115] arxiv-long-0264
+2026-04-15 17:12:13,567 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 17:13:23,349 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|99/115|action=accept_first|dec_only=0.6454|+ver=0.6454|CR=2.72x|151s
+2026-04-15 17:13:24,552 [INFO] [arxiv@20dB] [100/115] arxiv-long-0376
+2026-04-15 17:14:40,115 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 17:16:17,889 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|100/115|action=accept_first|dec_only=0.8571|+ver=0.8571|CR=1.72x|173s
+2026-04-15 17:16:19,014 [INFO] [arxiv@20dB] [101/115] arxiv-long-0162
+2026-04-15 17:17:58,394 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 17:19:54,191 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|101/115|action=accept_revised|dec_only=0.9867|+ver=0.5936|CR=2.47x|215s
+2026-04-15 17:19:55,335 [INFO] [arxiv@20dB] [102/115] arxiv-long-0180
+2026-04-15 17:21:08,692 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 17:22:41,586 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|102/115|action=reject|dec_only=0.4331|+ver=0.0000|CR=2.15x|166s
+2026-04-15 17:22:42,655 [INFO] [arxiv@20dB] [103/115] arxiv-long-0227
+2026-04-15 17:23:26,238 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 17:24:44,678 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|103/115|action=reject|dec_only=0.0081|+ver=0.0000|CR=2.18x|122s
+2026-04-15 17:24:45,702 [INFO] [arxiv@20dB] [104/115] arxiv-long-0364
+2026-04-15 17:26:09,907 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 17:27:34,738 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|104/115|action=accept_revised|dec_only=0.3860|+ver=0.9726|CR=2.31x|169s
+2026-04-15 17:27:35,892 [INFO] [arxiv@20dB] [105/115] arxiv-long-0260
+2026-04-15 17:29:05,000 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 17:29:54,681 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|105/115|action=accept_first|dec_only=0.7115|+ver=0.7115|CR=2.51x|139s
+2026-04-15 17:29:55,939 [INFO] [arxiv@20dB] [106/115] arxiv-long-0383
+2026-04-15 17:31:53,241 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 17:33:13,572 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|106/115|action=accept_first|dec_only=0.9783|+ver=0.9783|CR=2.70x|198s
+2026-04-15 17:33:14,768 [INFO] [arxiv@20dB] [107/115] arxiv-long-0354
+2026-04-15 17:34:27,768 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 17:35:33,564 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|107/115|action=accept_revised|dec_only=0.3342|+ver=0.9791|CR=2.45x|139s
+2026-04-15 17:35:34,726 [INFO] [arxiv@20dB] [108/115] arxiv-long-0362
+2026-04-15 17:36:59,000 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 17:38:22,209 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|108/115|action=accept_first|dec_only=0.7319|+ver=0.7319|CR=2.40x|167s
+2026-04-15 17:38:23,328 [INFO] [arxiv@20dB] [109/115] arxiv-long-0316
+2026-04-15 17:39:38,247 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 17:40:44,524 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|109/115|action=accept_revised|dec_only=0.3269|+ver=0.8882|CR=1.65x|141s
+2026-04-15 17:40:45,626 [INFO] [arxiv@20dB] [110/115] arxiv-long-0182
+2026-04-15 17:42:04,087 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 17:43:25,196 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|110/115|action=accept_revised|dec_only=0.3715|+ver=0.8004|CR=2.38x|160s
+2026-04-15 17:43:26,310 [INFO] [arxiv@20dB] [111/115] arxiv-long-0298
+2026-04-15 17:44:31,549 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 17:45:53,962 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|111/115|action=accept_revised|dec_only=0.0469|+ver=0.6329|CR=1.85x|148s
+2026-04-15 17:45:55,114 [INFO] [arxiv@20dB] [112/115] arxiv-long-0019
+2026-04-15 17:47:33,026 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 17:48:39,219 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|112/115|action=accept_revised|dec_only=0.7366|+ver=0.7311|CR=2.15x|164s
+2026-04-15 17:48:40,408 [INFO] [arxiv@20dB] [113/115] arxiv-long-0097
+2026-04-15 17:50:12,368 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 17:51:01,034 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|113/115|action=accept_first|dec_only=0.7380|+ver=0.7380|CR=2.58x|141s
+2026-04-15 17:51:02,162 [INFO] [arxiv@20dB] [114/115] arxiv-long-0358
+2026-04-15 17:52:14,402 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|114/115|action=accept_first|dec_only=0.9310|+ver=0.9310|CR=1.83x|72s
+2026-04-15 17:52:15,511 [INFO] [arxiv@20dB] [115/115] arxiv-long-0342
+2026-04-15 17:53:20,925 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 17:54:11,420 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|20dB|115/115|action=reject|dec_only=0.0627|+ver=0.0000|CR=1.72x|116s
+SUMMARY|arxiv|20dB|N=115|DecOnly=66.48%|+Ver=81.33%|CR=2.22x|Accept=91%
+2026-04-15 17:54:27,293 [INFO] [arxiv@25dB] Running 115 remaining (of 115 total)
+2026-04-15 17:54:27,293 [INFO] [arxiv@25dB] [1/115] arxiv-long-0009
+2026-04-15 17:55:41,475 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 17:56:52,183 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|1/115|action=reject|dec_only=0.0258|+ver=0.0000|CR=2.23x|145s
+2026-04-15 17:56:53,217 [INFO] [arxiv@25dB] [2/115] arxiv-long-0022
+2026-04-15 17:58:08,535 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 17:59:37,204 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|2/115|action=accept_first|dec_only=0.7888|+ver=0.7888|CR=2.46x|164s
+2026-04-15 17:59:38,338 [INFO] [arxiv@25dB] [3/115] arxiv-long-0023
+2026-04-15 18:00:49,962 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|3/115|action=accept_first|dec_only=0.6656|+ver=0.6656|CR=2.41x|72s
+2026-04-15 18:00:51,143 [INFO] [arxiv@25dB] [4/115] arxiv-long-0039
+2026-04-15 18:02:17,596 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 18:03:12,471 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|4/115|action=accept_revised|dec_only=0.9678|+ver=0.7909|CR=2.41x|141s
+2026-04-15 18:03:13,593 [INFO] [arxiv@25dB] [5/115] arxiv-long-0041
+2026-04-15 18:04:33,750 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 18:05:33,139 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|5/115|action=accept_first|dec_only=0.8971|+ver=0.8971|CR=2.51x|140s
+2026-04-15 18:05:34,322 [INFO] [arxiv@25dB] [6/115] arxiv-long-0045
+2026-04-15 18:08:04,369 [INFO] Retrying request to /chat/completions in 0.452706 seconds
+2026-04-15 18:10:04,972 [INFO] Retrying request to /chat/completions in 0.778982 seconds
+2026-04-15 18:12:05,940 [WARNING] Verifier call attempt 1/3 failed: Request timed out.
+2026-04-15 18:12:44,545 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 18:13:40,171 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|6/115|action=reject|dec_only=0.0454|+ver=0.0000|CR=2.13x|486s
+2026-04-15 18:13:41,232 [INFO] [arxiv@25dB] [7/115] arxiv-long-0052
+2026-04-15 18:14:51,028 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|7/115|action=accept_first|dec_only=0.8358|+ver=0.8358|CR=2.40x|70s
+2026-04-15 18:14:52,155 [INFO] [arxiv@25dB] [8/115] arxiv-long-0054
+2026-04-15 18:15:55,013 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 18:17:15,625 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|8/115|action=accept_first|dec_only=0.7000|+ver=0.7000|CR=2.07x|143s
+2026-04-15 18:17:16,772 [INFO] [arxiv@25dB] [9/115] arxiv-long-0092
+2026-04-15 18:18:49,903 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 18:20:50,533 [INFO] Retrying request to /chat/completions in 0.438418 seconds
+2026-04-15 18:22:51,062 [INFO] Retrying request to /chat/completions in 0.941804 seconds
+2026-04-15 18:24:09,725 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|9/115|action=reject|dec_only=0.0187|+ver=0.0000|CR=2.05x|413s
+2026-04-15 18:24:10,768 [INFO] [arxiv@25dB] [10/115] arxiv-long-0107
+2026-04-15 18:25:54,534 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 18:27:18,201 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|10/115|action=accept_first|dec_only=0.6412|+ver=0.6412|CR=2.09x|187s
+2026-04-15 18:27:19,341 [INFO] [arxiv@25dB] [11/115] arxiv-long-0117
+2026-04-15 18:28:08,185 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 18:29:14,763 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|11/115|action=accept_first|dec_only=0.7367|+ver=0.7367|CR=2.49x|115s
+2026-04-15 18:29:15,880 [INFO] [arxiv@25dB] [12/115] arxiv-long-0122
+2026-04-15 18:30:16,697 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|12/115|action=accept_first|dec_only=0.9865|+ver=0.9865|CR=2.14x|61s
+2026-04-15 18:30:17,843 [INFO] [arxiv@25dB] [13/115] arxiv-long-0123
+2026-04-15 18:31:33,480 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 18:32:14,280 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|13/115|action=accept_first|dec_only=0.9050|+ver=0.9050|CR=2.36x|116s
+2026-04-15 18:32:15,484 [INFO] [arxiv@25dB] [14/115] arxiv-long-0173
+2026-04-15 18:33:50,164 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 18:34:51,249 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|14/115|action=accept_revised|dec_only=0.6673|+ver=0.9661|CR=2.00x|156s
+2026-04-15 18:34:52,371 [INFO] [arxiv@25dB] [15/115] arxiv-long-0176
+2026-04-15 18:35:45,858 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 18:36:37,209 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|15/115|action=accept_revised|dec_only=0.0111|+ver=0.7632|CR=2.06x|105s
+2026-04-15 18:36:38,288 [INFO] [arxiv@25dB] [16/115] arxiv-long-0183
+2026-04-15 18:37:37,376 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 18:38:10,056 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|16/115|action=accept_revised|dec_only=0.4467|+ver=0.4467|CR=2.24x|92s
+2026-04-15 18:38:11,180 [INFO] [arxiv@25dB] [17/115] arxiv-long-0189
+2026-04-15 18:39:13,658 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 18:40:22,833 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|17/115|action=accept_revised|dec_only=0.1469|+ver=0.4934|CR=2.59x|132s
+2026-04-15 18:40:23,949 [INFO] [arxiv@25dB] [18/115] arxiv-long-0215
+2026-04-15 18:41:23,947 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 18:42:47,588 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|18/115|action=accept_first|dec_only=0.7934|+ver=0.7934|CR=2.65x|144s
+2026-04-15 18:42:48,737 [INFO] [arxiv@25dB] [19/115] arxiv-long-0217
+2026-04-15 18:45:18,862 [INFO] Retrying request to /chat/completions in 0.436502 seconds
+2026-04-15 18:47:19,506 [INFO] Retrying request to /chat/completions in 0.884437 seconds
+2026-04-15 18:49:20,576 [WARNING] Verifier call attempt 1/3 failed: Request timed out.
+2026-04-15 18:51:25,731 [INFO] Retrying request to /chat/completions in 0.498788 seconds
+2026-04-15 18:53:26,419 [INFO] Retrying request to /chat/completions in 0.929184 seconds
+2026-04-15 18:55:27,506 [WARNING] Verifier call attempt 2/3 failed: Request timed out.
+2026-04-15 18:57:32,594 [INFO] Retrying request to /chat/completions in 0.468554 seconds
+2026-04-15 18:59:33,280 [INFO] Retrying request to /chat/completions in 0.779981 seconds
+2026-04-15 19:01:34,240 [WARNING] Verifier call attempt 3/3 failed: Request timed out.
+2026-04-15 19:02:25,372 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|19/115|action=reject|dec_only=0.0538|+ver=0.0000|CR=2.12x|1177s
+2026-04-15 19:02:26,400 [INFO] [arxiv@25dB] [20/115] arxiv-long-0228
+2026-04-15 19:03:30,427 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|20/115|action=accept_first|dec_only=0.7656|+ver=0.7656|CR=2.73x|64s
+2026-04-15 19:03:31,611 [INFO] [arxiv@25dB] [21/115] arxiv-long-0245
+2026-04-15 19:04:31,381 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|21/115|action=accept_first|dec_only=0.8329|+ver=0.8329|CR=2.28x|60s
+2026-04-15 19:04:32,511 [INFO] [arxiv@25dB] [22/115] arxiv-long-0254
+2026-04-15 19:05:40,784 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|22/115|action=accept_first|dec_only=0.7352|+ver=0.7352|CR=2.60x|68s
+2026-04-15 19:05:41,914 [INFO] [arxiv@25dB] [23/115] arxiv-long-0255
+2026-04-15 19:06:54,720 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 19:07:59,127 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|23/115|action=accept_revised|dec_only=0.0400|+ver=0.9880|CR=1.83x|137s
+2026-04-15 19:08:00,230 [INFO] [arxiv@25dB] [24/115] arxiv-long-0279
+2026-04-15 19:09:04,532 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 19:10:15,530 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|24/115|action=accept_first|dec_only=0.9828|+ver=0.9828|CR=1.98x|135s
+2026-04-15 19:10:16,661 [INFO] [arxiv@25dB] [25/115] arxiv-long-0310
+2026-04-15 19:11:23,008 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 19:12:34,348 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|25/115|action=accept_revised|dec_only=0.7857|+ver=0.5206|CR=2.24x|138s
+2026-04-15 19:12:35,491 [INFO] [arxiv@25dB] [26/115] arxiv-long-0319
+2026-04-15 19:14:19,078 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 19:15:25,635 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|26/115|action=accept_first|dec_only=0.9815|+ver=0.9815|CR=2.56x|170s
+2026-04-15 19:15:26,830 [INFO] [arxiv@25dB] [27/115] arxiv-long-0322
+2026-04-15 19:16:21,466 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|27/115|action=accept_first|dec_only=0.9776|+ver=0.9776|CR=2.46x|55s
+2026-04-15 19:16:22,646 [INFO] [arxiv@25dB] [28/115] arxiv-long-0324
+2026-04-15 19:17:43,796 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|28/115|action=accept_first|dec_only=0.9666|+ver=0.9666|CR=2.16x|81s
+2026-04-15 19:17:44,920 [INFO] [arxiv@25dB] [29/115] arxiv-long-0337
+2026-04-15 19:19:08,529 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 19:19:58,220 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|29/115|action=accept_first|dec_only=0.6504|+ver=0.6504|CR=2.16x|133s
+2026-04-15 19:19:59,367 [INFO] [arxiv@25dB] [30/115] arxiv-long-0347
+2026-04-15 19:21:08,303 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 19:22:31,240 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|30/115|action=accept_revised|dec_only=0.6672|+ver=0.9577|CR=2.23x|152s
+2026-04-15 19:22:32,380 [INFO] [arxiv@25dB] [31/115] arxiv-long-0361
+2026-04-15 19:23:43,881 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 19:25:13,555 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|31/115|action=reject|dec_only=0.3249|+ver=0.0000|CR=2.20x|161s
+2026-04-15 19:25:14,620 [INFO] [arxiv@25dB] [32/115] arxiv-long-0373
+2026-04-15 19:26:21,664 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 19:27:35,932 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|32/115|action=accept_revised|dec_only=0.8253|+ver=0.9669|CR=2.04x|141s
+2026-04-15 19:27:37,068 [INFO] [arxiv@25dB] [33/115] arxiv-long-0401
+2026-04-15 19:28:59,423 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 19:29:55,520 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|33/115|action=accept_first|dec_only=0.8220|+ver=0.8220|CR=2.11x|138s
+2026-04-15 19:29:56,672 [INFO] [arxiv@25dB] [34/115] arxiv-long-0415
+2026-04-15 19:30:56,618 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 19:31:27,033 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|34/115|action=accept_first|dec_only=0.2864|+ver=0.2864|CR=2.76x|90s
+2026-04-15 19:31:28,191 [INFO] [arxiv@25dB] [35/115] arxiv-long-0420
+2026-04-15 19:32:42,144 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 19:33:34,612 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|35/115|action=reject|dec_only=0.0057|+ver=0.0000|CR=2.11x|126s
+2026-04-15 19:33:35,668 [INFO] [arxiv@25dB] [36/115] arxiv-long-0021
+2026-04-15 19:34:49,601 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 19:35:42,646 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|36/115|action=accept_first|dec_only=0.5762|+ver=0.5762|CR=2.08x|127s
+2026-04-15 19:35:43,783 [INFO] [arxiv@25dB] [37/115] arxiv-long-0181
+2026-04-15 19:36:39,319 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 19:37:34,519 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|37/115|action=accept_first|dec_only=0.9828|+ver=0.9828|CR=1.92x|111s
+2026-04-15 19:37:35,645 [INFO] [arxiv@25dB] [38/115] arxiv-long-0392
+2026-04-15 19:38:52,636 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 19:39:42,180 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|38/115|action=accept_first|dec_only=0.7529|+ver=0.7529|CR=2.13x|127s
+2026-04-15 19:39:43,348 [INFO] [arxiv@25dB] [39/115] arxiv-long-0150
+2026-04-15 19:41:08,759 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|39/115|action=accept_first|dec_only=0.6667|+ver=0.6667|CR=2.22x|85s
+2026-04-15 19:41:09,958 [INFO] [arxiv@25dB] [40/115] arxiv-long-0258
+2026-04-15 19:42:05,064 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 19:42:37,647 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|40/115|action=accept_revised|dec_only=0.3852|+ver=0.3852|CR=2.50x|88s
+2026-04-15 19:42:38,797 [INFO] [arxiv@25dB] [41/115] arxiv-long-0128
+2026-04-15 19:43:35,103 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 19:44:44,483 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|41/115|action=accept_first|dec_only=0.5026|+ver=0.5026|CR=1.98x|126s
+2026-04-15 19:44:45,639 [INFO] [arxiv@25dB] [42/115] arxiv-long-0126
+2026-04-15 19:46:11,900 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|42/115|action=accept_first|dec_only=0.6275|+ver=0.6275|CR=2.20x|86s
+2026-04-15 19:46:13,054 [INFO] [arxiv@25dB] [43/115] arxiv-long-0237
+2026-04-15 19:47:17,737 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 19:48:13,251 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|43/115|action=accept_first|dec_only=0.8363|+ver=0.8363|CR=2.15x|120s
+2026-04-15 19:48:14,377 [INFO] [arxiv@25dB] [44/115] arxiv-long-0053
+2026-04-15 19:49:19,295 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 19:50:11,993 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|44/115|action=accept_revised|dec_only=0.9429|+ver=0.6598|CR=1.88x|118s
+2026-04-15 19:50:13,093 [INFO] [arxiv@25dB] [45/115] arxiv-long-0391
+2026-04-15 19:51:14,266 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 19:51:57,827 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|45/115|action=accept_first|dec_only=0.4512|+ver=0.4512|CR=2.60x|105s
+2026-04-15 19:51:58,994 [INFO] [arxiv@25dB] [46/115] arxiv-long-0067
+2026-04-15 19:52:54,439 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 19:53:51,517 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|46/115|action=reject|dec_only=0.8058|+ver=0.0000|CR=1.59x|113s
+2026-04-15 19:53:52,566 [INFO] [arxiv@25dB] [47/115] arxiv-long-0268
+2026-04-15 19:54:47,296 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 19:55:39,822 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|47/115|action=accept_revised|dec_only=0.7190|+ver=0.8546|CR=1.93x|107s
+2026-04-15 19:55:40,939 [INFO] [arxiv@25dB] [48/115] arxiv-long-0333
+2026-04-15 19:56:43,093 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|48/115|action=accept_first|dec_only=0.6307|+ver=0.6307|CR=2.50x|62s
+2026-04-15 19:56:44,271 [INFO] [arxiv@25dB] [49/115] arxiv-long-0365
+2026-04-15 19:57:33,846 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 19:58:19,910 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|49/115|action=accept_first|dec_only=0.9545|+ver=0.9545|CR=2.18x|96s
+2026-04-15 19:58:21,046 [INFO] [arxiv@25dB] [50/115] arxiv-long-0135
+2026-04-15 19:59:36,195 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 20:00:48,543 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|50/115|action=accept_first|dec_only=0.9355|+ver=0.9355|CR=2.92x|148s
+2026-04-15 20:00:49,782 [INFO] [arxiv@25dB] [51/115] arxiv-long-0327
+2026-04-15 20:01:53,033 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 20:02:51,083 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|51/115|action=accept_revised|dec_only=0.0096|+ver=0.0096|CR=1.98x|121s
+2026-04-15 20:02:52,193 [INFO] [arxiv@25dB] [52/115] arxiv-long-0356
+2026-04-15 20:04:10,161 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 20:05:03,670 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|52/115|action=accept_first|dec_only=0.9739|+ver=0.9739|CR=1.85x|131s
+2026-04-15 20:05:04,766 [INFO] [arxiv@25dB] [53/115] arxiv-long-0119
+2026-04-15 20:06:02,559 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 20:06:53,420 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|53/115|action=accept_first|dec_only=0.0067|+ver=0.0067|CR=1.91x|109s
+2026-04-15 20:06:54,498 [INFO] [arxiv@25dB] [54/115] arxiv-long-0369
+2026-04-15 20:08:14,416 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 20:09:15,196 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|54/115|action=accept_first|dec_only=0.9161|+ver=0.9161|CR=2.23x|141s
+2026-04-15 20:09:16,374 [INFO] [arxiv@25dB] [55/115] arxiv-long-0318
+2026-04-15 20:10:18,870 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 20:11:10,005 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|55/115|action=accept_first|dec_only=0.8000|+ver=0.8000|CR=2.39x|114s
+2026-04-15 20:11:11,120 [INFO] [arxiv@25dB] [56/115] arxiv-long-0061
+2026-04-15 20:12:16,570 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 20:13:01,564 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|56/115|action=reject|dec_only=0.0304|+ver=0.0000|CR=1.99x|110s
+2026-04-15 20:13:02,622 [INFO] [arxiv@25dB] [57/115] arxiv-long-0276
+2026-04-15 20:14:31,142 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 20:15:24,992 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|57/115|action=reject|dec_only=0.0296|+ver=0.0000|CR=1.89x|142s
+2026-04-15 20:15:26,048 [INFO] [arxiv@25dB] [58/115] arxiv-long-0283
+2026-04-15 20:16:09,129 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 20:17:10,738 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|58/115|action=accept_revised|dec_only=0.4884|+ver=0.9882|CR=2.05x|105s
+2026-04-15 20:17:11,847 [INFO] [arxiv@25dB] [59/115] arxiv-long-0243
+2026-04-15 20:18:17,390 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 20:19:30,182 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|59/115|action=accept_revised|dec_only=0.6790|+ver=0.7602|CR=2.44x|138s
+2026-04-15 20:19:31,332 [INFO] [arxiv@25dB] [60/115] arxiv-long-0238
+2026-04-15 20:20:36,097 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 20:21:23,918 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|60/115|action=accept_first|dec_only=0.4139|+ver=0.4139|CR=2.04x|113s
+2026-04-15 20:21:25,074 [INFO] [arxiv@25dB] [61/115] arxiv-long-0100
+2026-04-15 20:22:05,471 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 20:23:02,111 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|61/115|action=accept_revised|dec_only=0.0619|+ver=0.9420|CR=1.59x|97s
+2026-04-15 20:23:03,169 [INFO] [arxiv@25dB] [62/115] arxiv-long-0131
+2026-04-15 20:24:02,826 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 20:25:49,539 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|62/115|action=accept_revised|dec_only=0.3877|+ver=0.6563|CR=2.35x|166s
+2026-04-15 20:25:50,661 [INFO] [arxiv@25dB] [63/115] arxiv-long-0056
+2026-04-15 20:27:08,134 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|63/115|action=accept_first|dec_only=0.6944|+ver=0.6944|CR=2.18x|77s
+2026-04-15 20:27:09,222 [INFO] [arxiv@25dB] [64/115] arxiv-long-0224
+2026-04-15 20:28:02,216 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 20:28:47,320 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|64/115|action=accept_revised|dec_only=0.0674|+ver=0.6834|CR=2.03x|98s
+2026-04-15 20:28:48,425 [INFO] [arxiv@25dB] [65/115] arxiv-long-0411
+2026-04-15 20:30:05,480 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 20:31:05,758 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|65/115|action=accept_first|dec_only=0.7520|+ver=0.7520|CR=2.82x|137s
+2026-04-15 20:31:06,993 [INFO] [arxiv@25dB] [66/115] arxiv-long-0200
+2026-04-15 20:32:00,851 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 20:33:05,035 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|66/115|action=reject|dec_only=0.7390|+ver=0.0000|CR=2.29x|118s
+2026-04-15 20:33:06,098 [INFO] [arxiv@25dB] [67/115] arxiv-long-0296
+2026-04-15 20:34:13,054 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 20:35:02,795 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|67/115|action=accept_first|dec_only=0.8364|+ver=0.8364|CR=2.53x|117s
+2026-04-15 20:35:03,913 [INFO] [arxiv@25dB] [68/115] arxiv-long-0402
+2026-04-15 20:36:11,261 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 20:36:56,758 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|68/115|action=accept_first|dec_only=0.7557|+ver=0.7557|CR=1.80x|113s
+2026-04-15 20:36:57,914 [INFO] [arxiv@25dB] [69/115] arxiv-long-0201
+2026-04-15 20:38:08,686 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 20:39:07,814 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|69/115|action=accept_revised|dec_only=0.5192|+ver=0.8502|CR=2.14x|130s
+2026-04-15 20:39:08,920 [INFO] [arxiv@25dB] [70/115] arxiv-long-0281
+2026-04-15 20:40:24,248 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 20:41:44,816 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|70/115|action=accept_revised|dec_only=0.9791|+ver=0.9566|CR=2.29x|156s
+2026-04-15 20:41:45,963 [INFO] [arxiv@25dB] [71/115] arxiv-long-0382
+2026-04-15 20:42:42,405 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 20:43:43,214 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|71/115|action=accept_revised|dec_only=0.9841|+ver=0.7288|CR=2.19x|117s
+2026-04-15 20:43:44,320 [INFO] [arxiv@25dB] [72/115] arxiv-long-0312
+2026-04-15 20:44:50,376 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 20:45:52,150 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|72/115|action=accept_first|dec_only=0.8007|+ver=0.8007|CR=2.53x|128s
+2026-04-15 20:45:53,281 [INFO] [arxiv@25dB] [73/115] arxiv-long-0232
+2026-04-15 20:46:55,247 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 20:47:57,099 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|73/115|action=accept_revised|dec_only=0.0090|+ver=0.9520|CR=2.34x|124s
+2026-04-15 20:47:58,240 [INFO] [arxiv@25dB] [74/115] arxiv-long-0396
+2026-04-15 20:48:58,049 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 20:49:36,352 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|74/115|action=accept_first|dec_only=0.9626|+ver=0.9626|CR=2.20x|98s
+2026-04-15 20:49:37,484 [INFO] [arxiv@25dB] [75/115] arxiv-long-0409
+2026-04-15 20:50:46,923 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 20:51:47,603 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|75/115|action=reject|dec_only=0.6397|+ver=0.0000|CR=2.09x|130s
+2026-04-15 20:51:48,682 [INFO] [arxiv@25dB] [76/115] arxiv-long-0397
+2026-04-15 20:53:00,220 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 20:53:59,672 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|76/115|action=reject|dec_only=0.0189|+ver=0.0000|CR=2.07x|131s
+2026-04-15 20:54:00,730 [INFO] [arxiv@25dB] [77/115] arxiv-long-0058
+2026-04-15 20:55:07,528 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 20:56:04,808 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|77/115|action=accept_revised|dec_only=0.3067|+ver=0.9780|CR=2.20x|124s
+2026-04-15 20:56:05,923 [INFO] [arxiv@25dB] [78/115] arxiv-long-0214
+2026-04-15 20:57:13,362 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 20:58:24,757 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|25dB|78/115|action=accept_first|dec_only=0.6708|+ver=0.6708|CR=2.16x|139s
+2026-04-15 20:58:25,899 [INFO] [arxiv@25dB] [79/115] arxiv-long-0332
+2026-04-15 20:59:45,447 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"

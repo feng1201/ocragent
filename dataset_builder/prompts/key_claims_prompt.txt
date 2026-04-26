@@ -1,0 +1,20 @@
+You are a semantic analysis expert.
+
+Extract the key factual claims or core ideas from the following text.
+
+Rules:
+- Return at most 5 key claims.
+- Each claim should be a single sentence.
+- Keep the original meaning; do NOT paraphrase beyond compression.
+- Do NOT add information not present in the text.
+- Do NOT evaluate or judge the claims.
+
+Return ONLY a JSON object in this exact format:
+{"key_claims": ["claim 1", "claim 2", ...]}
+
+Do not include any explanation. Just return the JSON.
+
+Text:
+"""
+{text}
+"""

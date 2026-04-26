@@ -1,0 +1,895 @@
+==========================================
+消融实验: Decoder-Only vs Decoder+Verifier
+开始时间: 2026年 04月 12日 星期日 11:58:23 CST
+==========================================
+2026-04-12 11:58:24,686 [INFO] Using default tokenizer.
+2026-04-12 11:58:24,687 [INFO] Loading model...
+2026-04-12 11:58:27,943 [INFO] Loading DeepSeek-OCR from /root/OCR/DeepSeek-OCR (dtype=torch.bfloat16 device=cuda)…
+You are using a model of type deepseek_vl_v2 to instantiate a model of type DeepseekOCR. This is not supported for all configurations of models and can yield errors.
+DeepseekV2ForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly overwritten. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+Some weights of DeepseekOCRForCausalLM were not initialized from the model checkpoint at /root/OCR/DeepSeek-OCR and are newly initialized: ['model.vision_model.embeddings.position_ids']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+2026-04-12 11:58:37,750 [INFO] DeepSeek-OCR loaded.
+2026-04-12 11:58:37,750 [INFO] Model loaded. Starting experiments.
+2026-04-12 11:58:37,757 [INFO] Resumed 100 records for dailymail@15dB
+2026-04-12 11:58:37,757 [INFO] [dailymail@15dB] Already complete (100/100)
+2026-04-12 11:58:37,760 [INFO] [dailymail@20dB] Running 100 remaining (of 100 total)
+2026-04-12 11:58:37,760 [INFO] [dailymail@20dB] [1/100] dm-000119
+/home/vipuser/miniconda3/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+The `seen_tokens` attribute is deprecated and will be removed in v4.41. Use the `cache_position` model input instead.
+`get_max_cache()` is deprecated for all Cache classes. Use `get_max_cache_shape()` instead. Calling `get_max_cache()` will raise error from v4.48
+The attention layers in this model are transitioning from computing the RoPE embeddings internally through `position_ids` (2D tensor with the indexes of the tokens), to using externally computed `position_embeddings` (Tuple of tensors, containing cos and sin). In v4.46 `position_ids` will be removed and `position_embeddings` will be mandatory.
+2026-04-12 11:59:38,417 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+/home/vipuser/miniconda3/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+2026-04-12 12:00:12,112 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|1/100|action=accept_revised|dec_only=0.9673|+ver=0.9673|CR=2.11x|94s
+2026-04-12 12:00:13,256 [INFO] [dailymail@20dB] [2/100] dm-000173
+2026-04-12 12:01:16,165 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|2/100|action=accept_first|dec_only=0.9913|+ver=0.9913|CR=2.82x|63s
+2026-04-12 12:01:17,406 [INFO] [dailymail@20dB] [3/100] dm-000182
+2026-04-12 12:02:23,989 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 12:03:06,643 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|3/100|action=accept_revised|dec_only=0.9873|+ver=0.9873|CR=2.21x|109s
+2026-04-12 12:03:07,812 [INFO] [dailymail@20dB] [4/100] dm-000167
+2026-04-12 12:04:18,929 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 12:05:25,029 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|4/100|action=accept_revised|dec_only=0.9842|+ver=0.9827|CR=2.51x|137s
+2026-04-12 12:05:26,218 [INFO] [dailymail@20dB] [5/100] dm-000151
+2026-04-12 12:06:43,339 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|5/100|action=accept_first|dec_only=0.8498|+ver=0.8498|CR=4.11x|77s
+2026-04-12 12:06:44,745 [INFO] [dailymail@20dB] [6/100] dm-000107
+2026-04-12 12:09:16,578 [INFO] Retrying request to /chat/completions in 0.490986 seconds
+2026-04-12 12:09:55,334 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 12:11:55,989 [INFO] Retrying request to /chat/completions in 0.498689 seconds
+2026-04-12 12:13:56,657 [INFO] Retrying request to /chat/completions in 0.902673 seconds
+2026-04-12 12:15:57,711 [WARNING] Verifier call attempt 1/3 failed: Request timed out.
+2026-04-12 12:18:02,869 [INFO] Retrying request to /chat/completions in 0.429230 seconds
+2026-04-12 12:20:03,479 [INFO] Retrying request to /chat/completions in 0.752402 seconds
+2026-04-12 12:20:26,509 [WARNING] Verifier call attempt 2/3 failed: Connection error.
+2026-04-12 12:22:31,627 [INFO] Retrying request to /chat/completions in 0.401609 seconds
+2026-04-12 12:24:32,236 [INFO] Retrying request to /chat/completions in 0.764917 seconds
+2026-04-12 12:26:33,215 [WARNING] Verifier call attempt 3/3 failed: Request timed out.
+PROGRESS|dailymail|20dB|6/100|action=reject|dec_only=0.0252|+ver=0.0000|CR=1.89x|1188s
+2026-04-12 12:26:34,273 [INFO] [dailymail@20dB] [7/100] dm-000081
+2026-04-12 12:27:38,384 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 12:28:20,814 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|7/100|action=reject|dec_only=0.0157|+ver=0.0000|CR=2.70x|107s
+2026-04-12 12:28:21,899 [INFO] [dailymail@20dB] [8/100] dm-000021
+2026-04-12 12:29:19,609 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 12:29:58,335 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|8/100|action=accept_revised|dec_only=0.9813|+ver=0.9813|CR=2.55x|96s
+2026-04-12 12:29:59,546 [INFO] [dailymail@20dB] [9/100] dm-000128
+2026-04-12 12:30:44,478 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 12:31:18,045 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|9/100|action=reject|dec_only=0.0209|+ver=0.0000|CR=1.31x|79s
+2026-04-12 12:31:19,062 [INFO] [dailymail@20dB] [10/100] dm-000091
+2026-04-12 12:32:03,300 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|10/100|action=accept_first|dec_only=0.9761|+ver=0.9761|CR=1.66x|44s
+2026-04-12 12:32:04,381 [INFO] [dailymail@20dB] [11/100] dm-000009
+2026-04-12 12:33:33,815 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 12:34:06,446 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|11/100|action=accept_revised|dec_only=0.9867|+ver=0.9867|CR=1.47x|122s
+2026-04-12 12:34:07,519 [INFO] [dailymail@20dB] [12/100] dm-000096
+2026-04-12 12:35:08,530 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 12:35:41,055 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|12/100|action=accept_revised|dec_only=0.7735|+ver=0.7735|CR=4.33x|94s
+2026-04-12 12:35:42,425 [INFO] [dailymail@20dB] [13/100] dm-000166
+2026-04-12 12:36:47,144 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 12:37:24,030 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|13/100|action=reject|dec_only=0.0388|+ver=0.0000|CR=2.46x|102s
+2026-04-12 12:37:25,100 [INFO] [dailymail@20dB] [14/100] dm-000103
+2026-04-12 12:38:32,212 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|14/100|action=accept_first|dec_only=0.9860|+ver=0.9860|CR=3.13x|67s
+2026-04-12 12:38:33,505 [INFO] [dailymail@20dB] [15/100] dm-000036
+2026-04-12 12:39:34,574 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 12:40:55,579 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|15/100|action=accept_first|dec_only=0.9720|+ver=0.9720|CR=2.24x|142s
+2026-04-12 12:40:56,731 [INFO] [dailymail@20dB] [16/100] dm-000099
+2026-04-12 12:41:51,205 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|16/100|action=accept_first|dec_only=0.9551|+ver=0.9551|CR=1.58x|54s
+2026-04-12 12:41:52,282 [INFO] [dailymail@20dB] [17/100] dm-000161
+2026-04-12 12:42:57,828 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 12:43:37,581 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|17/100|action=reject|dec_only=0.0337|+ver=0.0000|CR=2.28x|105s
+2026-04-12 12:43:38,648 [INFO] [dailymail@20dB] [18/100] dm-000050
+2026-04-12 12:44:31,671 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|18/100|action=accept_first|dec_only=0.9908|+ver=0.9908|CR=2.02x|53s
+2026-04-12 12:44:32,794 [INFO] [dailymail@20dB] [19/100] dm-000052
+2026-04-12 12:45:27,703 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 12:46:15,294 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|19/100|action=accept_revised|dec_only=0.8661|+ver=0.8661|CR=1.43x|103s
+2026-04-12 12:46:16,349 [INFO] [dailymail@20dB] [20/100] dm-000149
+2026-04-12 12:47:09,213 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 12:47:40,609 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|20/100|action=accept_revised|dec_only=0.9637|+ver=0.9637|CR=1.93x|84s
+2026-04-12 12:47:41,707 [INFO] [dailymail@20dB] [21/100] dm-000051
+2026-04-12 12:48:52,373 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|21/100|action=accept_first|dec_only=0.9279|+ver=0.9279|CR=3.50x|71s
+2026-04-12 12:48:53,736 [INFO] [dailymail@20dB] [22/100] dm-000122
+2026-04-12 12:49:48,478 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|22/100|action=accept_first|dec_only=0.9827|+ver=0.9827|CR=1.70x|55s
+2026-04-12 12:49:49,555 [INFO] [dailymail@20dB] [23/100] dm-000095
+2026-04-12 12:51:14,562 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 12:51:54,671 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|23/100|action=accept_revised|dec_only=0.9773|+ver=0.9773|CR=2.80x|125s
+2026-04-12 12:51:55,917 [INFO] [dailymail@20dB] [24/100] dm-000067
+2026-04-12 12:52:45,494 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|24/100|action=accept_first|dec_only=0.9159|+ver=0.9159|CR=1.17x|50s
+2026-04-12 12:52:46,540 [INFO] [dailymail@20dB] [25/100] dm-000193
+2026-04-12 12:53:49,192 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|25/100|action=accept_first|dec_only=0.9882|+ver=0.9882|CR=2.48x|63s
+2026-04-12 12:53:50,390 [INFO] [dailymail@20dB] [26/100] dm-000053
+2026-04-12 12:55:06,871 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|26/100|action=accept_first|dec_only=0.8421|+ver=0.8421|CR=4.09x|76s
+2026-04-12 12:55:08,296 [INFO] [dailymail@20dB] [27/100] dm-000012
+2026-04-12 12:56:09,005 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 12:56:37,622 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|27/100|action=reject|dec_only=0.0091|+ver=0.0000|CR=2.18x|89s
+2026-04-12 12:56:38,684 [INFO] [dailymail@20dB] [28/100] dm-000127
+2026-04-12 12:57:45,215 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 12:58:31,332 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|28/100|action=reject|dec_only=0.0231|+ver=0.0000|CR=2.58x|113s
+2026-04-12 12:58:32,361 [INFO] [dailymail@20dB] [29/100] dm-000140
+2026-04-12 12:59:34,709 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 13:00:14,820 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|29/100|action=reject|dec_only=0.0176|+ver=0.0000|CR=3.47x|102s
+2026-04-12 13:00:15,887 [INFO] [dailymail@20dB] [30/100] dm-000126
+2026-04-12 13:01:05,765 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 13:01:50,358 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|30/100|action=accept_first|dec_only=0.9830|+ver=0.9830|CR=2.28x|94s
+2026-04-12 13:01:51,523 [INFO] [dailymail@20dB] [31/100] dm-000010
+2026-04-12 13:02:27,753 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 13:02:59,001 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|31/100|action=reject|dec_only=0.0211|+ver=0.0000|CR=1.31x|67s
+2026-04-12 13:03:00,006 [INFO] [dailymail@20dB] [32/100] dm-000041
+2026-04-12 13:03:50,923 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 13:04:33,689 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|32/100|action=accept_first|dec_only=0.9319|+ver=0.9319|CR=2.05x|94s
+2026-04-12 13:04:34,798 [INFO] [dailymail@20dB] [33/100] dm-000113
+2026-04-12 13:05:43,109 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 13:06:29,714 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|33/100|action=accept_first|dec_only=0.9633|+ver=0.9633|CR=2.16x|115s
+2026-04-12 13:06:30,866 [INFO] [dailymail@20dB] [34/100] dm-000030
+2026-04-12 13:07:22,742 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 13:07:58,129 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|34/100|action=accept_first|dec_only=0.8959|+ver=0.8959|CR=1.49x|87s
+2026-04-12 13:07:59,199 [INFO] [dailymail@20dB] [35/100] dm-000098
+2026-04-12 13:08:49,641 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 13:09:37,061 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|35/100|action=accept_revised|dec_only=0.9771|+ver=0.9771|CR=2.30x|98s
+2026-04-12 13:09:38,216 [INFO] [dailymail@20dB] [36/100] dm-000005
+2026-04-12 13:10:50,188 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 13:11:26,627 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|36/100|action=reject|dec_only=0.0000|+ver=0.0000|CR=3.37x|108s
+2026-04-12 13:11:27,633 [INFO] [dailymail@20dB] [37/100] dm-000187
+2026-04-12 13:12:15,719 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|37/100|action=accept_first|dec_only=0.9876|+ver=0.9876|CR=1.86x|48s
+2026-04-12 13:12:16,835 [INFO] [dailymail@20dB] [38/100] dm-000104
+2026-04-12 13:13:25,154 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 13:14:02,496 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|38/100|action=accept_revised|dec_only=0.9857|+ver=0.9857|CR=2.94x|106s
+2026-04-12 13:14:03,778 [INFO] [dailymail@20dB] [39/100] dm-000054
+2026-04-12 13:15:17,456 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 13:15:53,168 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|39/100|action=accept_first|dec_only=0.9503|+ver=0.9503|CR=3.17x|109s
+2026-04-12 13:15:54,510 [INFO] [dailymail@20dB] [40/100] dm-000106
+2026-04-12 13:16:49,128 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|40/100|action=accept_first|dec_only=0.9629|+ver=0.9629|CR=1.47x|55s
+2026-04-12 13:16:50,192 [INFO] [dailymail@20dB] [41/100] dm-000089
+2026-04-12 13:17:59,863 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 13:18:47,252 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|41/100|action=accept_revised|dec_only=0.8759|+ver=0.8759|CR=3.52x|117s
+2026-04-12 13:18:48,574 [INFO] [dailymail@20dB] [42/100] dm-000020
+2026-04-12 13:19:57,070 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 13:20:57,462 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|42/100|action=accept_first|dec_only=0.8042|+ver=0.8042|CR=4.43x|129s
+2026-04-12 13:20:58,882 [INFO] [dailymail@20dB] [43/100] dm-000111
+2026-04-12 13:21:47,347 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|43/100|action=accept_first|dec_only=0.9900|+ver=0.9900|CR=1.73x|48s
+2026-04-12 13:21:48,433 [INFO] [dailymail@20dB] [44/100] dm-000032
+2026-04-12 13:22:41,680 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 13:23:22,466 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|44/100|action=reject|dec_only=0.9321|+ver=0.0000|CR=1.27x|94s
+2026-04-12 13:23:23,497 [INFO] [dailymail@20dB] [45/100] dm-000135
+2026-04-12 13:24:11,881 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|45/100|action=accept_first|dec_only=0.9653|+ver=0.9653|CR=1.24x|48s
+2026-04-12 13:24:12,922 [INFO] [dailymail@20dB] [46/100] dm-000011
+2026-04-12 13:26:44,904 [INFO] Retrying request to /chat/completions in 0.470902 seconds
+2026-04-12 13:28:45,559 [INFO] Retrying request to /chat/completions in 0.933841 seconds
+2026-04-12 13:30:46,646 [WARNING] Verifier call attempt 1/3 failed: Request timed out.
+2026-04-12 13:32:51,835 [INFO] Retrying request to /chat/completions in 0.465694 seconds
+2026-04-12 13:33:23,604 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 13:35:24,179 [INFO] Retrying request to /chat/completions in 0.375764 seconds
+2026-04-12 13:37:24,731 [INFO] Retrying request to /chat/completions in 0.906635 seconds
+2026-04-12 13:39:25,820 [WARNING] Verifier call attempt 1/3 failed: Request timed out.
+2026-04-12 13:41:30,928 [INFO] Retrying request to /chat/completions in 0.424959 seconds
+2026-04-12 13:43:31,545 [INFO] Retrying request to /chat/completions in 0.848086 seconds
+2026-04-12 13:44:03,029 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|46/100|action=reject|dec_only=0.0437|+ver=0.0000|CR=1.37x|1190s
+2026-04-12 13:44:04,069 [INFO] [dailymail@20dB] [47/100] dm-000080
+2026-04-12 13:45:05,234 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 13:45:37,219 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|47/100|action=reject|dec_only=0.0353|+ver=0.0000|CR=3.78x|93s
+2026-04-12 13:45:38,255 [INFO] [dailymail@20dB] [48/100] dm-000102
+2026-04-12 13:46:38,865 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 13:47:15,918 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|48/100|action=accept_revised|dec_only=0.9027|+ver=0.9027|CR=2.71x|98s
+2026-04-12 13:47:17,187 [INFO] [dailymail@20dB] [49/100] dm-000105
+2026-04-12 13:48:16,810 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|49/100|action=accept_first|dec_only=0.9889|+ver=0.9889|CR=1.82x|60s
+2026-04-12 13:48:17,917 [INFO] [dailymail@20dB] [50/100] dm-000024
+2026-04-12 13:49:20,229 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 13:49:49,635 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|50/100|action=accept_first|dec_only=0.8688|+ver=0.8688|CR=3.84x|92s
+2026-04-12 13:49:50,989 [INFO] [dailymail@20dB] [51/100] dm-000112
+2026-04-12 13:50:53,716 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 13:51:32,103 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|51/100|action=accept_first|dec_only=0.9738|+ver=0.9738|CR=1.83x|101s
+2026-04-12 13:51:33,191 [INFO] [dailymail@20dB] [52/100] dm-000199
+2026-04-12 13:52:22,553 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 13:53:15,517 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|52/100|action=accept_revised|dec_only=0.9989|+ver=0.9989|CR=1.56x|102s
+2026-04-12 13:53:16,599 [INFO] [dailymail@20dB] [53/100] dm-000192
+2026-04-12 13:54:31,036 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|53/100|action=accept_first|dec_only=0.9092|+ver=0.9092|CR=3.61x|74s
+2026-04-12 13:54:32,424 [INFO] [dailymail@20dB] [54/100] dm-000100
+2026-04-12 13:55:39,173 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 13:56:06,553 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|54/100|action=accept_revised|dec_only=0.9755|+ver=0.9755|CR=1.50x|94s
+2026-04-12 13:56:07,630 [INFO] [dailymail@20dB] [55/100] dm-000183
+2026-04-12 13:57:05,866 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 13:57:43,534 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|55/100|action=accept_revised|dec_only=0.8810|+ver=0.8810|CR=3.77x|96s
+2026-04-12 13:57:44,909 [INFO] [dailymail@20dB] [56/100] dm-000044
+2026-04-12 13:58:32,200 [INFO] Retrying request to /chat/completions in 0.382314 seconds
+2026-04-12 13:58:54,871 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 13:59:25,947 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|56/100|action=accept_revised|dec_only=0.8800|+ver=0.8800|CR=3.79x|101s
+2026-04-12 13:59:27,322 [INFO] [dailymail@20dB] [57/100] dm-000189
+2026-04-12 14:00:40,934 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 14:01:32,453 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|57/100|action=accept_first|dec_only=0.9763|+ver=0.9763|CR=2.08x|125s
+2026-04-12 14:01:33,583 [INFO] [dailymail@20dB] [58/100] dm-000101
+2026-04-12 14:02:35,527 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|58/100|action=accept_first|dec_only=0.9865|+ver=0.9865|CR=2.85x|62s
+2026-04-12 14:02:36,793 [INFO] [dailymail@20dB] [59/100] dm-000188
+2026-04-12 14:03:46,167 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|59/100|action=accept_first|dec_only=0.9155|+ver=0.9155|CR=3.48x|69s
+2026-04-12 14:03:47,519 [INFO] [dailymail@20dB] [60/100] dm-000045
+2026-04-12 14:04:49,237 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 14:05:24,711 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|60/100|action=accept_revised|dec_only=0.9406|+ver=0.9406|CR=3.18x|97s
+2026-04-12 14:05:26,031 [INFO] [dailymail@20dB] [61/100] dm-000001
+2026-04-12 14:06:25,316 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 14:07:00,296 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|61/100|action=reject|dec_only=0.0069|+ver=0.0000|CR=2.50x|94s
+2026-04-12 14:07:01,371 [INFO] [dailymail@20dB] [62/100] dm-000084
+2026-04-12 14:07:51,512 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 14:08:21,917 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|62/100|action=reject|dec_only=0.0209|+ver=0.0000|CR=1.66x|81s
+2026-04-12 14:08:22,931 [INFO] [dailymail@20dB] [63/100] dm-000170
+2026-04-12 14:09:29,410 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 14:09:58,663 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|63/100|action=accept_revised|dec_only=0.8943|+ver=0.8943|CR=3.49x|96s
+2026-04-12 14:10:00,008 [INFO] [dailymail@20dB] [64/100] dm-000131
+2026-04-12 14:10:44,242 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|64/100|action=accept_first|dec_only=0.9322|+ver=0.9322|CR=1.11x|44s
+2026-04-12 14:10:45,280 [INFO] [dailymail@20dB] [65/100] dm-000065
+2026-04-12 14:11:43,899 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 14:12:10,447 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|65/100|action=reject|dec_only=0.0191|+ver=0.0000|CR=2.76x|85s
+2026-04-12 14:12:11,528 [INFO] [dailymail@20dB] [66/100] dm-000123
+2026-04-12 14:13:01,140 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 14:14:30,880 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|66/100|action=accept_revised|dec_only=0.9771|+ver=0.9771|CR=1.56x|139s
+2026-04-12 14:14:31,965 [INFO] [dailymail@20dB] [67/100] dm-000191
+2026-04-12 14:15:32,136 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 14:16:04,983 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|67/100|action=reject|dec_only=0.0171|+ver=0.0000|CR=2.09x|93s
+2026-04-12 14:16:06,004 [INFO] [dailymail@20dB] [68/100] dm-000055
+2026-04-12 14:17:29,708 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 14:18:01,117 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|68/100|action=accept_first|dec_only=0.9925|+ver=0.9925|CR=2.35x|115s
+2026-04-12 14:18:02,306 [INFO] [dailymail@20dB] [69/100] dm-000163
+2026-04-12 14:19:09,648 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 14:19:41,304 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|69/100|action=accept_first|dec_only=0.9053|+ver=0.9053|CR=3.41x|99s
+2026-04-12 14:19:42,602 [INFO] [dailymail@20dB] [70/100] dm-000197
+2026-04-12 14:20:59,098 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 14:21:34,300 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|70/100|action=reject|dec_only=0.0156|+ver=0.0000|CR=3.35x|112s
+2026-04-12 14:21:35,398 [INFO] [dailymail@20dB] [71/100] dm-000175
+2026-04-12 14:24:06,500 [INFO] Retrying request to /chat/completions in 0.496333 seconds
+2026-04-12 14:24:47,610 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|71/100|action=accept_first|dec_only=0.9925|+ver=0.9925|CR=2.92x|192s
+2026-04-12 14:24:48,897 [INFO] [dailymail@20dB] [72/100] dm-000148
+2026-04-12 14:25:32,979 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 14:27:33,555 [INFO] Retrying request to /chat/completions in 0.400565 seconds
+2026-04-12 14:28:05,906 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|72/100|action=accept_revised|dec_only=0.9551|+ver=0.9551|CR=1.72x|197s
+2026-04-12 14:28:06,995 [INFO] [dailymail@20dB] [73/100] dm-000068
+2026-04-12 14:29:04,378 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 14:29:42,000 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|73/100|action=accept_revised|dec_only=0.9857|+ver=0.9857|CR=1.50x|95s
+2026-04-12 14:29:43,060 [INFO] [dailymail@20dB] [74/100] dm-000063
+2026-04-12 14:30:35,877 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|74/100|action=accept_first|dec_only=0.9597|+ver=0.9597|CR=3.01x|53s
+2026-04-12 14:30:37,125 [INFO] [dailymail@20dB] [75/100] dm-000023
+2026-04-12 14:31:35,306 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 14:32:03,845 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|75/100|action=reject|dec_only=0.0230|+ver=0.0000|CR=1.33x|87s
+2026-04-12 14:32:04,886 [INFO] [dailymail@20dB] [76/100] dm-000007
+2026-04-12 14:33:10,467 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|76/100|action=accept_first|dec_only=0.8568|+ver=0.8568|CR=3.99x|66s
+2026-04-12 14:33:11,869 [INFO] [dailymail@20dB] [77/100] dm-000008
+2026-04-12 14:34:03,263 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|77/100|action=accept_first|dec_only=0.9902|+ver=0.9902|CR=2.66x|51s
+2026-04-12 14:34:04,480 [INFO] [dailymail@20dB] [78/100] dm-000124
+2026-04-12 14:35:02,788 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 14:37:03,382 [INFO] Retrying request to /chat/completions in 0.438629 seconds
+2026-04-12 14:37:40,246 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|78/100|action=reject|dec_only=0.0338|+ver=0.0000|CR=1.56x|216s
+2026-04-12 14:37:41,295 [INFO] [dailymail@20dB] [79/100] dm-000171
+2026-04-12 14:38:42,309 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 14:39:27,051 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|79/100|action=accept_first|dec_only=0.9843|+ver=0.9843|CR=1.74x|106s
+2026-04-12 14:39:28,146 [INFO] [dailymail@20dB] [80/100] dm-000022
+2026-04-12 14:40:25,931 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 14:40:59,648 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|80/100|action=reject|dec_only=0.0165|+ver=0.0000|CR=2.68x|92s
+2026-04-12 14:41:00,684 [INFO] [dailymail@20dB] [81/100] dm-000159
+2026-04-12 14:41:57,969 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 14:43:58,582 [INFO] Retrying request to /chat/completions in 0.434517 seconds
+2026-04-12 14:44:32,156 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|81/100|action=accept_revised|dec_only=0.9715|+ver=0.9715|CR=2.37x|211s
+2026-04-12 14:44:33,339 [INFO] [dailymail@20dB] [82/100] dm-000027
+2026-04-12 14:45:44,484 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 14:46:54,391 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|82/100|action=accept_first|dec_only=0.9733|+ver=0.9733|CR=2.56x|141s
+2026-04-12 14:46:55,606 [INFO] [dailymail@20dB] [83/100] dm-000038
+2026-04-12 14:47:50,733 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 14:48:25,724 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|83/100|action=accept_revised|dec_only=0.9748|+ver=0.9748|CR=2.35x|90s
+2026-04-12 14:48:26,933 [INFO] [dailymail@20dB] [84/100] dm-000066
+2026-04-12 14:49:34,572 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 14:50:08,423 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|84/100|action=reject|dec_only=0.0257|+ver=0.0000|CR=2.41x|101s
+2026-04-12 14:50:09,475 [INFO] [dailymail@20dB] [85/100] dm-000073
+2026-04-12 14:50:44,411 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|85/100|action=accept_first|dec_only=0.9706|+ver=0.9706|CR=1.18x|35s
+2026-04-12 14:50:45,455 [INFO] [dailymail@20dB] [86/100] dm-000083
+2026-04-12 14:51:49,788 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 14:52:26,994 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|86/100|action=accept_revised|dec_only=0.9873|+ver=0.9873|CR=2.05x|102s
+2026-04-12 14:52:28,121 [INFO] [dailymail@20dB] [87/100] dm-000006
+2026-04-12 14:53:18,797 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 14:55:19,461 [INFO] Retrying request to /chat/completions in 0.380939 seconds
+2026-04-12 14:57:19,937 [INFO] Retrying request to /chat/completions in 0.865416 seconds
+2026-04-12 14:57:47,107 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|87/100|action=reject|dec_only=0.0228|+ver=0.0000|CR=2.08x|319s
+2026-04-12 14:57:48,148 [INFO] [dailymail@20dB] [88/100] dm-000029
+2026-04-12 14:59:27,846 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 15:00:08,095 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|88/100|action=accept_first|dec_only=0.9668|+ver=0.9668|CR=2.91x|140s
+2026-04-12 15:00:09,351 [INFO] [dailymail@20dB] [89/100] dm-000184
+2026-04-12 15:01:11,343 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 15:01:53,142 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|89/100|action=accept_first|dec_only=0.9278|+ver=0.9278|CR=1.99x|104s
+2026-04-12 15:01:54,243 [INFO] [dailymail@20dB] [90/100] dm-000064
+2026-04-12 15:02:32,076 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|90/100|action=accept_first|dec_only=0.9796|+ver=0.9796|CR=0.76x|38s
+2026-04-12 15:02:33,097 [INFO] [dailymail@20dB] [91/100] dm-000186
+2026-04-12 15:03:14,357 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|91/100|action=accept_first|dec_only=0.8571|+ver=0.8571|CR=0.49x|41s
+2026-04-12 15:03:15,365 [INFO] [dailymail@20dB] [92/100] dm-000072
+2026-04-12 15:03:49,103 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 15:04:13,991 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|92/100|action=reject|dec_only=0.0240|+ver=0.0000|CR=0.91x|59s
+2026-04-12 15:04:15,001 [INFO] [dailymail@20dB] [93/100] dm-000125
+2026-04-12 15:04:47,108 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|93/100|action=accept_first|dec_only=0.9982|+ver=0.9982|CR=0.94x|32s
+2026-04-12 15:04:48,139 [INFO] [dailymail@20dB] [94/100] dm-000042
+2026-04-12 15:05:22,056 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 15:05:41,916 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|94/100|action=reject|dec_only=0.0072|+ver=0.0000|CR=0.94x|54s
+2026-04-12 15:05:42,920 [INFO] [dailymail@20dB] [95/100] dm-000172
+2026-04-12 15:06:26,311 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 15:06:53,879 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|95/100|action=accept_revised|dec_only=0.9639|+ver=0.9639|CR=1.08x|71s
+2026-04-12 15:06:54,915 [INFO] [dailymail@20dB] [96/100] dm-000114
+2026-04-12 15:07:36,884 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|96/100|action=accept_first|dec_only=0.9901|+ver=0.9901|CR=1.19x|42s
+2026-04-12 15:07:37,927 [INFO] [dailymail@20dB] [97/100] dm-000158
+2026-04-12 15:08:23,244 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|97/100|action=accept_first|dec_only=0.9308|+ver=0.9308|CR=0.96x|45s
+2026-04-12 15:08:24,270 [INFO] [dailymail@20dB] [98/100] dm-000037
+2026-04-12 15:09:17,015 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 15:09:52,057 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|98/100|action=accept_revised|dec_only=0.0135|+ver=0.0135|CR=0.98x|88s
+2026-04-12 15:09:53,091 [INFO] [dailymail@20dB] [99/100] dm-000144
+2026-04-12 15:11:09,203 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 15:11:47,388 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|99/100|action=reject|dec_only=0.0143|+ver=0.0000|CR=0.79x|114s
+2026-04-12 15:11:48,412 [INFO] [dailymail@20dB] [100/100] dm-000062
+2026-04-12 15:12:23,920 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|20dB|100/100|action=accept_first|dec_only=0.9915|+ver=0.9915|CR=0.68x|36s
+SUMMARY|dailymail|20dB|N=100|DecOnly=70.72%|+Ver=93.59%|CR=2.25x|Accept=74%
+Traceback (most recent call last):
+  File "/root/OCR/run_ablation.py", line 231, in <module>
+    main()
+  File "/root/OCR/run_ablation.py", line 223, in main
+    run_one_cell(decoder, verifier_client, pipeline_cfg,
+  File "/root/OCR/run_ablation.py", line 100, in run_one_cell
+    for line in f:
+                ^
+  File "/home/vipuser/miniconda3/lib/python3.12/encodings/ascii.py", line 26, in decode
+    return codecs.ascii_decode(input, self.errors)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'ascii' codec can't decode byte 0xc2 in position 2385: ordinal not in range(128)
+==========================================
+消融实验: Decoder-Only vs Decoder+Verifier
+开始时间: Sun Apr 12 16:59:08 CST 2026
+==========================================
+2026-04-12 16:59:09,911 [INFO] Using default tokenizer.
+2026-04-12 16:59:09,912 [INFO] Loading model...
+2026-04-12 16:59:13,362 [INFO] Loading DeepSeek-OCR from /root/OCR/DeepSeek-OCR (dtype=torch.bfloat16 device=cuda)…
+You are using a model of type deepseek_vl_v2 to instantiate a model of type DeepseekOCR. This is not supported for all configurations of models and can yield errors.
+DeepseekV2ForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly overwritten. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+Some weights of DeepseekOCRForCausalLM were not initialized from the model checkpoint at /root/OCR/DeepSeek-OCR and are newly initialized: ['model.vision_model.embeddings.position_ids']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+2026-04-12 16:59:23,325 [INFO] DeepSeek-OCR loaded.
+2026-04-12 16:59:23,325 [INFO] Model loaded. Starting experiments.
+2026-04-12 16:59:23,333 [INFO] Resumed 100 records for dailymail@15dB
+2026-04-12 16:59:23,333 [INFO] [dailymail@15dB] Already complete (100/100)
+2026-04-12 16:59:23,338 [INFO] Resumed 100 records for dailymail@20dB
+2026-04-12 16:59:23,338 [INFO] [dailymail@20dB] Already complete (100/100)
+2026-04-12 16:59:23,341 [INFO] [dailymail@25dB] Running 100 remaining (of 100 total)
+2026-04-12 16:59:23,341 [INFO] [dailymail@25dB] [1/100] dm-000119
+/home/vipuser/miniconda3/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+The `seen_tokens` attribute is deprecated and will be removed in v4.41. Use the `cache_position` model input instead.
+`get_max_cache()` is deprecated for all Cache classes. Use `get_max_cache_shape()` instead. Calling `get_max_cache()` will raise error from v4.48
+The attention layers in this model are transitioning from computing the RoPE embeddings internally through `position_ids` (2D tensor with the indexes of the tokens), to using externally computed `position_embeddings` (Tuple of tensors, containing cos and sin). In v4.46 `position_ids` will be removed and `position_embeddings` will be mandatory.
+2026-04-12 17:00:24,469 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+/home/vipuser/miniconda3/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+2026-04-12 17:00:52,017 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|1/100|action=accept_revised|dec_only=0.9725|+ver=0.9725|CR=2.11x|89s
+2026-04-12 17:00:53,164 [INFO] [dailymail@25dB] [2/100] dm-000173
+2026-04-12 17:01:55,843 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 17:02:24,981 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|2/100|action=accept_revised|dec_only=0.9887|+ver=0.9887|CR=2.82x|92s
+2026-04-12 17:02:26,247 [INFO] [dailymail@25dB] [3/100] dm-000182
+2026-04-12 17:03:16,130 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 17:03:50,223 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|3/100|action=accept_first|dec_only=0.9858|+ver=0.9858|CR=2.21x|84s
+2026-04-12 17:03:51,391 [INFO] [dailymail@25dB] [4/100] dm-000167
+2026-04-12 17:04:43,025 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|4/100|action=accept_first|dec_only=0.9857|+ver=0.9857|CR=2.51x|52s
+2026-04-12 17:04:44,217 [INFO] [dailymail@25dB] [5/100] dm-000151
+2026-04-12 17:05:55,468 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|5/100|action=accept_first|dec_only=0.8464|+ver=0.8464|CR=4.11x|71s
+2026-04-12 17:05:56,871 [INFO] [dailymail@25dB] [6/100] dm-000107
+2026-04-12 17:08:28,982 [INFO] Retrying request to /chat/completions in 0.439819 seconds
+2026-04-12 17:10:29,571 [INFO] Retrying request to /chat/completions in 0.760313 seconds
+2026-04-12 17:12:30,757 [WARNING] Verifier call attempt 1/3 failed: Request timed out.
+2026-04-12 17:14:35,844 [INFO] Retrying request to /chat/completions in 0.424063 seconds
+2026-04-12 17:16:36,397 [INFO] Retrying request to /chat/completions in 0.973320 seconds
+2026-04-12 17:17:03,276 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 17:17:27,385 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|6/100|action=reject|dec_only=0.0252|+ver=0.0000|CR=1.89x|691s
+2026-04-12 17:17:28,439 [INFO] [dailymail@25dB] [7/100] dm-000081
+2026-04-12 17:20:01,304 [INFO] Retrying request to /chat/completions in 0.462274 seconds
+2026-04-12 17:20:28,605 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 17:21:04,206 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|7/100|action=reject|dec_only=0.0080|+ver=0.0000|CR=2.70x|216s
+2026-04-12 17:21:05,288 [INFO] [dailymail@25dB] [8/100] dm-000021
+2026-04-12 17:21:59,128 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|8/100|action=accept_first|dec_only=0.9799|+ver=0.9799|CR=2.55x|54s
+2026-04-12 17:22:00,332 [INFO] [dailymail@25dB] [9/100] dm-000128
+2026-04-12 17:23:00,025 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 17:23:35,711 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|9/100|action=reject|dec_only=0.0137|+ver=0.0000|CR=1.31x|95s
+2026-04-12 17:23:36,751 [INFO] [dailymail@25dB] [10/100] dm-000091
+2026-04-12 17:24:32,223 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|10/100|action=accept_first|dec_only=0.9716|+ver=0.9716|CR=1.66x|55s
+2026-04-12 17:24:33,305 [INFO] [dailymail@25dB] [11/100] dm-000009
+2026-04-12 17:25:44,148 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 17:26:33,286 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|11/100|action=accept_first|dec_only=0.9867|+ver=0.9867|CR=1.47x|120s
+2026-04-12 17:26:34,362 [INFO] [dailymail@25dB] [12/100] dm-000096
+2026-04-12 17:27:31,185 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 17:27:58,144 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|12/100|action=accept_first|dec_only=0.7746|+ver=0.7746|CR=4.33x|84s
+2026-04-12 17:27:59,514 [INFO] [dailymail@25dB] [13/100] dm-000166
+2026-04-12 17:29:15,492 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 17:29:56,418 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|13/100|action=accept_revised|dec_only=0.9772|+ver=0.9772|CR=2.46x|117s
+2026-04-12 17:29:57,615 [INFO] [dailymail@25dB] [14/100] dm-000103
+2026-04-12 17:30:57,848 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 17:31:25,925 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|14/100|action=reject|dec_only=0.0868|+ver=0.0000|CR=3.13x|88s
+2026-04-12 17:31:27,014 [INFO] [dailymail@25dB] [15/100] dm-000036
+2026-04-12 17:32:34,475 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 17:33:18,403 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|15/100|action=accept_first|dec_only=0.9720|+ver=0.9720|CR=2.24x|111s
+2026-04-12 17:33:19,555 [INFO] [dailymail@25dB] [16/100] dm-000099
+2026-04-12 17:34:51,365 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 17:35:19,055 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|16/100|action=reject|dec_only=0.0129|+ver=0.0000|CR=1.58x|120s
+2026-04-12 17:35:20,102 [INFO] [dailymail@25dB] [17/100] dm-000161
+2026-04-12 17:36:08,696 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 17:36:36,292 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|17/100|action=accept_first|dec_only=0.9627|+ver=0.9627|CR=2.28x|76s
+2026-04-12 17:36:37,458 [INFO] [dailymail@25dB] [18/100] dm-000050
+2026-04-12 17:37:21,632 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 17:37:49,732 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|18/100|action=accept_revised|dec_only=0.9927|+ver=0.9927|CR=2.02x|72s
+2026-04-12 17:37:50,879 [INFO] [dailymail@25dB] [19/100] dm-000052
+2026-04-12 17:38:38,381 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 17:39:11,676 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|19/100|action=accept_revised|dec_only=0.8717|+ver=0.8717|CR=1.43x|81s
+2026-04-12 17:39:12,734 [INFO] [dailymail@25dB] [20/100] dm-000149
+2026-04-12 17:40:06,095 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 17:40:30,709 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|20/100|action=accept_first|dec_only=0.9637|+ver=0.9637|CR=1.93x|78s
+2026-04-12 17:40:31,805 [INFO] [dailymail@25dB] [21/100] dm-000051
+2026-04-12 17:41:33,406 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|21/100|action=accept_first|dec_only=0.9261|+ver=0.9261|CR=3.50x|62s
+2026-04-12 17:41:34,765 [INFO] [dailymail@25dB] [22/100] dm-000122
+2026-04-12 17:42:19,425 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|22/100|action=accept_first|dec_only=0.9827|+ver=0.9827|CR=1.70x|45s
+2026-04-12 17:42:20,505 [INFO] [dailymail@25dB] [23/100] dm-000095
+2026-04-12 17:43:21,701 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|23/100|action=accept_first|dec_only=0.9886|+ver=0.9886|CR=2.80x|61s
+2026-04-12 17:43:22,947 [INFO] [dailymail@25dB] [24/100] dm-000067
+2026-04-12 17:44:10,430 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 17:44:55,076 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|24/100|action=accept_first|dec_only=0.8955|+ver=0.8955|CR=1.17x|92s
+2026-04-12 17:44:56,124 [INFO] [dailymail@25dB] [25/100] dm-000193
+2026-04-12 17:45:56,964 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|25/100|action=accept_first|dec_only=0.9875|+ver=0.9875|CR=2.48x|61s
+2026-04-12 17:45:58,165 [INFO] [dailymail@25dB] [26/100] dm-000053
+2026-04-12 17:47:19,995 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|26/100|action=accept_first|dec_only=0.8373|+ver=0.8373|CR=4.09x|82s
+2026-04-12 17:47:21,446 [INFO] [dailymail@25dB] [27/100] dm-000012
+2026-04-12 17:48:36,519 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 17:49:17,420 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|27/100|action=reject|dec_only=0.0111|+ver=0.0000|CR=2.18x|116s
+2026-04-12 17:49:18,489 [INFO] [dailymail@25dB] [28/100] dm-000127
+2026-04-12 17:50:36,561 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 17:51:13,502 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|28/100|action=reject|dec_only=0.0229|+ver=0.0000|CR=2.58x|115s
+2026-04-12 17:51:14,533 [INFO] [dailymail@25dB] [29/100] dm-000140
+2026-04-12 17:52:24,358 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 17:53:01,762 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|29/100|action=reject|dec_only=0.0279|+ver=0.0000|CR=3.47x|107s
+2026-04-12 17:53:02,868 [INFO] [dailymail@25dB] [30/100] dm-000126
+2026-04-12 17:54:01,238 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 17:54:33,537 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|30/100|action=accept_first|dec_only=0.9830|+ver=0.9830|CR=2.28x|91s
+2026-04-12 17:54:34,707 [INFO] [dailymail@25dB] [31/100] dm-000010
+2026-04-12 17:55:39,906 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 17:56:15,538 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|31/100|action=reject|dec_only=0.0000|+ver=0.0000|CR=1.31x|101s
+2026-04-12 17:56:16,544 [INFO] [dailymail@25dB] [32/100] dm-000041
+2026-04-12 17:57:10,079 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 17:57:43,052 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|32/100|action=reject|dec_only=0.9359|+ver=0.0000|CR=2.05x|87s
+2026-04-12 17:57:44,112 [INFO] [dailymail@25dB] [33/100] dm-000113
+2026-04-12 17:58:55,723 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 17:59:25,941 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|33/100|action=accept_first|dec_only=0.9616|+ver=0.9616|CR=2.16x|102s
+2026-04-12 17:59:27,115 [INFO] [dailymail@25dB] [34/100] dm-000030
+2026-04-12 18:00:16,580 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 18:00:49,646 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|34/100|action=accept_revised|dec_only=0.8984|+ver=0.8984|CR=1.49x|83s
+2026-04-12 18:00:50,722 [INFO] [dailymail@25dB] [35/100] dm-000098
+2026-04-12 18:01:51,326 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 18:02:33,465 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|35/100|action=accept_revised|dec_only=0.9738|+ver=0.9738|CR=2.30x|103s
+2026-04-12 18:02:34,626 [INFO] [dailymail@25dB] [36/100] dm-000005
+2026-04-12 18:03:24,555 [INFO] Retrying request to /chat/completions in 0.449273 seconds
+2026-04-12 18:03:51,578 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 18:04:20,351 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|36/100|action=reject|dec_only=0.0086|+ver=0.0000|CR=3.37x|106s
+2026-04-12 18:04:21,448 [INFO] [dailymail@25dB] [37/100] dm-000187
+2026-04-12 18:05:24,569 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 18:05:53,846 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|37/100|action=accept_first|dec_only=0.9847|+ver=0.9847|CR=1.86x|92s
+2026-04-12 18:05:54,977 [INFO] [dailymail@25dB] [38/100] dm-000104
+2026-04-12 18:06:58,940 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|38/100|action=accept_first|dec_only=0.9907|+ver=0.9907|CR=2.94x|64s
+2026-04-12 18:07:00,232 [INFO] [dailymail@25dB] [39/100] dm-000054
+2026-04-12 18:08:06,213 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 18:08:30,665 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|39/100|action=accept_revised|dec_only=0.9446|+ver=0.9446|CR=3.17x|90s
+2026-04-12 18:08:32,021 [INFO] [dailymail@25dB] [40/100] dm-000106
+2026-04-12 18:09:23,067 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 18:10:03,667 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|40/100|action=accept_first|dec_only=0.9603|+ver=0.9603|CR=1.47x|92s
+2026-04-12 18:10:04,739 [INFO] [dailymail@25dB] [41/100] dm-000089
+2026-04-12 18:11:08,323 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|41/100|action=accept_first|dec_only=0.8725|+ver=0.8725|CR=3.52x|64s
+2026-04-12 18:11:09,698 [INFO] [dailymail@25dB] [42/100] dm-000020
+2026-04-12 18:12:16,946 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 18:13:31,756 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|42/100|action=accept_first|dec_only=0.8022|+ver=0.8022|CR=4.43x|142s
+2026-04-12 18:13:33,194 [INFO] [dailymail@25dB] [43/100] dm-000111
+2026-04-12 18:14:26,561 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|43/100|action=accept_first|dec_only=0.9922|+ver=0.9922|CR=1.73x|53s
+2026-04-12 18:14:27,655 [INFO] [dailymail@25dB] [44/100] dm-000032
+2026-04-12 18:15:16,918 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 18:15:48,694 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|44/100|action=accept_revised|dec_only=0.9348|+ver=0.9348|CR=1.27x|81s
+2026-04-12 18:15:49,755 [INFO] [dailymail@25dB] [45/100] dm-000135
+2026-04-12 18:16:36,455 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|45/100|action=accept_first|dec_only=0.9668|+ver=0.9668|CR=1.24x|47s
+2026-04-12 18:16:37,499 [INFO] [dailymail@25dB] [46/100] dm-000011
+2026-04-12 18:17:40,923 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 18:18:19,883 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|46/100|action=reject|dec_only=0.0302|+ver=0.0000|CR=1.37x|102s
+2026-04-12 18:18:20,924 [INFO] [dailymail@25dB] [47/100] dm-000080
+2026-04-12 18:19:03,819 [INFO] Retrying request to /chat/completions in 0.388197 seconds
+2026-04-12 18:19:35,478 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 18:20:06,582 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|47/100|action=reject|dec_only=0.0330|+ver=0.0000|CR=3.78x|106s
+2026-04-12 18:20:07,612 [INFO] [dailymail@25dB] [48/100] dm-000102
+2026-04-12 18:21:25,722 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 18:22:03,043 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|48/100|action=reject|dec_only=0.0066|+ver=0.0000|CR=2.71x|115s
+2026-04-12 18:22:04,072 [INFO] [dailymail@25dB] [49/100] dm-000105
+2026-04-12 18:23:05,572 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 18:23:33,636 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|49/100|action=accept_revised|dec_only=0.9879|+ver=0.9879|CR=1.82x|90s
+2026-04-12 18:23:34,743 [INFO] [dailymail@25dB] [50/100] dm-000024
+2026-04-12 18:24:37,274 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 18:25:00,682 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|50/100|action=accept_revised|dec_only=0.8688|+ver=0.8688|CR=3.84x|86s
+2026-04-12 18:25:02,069 [INFO] [dailymail@25dB] [51/100] dm-000112
+2026-04-12 18:26:00,824 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 18:26:46,428 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|51/100|action=accept_revised|dec_only=0.9749|+ver=0.9749|CR=1.83x|104s
+2026-04-12 18:26:47,526 [INFO] [dailymail@25dB] [52/100] dm-000199
+2026-04-12 18:27:48,393 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 18:28:16,738 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|52/100|action=reject|dec_only=0.0107|+ver=0.0000|CR=1.56x|89s
+2026-04-12 18:28:17,769 [INFO] [dailymail@25dB] [53/100] dm-000192
+2026-04-12 18:29:37,816 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 18:30:13,422 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|53/100|action=accept_first|dec_only=0.9015|+ver=0.9015|CR=3.61x|116s
+2026-04-12 18:30:14,822 [INFO] [dailymail@25dB] [54/100] dm-000100
+2026-04-12 18:31:07,181 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|54/100|action=accept_first|dec_only=0.9755|+ver=0.9755|CR=1.50x|52s
+2026-04-12 18:31:08,263 [INFO] [dailymail@25dB] [55/100] dm-000183
+2026-04-12 18:32:57,279 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 18:33:42,597 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|55/100|action=accept_revised|dec_only=0.8687|+ver=0.8687|CR=3.77x|154s
+2026-04-12 18:33:43,983 [INFO] [dailymail@25dB] [56/100] dm-000044
+2026-04-12 18:34:59,599 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|56/100|action=accept_first|dec_only=0.8806|+ver=0.8806|CR=3.79x|76s
+2026-04-12 18:35:00,993 [INFO] [dailymail@25dB] [57/100] dm-000189
+2026-04-12 18:36:04,911 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 18:37:09,053 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|57/100|action=accept_revised|dec_only=0.9554|+ver=0.9554|CR=2.08x|128s
+2026-04-12 18:37:10,185 [INFO] [dailymail@25dB] [58/100] dm-000101
+2026-04-12 18:38:14,294 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 18:38:43,498 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|58/100|action=accept_revised|dec_only=0.9872|+ver=0.9872|CR=2.85x|93s
+2026-04-12 18:38:44,773 [INFO] [dailymail@25dB] [59/100] dm-000188
+2026-04-12 18:40:03,939 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 18:41:13,517 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|59/100|action=accept_revised|dec_only=0.9081|+ver=0.9081|CR=3.48x|149s
+2026-04-12 18:41:14,893 [INFO] [dailymail@25dB] [60/100] dm-000045
+2026-04-12 18:43:49,436 [INFO] Retrying request to /chat/completions in 0.385913 seconds
+2026-04-12 18:44:27,541 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 18:44:59,315 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|60/100|action=accept_first|dec_only=0.9388|+ver=0.9388|CR=3.18x|224s
+2026-04-12 18:45:00,659 [INFO] [dailymail@25dB] [61/100] dm-000001
+2026-04-12 18:46:02,062 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 18:46:23,852 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|61/100|action=reject|dec_only=0.0069|+ver=0.0000|CR=2.50x|83s
+2026-04-12 18:46:24,932 [INFO] [dailymail@25dB] [62/100] dm-000084
+2026-04-12 18:47:24,320 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 18:47:54,913 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|62/100|action=reject|dec_only=0.0165|+ver=0.0000|CR=1.66x|90s
+2026-04-12 18:47:55,964 [INFO] [dailymail@25dB] [63/100] dm-000170
+2026-04-12 18:49:03,294 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 18:49:31,551 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|63/100|action=accept_revised|dec_only=0.8837|+ver=0.8837|CR=3.49x|96s
+2026-04-12 18:49:32,902 [INFO] [dailymail@25dB] [64/100] dm-000131
+2026-04-12 18:49:54,262 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 18:50:17,796 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|64/100|action=reject|dec_only=0.0181|+ver=0.0000|CR=1.11x|45s
+2026-04-12 18:50:18,800 [INFO] [dailymail@25dB] [65/100] dm-000065
+2026-04-12 18:51:21,304 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 18:51:47,779 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|65/100|action=reject|dec_only=0.0218|+ver=0.0000|CR=2.76x|89s
+2026-04-12 18:51:48,853 [INFO] [dailymail@25dB] [66/100] dm-000123
+2026-04-12 18:52:32,089 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 18:53:03,760 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|66/100|action=accept_first|dec_only=0.9725|+ver=0.9725|CR=1.56x|75s
+2026-04-12 18:53:04,845 [INFO] [dailymail@25dB] [67/100] dm-000191
+2026-04-12 18:54:01,293 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 18:54:27,560 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|67/100|action=reject|dec_only=0.0171|+ver=0.0000|CR=2.09x|83s
+2026-04-12 18:54:28,581 [INFO] [dailymail@25dB] [68/100] dm-000055
+2026-04-12 18:55:24,381 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|68/100|action=accept_first|dec_only=0.9963|+ver=0.9963|CR=2.35x|56s
+2026-04-12 18:55:25,582 [INFO] [dailymail@25dB] [69/100] dm-000163
+2026-04-12 18:56:27,326 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 18:56:58,748 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|69/100|action=reject|dec_only=0.0032|+ver=0.0000|CR=3.41x|93s
+2026-04-12 18:56:59,817 [INFO] [dailymail@25dB] [70/100] dm-000197
+2026-04-12 18:57:57,526 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 18:58:44,039 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|70/100|action=reject|dec_only=0.0241|+ver=0.0000|CR=3.35x|104s
+2026-04-12 18:58:45,139 [INFO] [dailymail@25dB] [71/100] dm-000175
+2026-04-12 18:59:47,719 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 19:00:12,529 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|71/100|action=accept_revised|dec_only=0.9912|+ver=0.9912|CR=2.92x|87s
+2026-04-12 19:00:13,819 [INFO] [dailymail@25dB] [72/100] dm-000148
+2026-04-12 19:00:58,898 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 19:01:27,278 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|72/100|action=accept_revised|dec_only=0.9495|+ver=0.9495|CR=1.72x|73s
+2026-04-12 19:01:28,366 [INFO] [dailymail@25dB] [73/100] dm-000068
+2026-04-12 19:02:11,248 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|73/100|action=accept_first|dec_only=0.9857|+ver=0.9857|CR=1.50x|43s
+2026-04-12 19:02:12,308 [INFO] [dailymail@25dB] [74/100] dm-000063
+2026-04-12 19:03:16,751 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|74/100|action=accept_first|dec_only=0.9689|+ver=0.9689|CR=3.01x|64s
+2026-04-12 19:03:17,995 [INFO] [dailymail@25dB] [75/100] dm-000023
+2026-04-12 19:04:19,890 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 19:05:14,214 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|75/100|action=accept_revised|dec_only=0.0056|+ver=0.0056|CR=1.33x|116s
+2026-04-12 19:05:15,264 [INFO] [dailymail@25dB] [76/100] dm-000007
+2026-04-12 19:06:19,677 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|76/100|action=accept_first|dec_only=0.8589|+ver=0.8589|CR=3.99x|64s
+2026-04-12 19:06:21,082 [INFO] [dailymail@25dB] [77/100] dm-000008
+2026-04-12 19:07:26,795 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 19:08:03,243 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|77/100|action=accept_revised|dec_only=0.9804|+ver=0.9804|CR=2.66x|102s
+2026-04-12 19:08:04,462 [INFO] [dailymail@25dB] [78/100] dm-000124
+2026-04-12 19:09:08,461 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 19:09:36,587 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|78/100|action=reject|dec_only=0.0295|+ver=0.0000|CR=1.56x|92s
+2026-04-12 19:09:37,633 [INFO] [dailymail@25dB] [79/100] dm-000171
+2026-04-12 19:10:24,225 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|79/100|action=accept_first|dec_only=0.9769|+ver=0.9769|CR=1.74x|47s
+2026-04-12 19:10:25,317 [INFO] [dailymail@25dB] [80/100] dm-000022
+2026-04-12 19:11:16,563 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 19:11:39,564 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|80/100|action=reject|dec_only=0.0192|+ver=0.0000|CR=2.68x|74s
+2026-04-12 19:11:40,626 [INFO] [dailymail@25dB] [81/100] dm-000159
+2026-04-12 19:12:31,047 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 19:12:55,736 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|81/100|action=reject|dec_only=0.0208|+ver=0.0000|CR=2.37x|75s
+2026-04-12 19:12:56,834 [INFO] [dailymail@25dB] [82/100] dm-000027
+2026-04-12 19:13:53,137 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 19:14:34,159 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|82/100|action=accept_first|dec_only=0.9754|+ver=0.9754|CR=2.56x|97s
+2026-04-12 19:14:35,368 [INFO] [dailymail@25dB] [83/100] dm-000038
+2026-04-12 19:15:36,442 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|83/100|action=accept_first|dec_only=0.9849|+ver=0.9849|CR=2.35x|61s
+2026-04-12 19:15:37,649 [INFO] [dailymail@25dB] [84/100] dm-000066
+2026-04-12 19:16:43,383 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 19:17:20,683 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|84/100|action=reject|dec_only=0.0300|+ver=0.0000|CR=2.41x|103s
+2026-04-12 19:17:21,707 [INFO] [dailymail@25dB] [85/100] dm-000073
+2026-04-12 19:18:11,234 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 19:18:50,735 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|85/100|action=accept_revised|dec_only=0.9675|+ver=0.9675|CR=1.18x|89s
+2026-04-12 19:18:51,780 [INFO] [dailymail@25dB] [86/100] dm-000083
+2026-04-12 19:19:50,433 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 19:20:23,269 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|86/100|action=accept_revised|dec_only=0.8835|+ver=0.8835|CR=2.05x|91s
+2026-04-12 19:20:24,392 [INFO] [dailymail@25dB] [87/100] dm-000006
+2026-04-12 19:22:46,988 [INFO] Retrying request to /chat/completions in 0.468897 seconds
+2026-04-12 19:24:47,633 [INFO] Retrying request to /chat/completions in 0.898561 seconds
+2026-04-12 19:26:48,757 [WARNING] Verifier call attempt 1/3 failed: Request timed out.
+2026-04-12 19:28:53,875 [INFO] Retrying request to /chat/completions in 0.442524 seconds
+2026-04-12 19:30:54,429 [INFO] Retrying request to /chat/completions in 0.857771 seconds
+2026-04-12 19:31:25,426 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 19:33:26,106 [INFO] Retrying request to /chat/completions in 0.442343 seconds
+2026-04-12 19:35:26,710 [INFO] Retrying request to /chat/completions in 0.793886 seconds
+2026-04-12 19:37:27,698 [WARNING] Verifier call attempt 1/3 failed: Request timed out.
+2026-04-12 19:39:32,853 [INFO] Retrying request to /chat/completions in 0.444998 seconds
+2026-04-12 19:41:33,403 [INFO] Retrying request to /chat/completions in 0.894414 seconds
+2026-04-12 19:43:34,476 [WARNING] Verifier call attempt 2/3 failed: Request timed out.
+2026-04-12 19:45:39,664 [INFO] Retrying request to /chat/completions in 0.445100 seconds
+2026-04-12 19:47:40,301 [INFO] Retrying request to /chat/completions in 0.802874 seconds
+2026-04-12 19:49:41,267 [WARNING] Verifier call attempt 3/3 failed: Request timed out.
+PROGRESS|dailymail|25dB|87/100|action=reject|dec_only=0.0046|+ver=0.0000|CR=2.08x|1757s
+2026-04-12 19:49:42,304 [INFO] [dailymail@25dB] [88/100] dm-000029
+2026-04-12 19:51:00,676 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|88/100|action=accept_first|dec_only=0.9648|+ver=0.9648|CR=2.91x|78s
+2026-04-12 19:51:01,937 [INFO] [dailymail@25dB] [89/100] dm-000184
+2026-04-12 19:51:59,349 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 19:52:38,841 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|89/100|action=reject|dec_only=0.8940|+ver=0.0000|CR=1.99x|97s
+2026-04-12 19:52:39,894 [INFO] [dailymail@25dB] [90/100] dm-000064
+2026-04-12 19:53:26,168 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|90/100|action=accept_first|dec_only=0.9841|+ver=0.9841|CR=0.76x|46s
+2026-04-12 19:53:27,192 [INFO] [dailymail@25dB] [91/100] dm-000186
+2026-04-12 19:54:01,031 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 19:54:25,352 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|91/100|action=accept_first|dec_only=0.8571|+ver=0.8571|CR=0.49x|58s
+2026-04-12 19:54:26,360 [INFO] [dailymail@25dB] [92/100] dm-000072
+2026-04-12 19:56:58,842 [INFO] Retrying request to /chat/completions in 0.450363 seconds
+2026-04-12 19:57:25,356 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 19:57:55,459 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|92/100|action=reject|dec_only=0.0244|+ver=0.0000|CR=0.91x|209s
+2026-04-12 19:57:56,471 [INFO] [dailymail@25dB] [93/100] dm-000125
+2026-04-12 19:58:32,412 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|93/100|action=accept_first|dec_only=0.9982|+ver=0.9982|CR=0.94x|36s
+2026-04-12 19:58:33,444 [INFO] [dailymail@25dB] [94/100] dm-000042
+2026-04-12 19:59:13,996 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 19:59:43,117 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|94/100|action=reject|dec_only=0.0116|+ver=0.0000|CR=0.94x|70s
+2026-04-12 19:59:44,126 [INFO] [dailymail@25dB] [95/100] dm-000172
+2026-04-12 20:00:22,312 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 20:00:42,208 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|95/100|action=reject|dec_only=0.0138|+ver=0.0000|CR=1.08x|58s
+2026-04-12 20:00:43,218 [INFO] [dailymail@25dB] [96/100] dm-000114
+2026-04-12 20:01:26,900 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|96/100|action=accept_first|dec_only=0.9901|+ver=0.9901|CR=1.19x|44s
+2026-04-12 20:01:27,938 [INFO] [dailymail@25dB] [97/100] dm-000158
+2026-04-12 20:02:53,762 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 20:03:31,730 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|97/100|action=accept_revised|dec_only=0.0246|+ver=0.0246|CR=0.96x|124s
+2026-04-12 20:03:32,777 [INFO] [dailymail@25dB] [98/100] dm-000037
+2026-04-12 20:04:18,565 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|98/100|action=accept_first|dec_only=0.8571|+ver=0.8571|CR=0.98x|46s
+2026-04-12 20:04:19,593 [INFO] [dailymail@25dB] [99/100] dm-000144
+2026-04-12 20:05:02,723 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 20:05:34,329 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|99/100|action=accept_revised|dec_only=0.8601|+ver=0.8601|CR=0.79x|75s
+2026-04-12 20:05:35,345 [INFO] [dailymail@25dB] [100/100] dm-000062
+2026-04-12 20:06:09,602 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|dailymail|25dB|100/100|action=accept_first|dec_only=0.9915|+ver=0.9915|CR=0.68x|34s
+SUMMARY|dailymail|25dB|N=100|DecOnly=65.66%|+Ver=91.70%|CR=2.25x|Accept=69%
+2026-04-12 20:06:23,860 [INFO] [arxiv@15dB] Running 92 remaining (of 92 total)
+2026-04-12 20:06:23,861 [INFO] [arxiv@15dB] [1/92] arxiv-000134
+2026-04-12 20:07:00,034 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|1/92|action=accept_first|dec_only=0.9864|+ver=0.9864|CR=0.71x|36s
+2026-04-12 20:07:01,052 [INFO] [arxiv@15dB] [2/92] arxiv-000133
+2026-04-12 20:07:35,559 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 20:07:58,799 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|2/92|action=reject|dec_only=0.0194|+ver=0.0000|CR=0.53x|58s
+2026-04-12 20:07:59,806 [INFO] [arxiv@15dB] [3/92] arxiv-000036
+2026-04-12 20:08:49,532 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-12 20:09:36,235 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|3/92|action=accept_first|dec_only=0.8994|+ver=0.8994|CR=0.64x|96s
+2026-04-12 20:09:37,254 [INFO] [arxiv@15dB] [4/92] arxiv-000073
+2026-04-12 20:10:10,271 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|4/92|action=accept_first|dec_only=0.9974|+ver=0.9974|CR=0.68x|33s
+2026-04-12 20:10:11,289 [INFO] [arxiv@15dB] [5/92] arxiv-000152
+2026-04-12 20:11:03,387 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|5/92|action=accept_first|dec_only=0.9203|+ver=0.9203|CR=0.93x|52s
+2026-04-12 20:11:04,417 [INFO] [arxiv@15dB] [6/92] arxiv-000063
+2026-04-12 20:11:45,479 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|6/92|action=accept_first|dec_only=0.9927|+ver=0.9927|CR=1.00x|41s
+2026-04-12 20:11:46,511 [INFO] [arxiv@15dB] [7/92] arxiv-000029
+2026-04-12 20:12:21,911 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|7/92|action=accept_first|dec_only=0.9972|+ver=0.9972|CR=0.62x|35s
+2026-04-12 20:12:22,925 [INFO] [arxiv@15dB] [8/92] arxiv-000182
+2026-04-12 20:13:02,224 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|8/92|action=accept_first|dec_only=0.9930|+ver=0.9930|CR=0.75x|39s
+2026-04-12 20:13:03,243 [INFO] [arxiv@15dB] [9/92] arxiv-000016
+2026-04-12 20:13:37,252 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|9/92|action=accept_first|dec_only=0.9975|+ver=0.9975|CR=0.69x|34s
+2026-04-12 20:13:38,271 [INFO] [arxiv@15dB] [10/92] arxiv-000170
+2026-04-12 20:14:12,949 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|10/92|action=accept_first|dec_only=0.9659|+ver=0.9659|CR=0.97x|35s
+2026-04-12 20:14:13,978 [INFO] [arxiv@15dB] [11/92] arxiv-000082
+2026-04-12 20:14:45,421 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|15dB|11/92|action=accept_first|dec_only=0.9932|+ver=0.9932|CR=0.79x|31s
+2026-04-12 20:14:46,444 [INFO] [arxiv@15dB] [12/92] arxiv-000151

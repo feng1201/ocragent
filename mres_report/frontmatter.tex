@@ -1,0 +1,131 @@
+% frontmatter.tex
+% ============================================
+% MRes PROGRESSION REPORT FORM (TITLE PAGE)
+% ============================================
+\begin{titlepage}
+\centering
+
+% University logo at the top - reduced size
+\includegraphics[width=2.5in, height=0.85in]{logo.jpg} % Smaller logo
+
+\vspace{0.3cm}
+
+% Header line
+\noindent\rule{\textwidth}{2pt}
+
+\vspace{0.2cm}
+
+{\Large\bfseries MRes Progression Report}
+
+\vspace{0.2cm}
+
+% Second line
+\noindent\rule{\textwidth}{2pt}
+
+\vspace{0.5cm}
+
+{\LARGE\bfseries Mid-Term Review}
+
+\vspace{0.3cm}
+
+% Checkbox section - minimal spacing
+\begin{minipage}{0.8\textwidth}
+\centering
+$\square$ 1\textsuperscript{st} Submission \hspace{1.5cm} $\square$ Resubmission (Tick as appropriate)
+\end{minipage}
+
+\vspace{0.5cm}
+
+% Information table with minimal row heights
+\begin{tabular}{|p{0.35\textwidth}|p{0.6\textwidth}|}
+    \hline
+    \textbf{Student name} & Ninghui Feng\\[0.15cm]
+    \hline
+    \textbf{Student ID} & 20811516\\[0.15cm]
+    \hline
+    \textbf{School/Department} & FOSE / EEE\\[0.15cm]
+    \hline
+    \textbf{Major} &Electronic Engineering \\[0.15cm]
+    \hline
+    \textbf{Start Date (mm/dd/yyyy)} & 09/01/2025 \\[0.15cm]
+    \hline
+    \textbf{Supervisors} &Zheng Chu and Xinan Chen \\[0.15cm]
+    \hline
+    \textbf{Internal Examiner} & Pengyuan Wang\\[0.15cm]
+    \hline
+    \textbf{Dissertation Title} & Reliable Semantic Communication via Image-based Tokenization and Agent Verification \\[0.15cm]
+    \hline
+\end{tabular}
+
+\vspace{0.5cm}
+
+% Signatures section with minimal spacing
+\begin{minipage}{0.8\textwidth}
+\raggedright
+Student's signature: \hrulefill
+
+\vspace{0.3cm}
+
+Supervisors' signature: \hrulefill
+
+\vspace{0.3cm}
+
+Date of Submission (mm/dd/yyyy): \hrulefill
+\end{minipage}
+
+\vspace{0.5cm}
+
+% Internal Assessor's Decision
+{\large\bfseries Internal Assessor's Decision:}
+
+\vspace{-0.2cm}
+
+\begin{minipage}{0.85\textwidth}
+\begin{itemize}[label={},leftmargin=0pt,itemsep=0.2cm,topsep=0.1cm]
+    \item[$\square$] Pass
+    \item[$\square$] Pass subject to Minor Revision (Resubmission required within 2 weeks)
+    \item[$\square$] \parbox[t]{0.85\textwidth}{Defer Decision (Major Revision) (Resubmission required within 4 weeks, or up to 8 weeks for theoretical disciplines involving complex proof revisions)}
+\end{itemize}
+\end{minipage}
+
+\vspace{0.2cm}
+
+% Final date and signature with minimal spacing
+\begin{minipage}{0.9\textwidth}
+\raggedright
+Date: \hrulefill \hspace{0.8cm} Internal Examiner's signature: \hrulefill
+\end{minipage}
+
+\end{titlepage}
+
+% ============================================
+% ABSTRACT (COMES AFTER TITLE PAGE)
+% ============================================
+\chapter*{Abstract}
+The emergence of Semantic Communication has fundamentally shifted the information transmission paradigm from bit-level reconstruction to the delivery of underlying meaning through "tokens". However, traditional text-based tokenization is inherently constrained by linguistic structures, often failing to represent the minimal units of semantics and struggling with efficiency when handling high-density information. Furthermore, sequence-based intelligence faces significant reliability challenges, such as "hallucinations," which pose risks in high-stakes environments like environmental hazard management.
+
+To address these limitations, this research proposes a novel Visual Semantic Communication framework. By mapping textual sequences into image tokens, the system exploits spatial layouts and neighborhood relationships to achieve significantly higher semantic density.
+
+To guarantee the trustworthiness of the transmitted content, a Multi-Agent Collaborative Framework is introduced at the receiver side. This system utilizes a dual-LLM architecture: a Decoder Agent (LLM-A) responsible for initial text synthesis, and a Verifier Agent (LLM-B) that performs a high-level semantic audit. Drawing on a specialized rejection protocol, the Verifier Agent identifies and rejects unreliable reconstructions or logical inconsistencies, ensuring that the pursuit of efficiency does not compromise reliability.
+
+Preliminary validation of this rejection-based approach (accepted at ICASSP 2026) demonstrates its effectiveness in sequence-based tasks. Experimental results across multiple benchmarks show that the rejection mechanism consistently reduces the task error. These findings validate the transition of the rejection mechanism into a multi-agent system capable of ensuring absolute reliability in complex semantic communication.
+\addcontentsline{toc}{chapter}{Abstract}
+
+
+\newpage
+
+% ============================================
+% TABLE OF CONTENTS
+% ============================================
+\tableofcontents
+\newpage
+
+% % ============================================
+% % LIST OF TABLES
+% % ============================================
+% \cleardoublepage
+% \chapter*{List of Tables}
+% \addcontentsline{toc}{chapter}{List of Tables}
+% \markboth{List of Tables}{List of Tables}
+% [List your tables here...]
+% \newpage

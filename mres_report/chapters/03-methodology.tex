@@ -1,0 +1,363 @@
+% \chapter{Methodology}
+% % 本研究的方法论从传统的统计序列处理过渡到基于代理的语义通信框架。通过利用预训练的多模态模块和双代理验证系统，所提出的架构优化了高密度文本（例如小说、新闻和学术论文）的传输，同时确保最终输出结果的准确性可验证且无解码伪影。
+% The methodology of this research transitions from traditional statistical sequence processing to an agent-based semantic communication framework. By utilizing pre-trained multi-modal modules and a dual-agent verification system, the proposed architecture optimizes the transmission of high-density text—such as novels, news, and academic papers—while ensuring the final output remains verifiably accurate and free of decoding artifacts.
+
+% \section{Framework Overview: Optical Compression and Agentic Reconstruction}
+% % 端到端流程旨在利用二维视觉表示来绕过一维文本标记化的局限性。
+
+% % 发送端的处理首先将原始文本内容渲染成结构化的图像块。然后，这些图像由预训练的视觉编码模块进行处理，该模块提取语义特征并将其压缩成一组紧凑的潜在视觉标记。这种光学压缩可以显著降低传输开销，与标准的基于文本的传输相比，压缩比可达 10 倍到 20 倍。
+% The end-to-end pipeline is designed to bypass the limitations of one-dimensional text tokenization by leveraging two-dimensional visual representations.
+
+% The sender-side process begins by rendering raw textual content into structured image patches. These images are then processed by a pre-trained visual encoding module, which extracts semantic features and compresses them into a compact set of latent vision tokens. This optical compression allows for a significant reduction in transmission overhead, achieving compression ratios between 10x and 20x compared to standard text-based transmission.
+
+% \section{Pre-trained Optical Encoding and Decoding Modules}
+% % 该系统的传输效率得益于高分辨率预训练编码器，该编码器结合了局部窗口注意力机制和全局知识提取。该模块利用卷积压缩器来减少视觉激活区域，从而确保可以用最少的视觉标记来表示大量的文本信息。
+
+% % 在接收端，预训练的混合专家（MoE）解码器作为主要的合成引擎。该组件学习一个复杂的映射关系，以从接收到的潜在标记中重建原始语义序列。这种方法将解码过程视为对语义上下文的整体重建，而不是简单的字符级恢复。
+% The transmission efficiency of the system is powered by a high-resolution pre-trained encoder that combines local window attention with global knowledge extraction. This module utilizes a convolutional compressor to reduce the visual activation footprint, ensuring that a vast amount of textual information can be represented by a minimal number of vision tokens.
+
+% At the receiver side, a pre-trained LLM decoder functions as the primary synthesis engine. This component learns a complex mapping to reconstruct the original semantic sequence from the received latent tokens. This approach treats the decoding process not as a simple character-level recovery, but as a holistic reconstruction of the semantic context.
+
+% \section{Multi-Agent Collaboration and Rejection Protocol}
+% % 为了保证重建内容的可靠性，本研究在接收端引入了一个多智能体协作框架。该系统由两个专门的大型语言模型（LLM）组成，它们协同工作以评估和优化输出。
+% To guarantee the reliability of the reconstructed content, this research introduces a Multi-Agent Collaborative Framework at the receiver side. This system consists of two specialized large language models (LLMs) that work in tandem to evaluate and refine the output.
+
+% % 解码代理（LLM-A）：该代理负责根据接收到的词元进行文本的初始合成。它解释压缩的视觉数据，并生成原始小说、论文或新闻报道的草稿版本。
+% Decoder Agent (LLM-A): This agent is responsible for the initial synthesis of the text from the received tokens. It interprets the compressed visual data and generates a draft version of the original novel, paper, or news report.
+
+% % 验证代理（LLM-B）：LLM-B 借鉴了我们先前研究中建立的拒绝机制的原理，充当质量控制者的角色。LLM-B 不进行传统的错误检查，而是执行高级语义审核。
+% Verifier Agent (LLM-B): Drawing upon the principles of the rejection mechanism established in our previous research, LLM-B serves as a quality controller. Instead of traditional error-checking, LLM-B performs a high-level semantic audit.
+
+% The interaction between these agents is governed by a rejection protocol focused on two primary criteria:
+
+% % 语义合理性：验证代理评估重构文本的逻辑一致性和连贯性。如果解码代理生成的内容违反了原始文档的上下文逻辑（通常被称为“语义幻觉”），验证代理会识别出这种差异。
+% % 结构完整性和质量：系统专门检查“解码伪影”或乱码文本。如果信道噪声或高压缩比导致输出难以辨认或毫无意义，验证代理将触发拒绝信号。
+% 1.Semantic Rationality: The Verifier Agent evaluates the reconstructed text for logical consistency and coherence. If the Decoder Agent generates content that violates the contextual logic of the original document—often referred to as a "semantic hallucination"—the Verifier Agent identifies the discrepancy.
+
+% 2.Structural Integrity and Quality: The system specifically checks for "decoding artifacts" or garbled text. If the channel noise or high compression ratios result in illegible or nonsensical output, the Verifier Agent triggers a rejection signal.
+
+% % 发生拒绝时，系统不会将不可信的数据段发送给最终用户。这种“拒绝解码”机制确保在关键信息传播过程中，框架优先考虑绝对可靠性而非错误生成，并提示生成补充数据或重新传输受影响的令牌。
+% When a rejection occurs, the system abstains from delivering the untrustworthy segment to the end-user. This "rejection decoding" ensures that for critical information dissemination, the framework prioritizes absolute reliability over erroneous generation, prompting either a supplementary generation or a re-transmission of the affected tokens.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \chapter{Methodology}
+
+% The methodology of this research transitions from traditional statistical sequence processing to an agent-based semantic communication framework. By utilizing pre-trained multi-modal modules and a dual-agent verification system, the proposed architecture optimizes the transmission of high-density text—such as novels, news, and academic papers—while ensuring the final output remains verifiably accurate and free of decoding artifacts.
+
+% \section{Framework Overview: Optical Compression and Agentic Reconstruction}
+
+% The end-to-end pipeline is designed to bypass the limitations of one-dimensional text tokenization by leveraging two-dimensional visual representations. Formally, let the original textual sequence be denoted as
+
+% \begin{equation}
+% \mathbf{T} = \{t_1,t_2,\dots,t_N\}, \quad t_i \in \mathcal{V}
+% \end{equation}
+
+% where $t_i$ represents the $i$-th textual token and $\mathcal{V}$ denotes the vocabulary space. The variable $N$ represents the number of tokens in the original textual sequence. The rendering operator converts the textual sequence into a structured visual representation:
+
+% \begin{equation}
+% \mathbf{I} = \mathcal{R}(\mathbf{T}) \in \mathbb{R}^{H \times W \times C}
+% \end{equation}
+
+% where $\mathcal{R}$ denotes the rendering operator, and $\mathbf{I}$ is the generated visual patch grid, with height $H$, width $W$, and $C$ channels. This image is then partitioned into $P$ visual patches, where each patch $p_j$ has dimensions $k \times k \times C$:
+
+% \begin{equation}
+% \mathbf{I} = \{p_1,p_2,\dots,p_P\}, \quad p_j \in \mathbb{R}^{k \times k \times C}
+% \end{equation}
+
+% Each patch is flattened and projected into a latent embedding space. Specifically, the embedding of each patch is given by:
+
+% \begin{equation}
+% e_j = W_e \cdot \text{vec}(p_j) + b_e
+% \end{equation}
+
+% where $W_e$ is the embedding matrix and $\text{vec}(p_j)$ denotes the vectorization of patch $p_j$. The bias term $b_e$ is added to the linear transformation. These visual patches are then passed through a pre-trained visual encoding module that extracts semantic features and compresses them into a compact set of latent vision tokens:
+
+% \begin{equation}
+% \mathbf{Z} = f_{\theta}(\mathbf{I}) = \{z_1,z_2,\dots,z_M\}
+% \end{equation}
+
+% where $\mathbf{Z}$ represents the transmitted vision token sequence and $f_{\theta}$ is the pre-trained encoding function parameterized by $\theta$.
+
+% This optical compression significantly reduces transmission overhead. The semantic compression ratio is defined as
+
+% \begin{equation}
+% \eta = \frac{N}{M}
+% \end{equation}
+
+% where $N$ is the number of original text tokens and $M$ is the number of transmitted vision tokens. A higher compression ratio implies that fewer visual tokens are needed to represent the same amount of semantic information.
+
+% \section{Pre-trained Optical Encoding and Decoding Modules}
+
+% The transmission efficiency of the system is powered by a high-resolution pre-trained encoder that combines local window attention with global knowledge extraction. The encoding process can be modeled as a nonlinear feature transformation:
+
+% \begin{equation}
+% \mathbf{Z} = f_{\theta}(\mathbf{I})
+% \end{equation}
+
+% where $f_{\theta}$ represents the pre-trained visual encoding function. The encoded latent tokens $\mathbf{Z}$ are then sent to the receiver side for decoding.
+
+% At the receiver side, a pre-trained large language model (LLM) decoder functions as the primary synthesis engine. This component reconstructs the semantic sequence from the received latent tokens:
+
+% \begin{equation}
+% \hat{\mathbf{T}} = \mathcal{D}(\mathbf{Z})
+% \end{equation}
+
+% where $\hat{\mathbf{T}}$ is the reconstructed textual sequence and $\mathcal{D}$ represents the decoding function. The decoding process is optimized through a semantic reconstruction objective that encourages the model to recover the original meaning rather than exact character-level replication:
+
+% \begin{equation}
+% \mathcal{L}_{rec} = - \sum_{i=1}^{N} \log P(t_i \mid \mathbf{Z})
+% \end{equation}
+
+% where $\mathcal{L}_{rec}$ is the reconstruction loss and $P(t_i \mid \mathbf{Z})$ is the conditional probability of generating token $t_i$ given the latent tokens $\mathbf{Z}$.
+
+% \section{Multi-Agent Collaboration and Rejection Protocol}
+
+% To guarantee the reliability of the reconstructed content, this research introduces a Multi-Agent Collaborative Framework at the receiver side. This system consists of two specialized large language models (LLMs) that work in tandem to evaluate and refine the output.
+
+% Decoder Agent (LLM-A) performs the initial semantic reconstruction as follows:
+
+% \begin{equation}
+% \hat{\mathbf{T}} = \mathcal{D}_A(\mathbf{Z})
+% \end{equation}
+
+% where $\mathcal{D}_A$ denotes the decoding agent. The Verifier Agent (LLM-B) evaluates the reliability of the reconstructed sequence by producing a confidence score:
+
+% \begin{equation}
+% s = \mathcal{V}_B(\hat{\mathbf{T}}, \mathbf{Z})
+% \end{equation}
+
+% where $s \in [0,1]$ represents the semantic reliability score, indicating how trustworthy the reconstructed sequence $\hat{\mathbf{T}}$ is based on the latent tokens $\mathbf{Z}$.
+
+% The interaction between these agents is governed by a rejection protocol based on a threshold decision rule:
+
+% \begin{equation}
+% \delta =
+% \begin{cases}
+% 1, & s \ge \tau \land C \ge \gamma \\
+% 0, & \text{otherwise}
+% \end{cases}
+% \end{equation}
+
+% where $\delta$ is the decision variable that determines whether to accept or reject the reconstructed output. The thresholds $\tau$ and $\gamma$ are the reliability and semantic consistency thresholds, respectively. 
+
+% Semantic Rationality is assessed through semantic similarity evaluation, where the cosine similarity between original and reconstructed tokens is computed as follows:
+
+% \begin{equation}
+% C =
+% \frac{1}{N}
+% \sum_{i=1}^{N}
+% \cos
+% \left(
+% \mathbf{e}(t_i),
+% \mathbf{e}(\hat{t}_i)
+% \right)
+% \end{equation}
+
+% where $\mathbf{e}(t_i)$ and $\mathbf{e}(\hat{t}_i)$ are the embedding representations of the original and reconstructed tokens, respectively. The consistency score $C$ measures the degree of alignment between the original and reconstructed semantic content.
+
+% The final output decision is defined as:
+
+% \begin{equation}
+% \mathbf{T}^* =
+% \begin{cases}
+% \hat{\mathbf{T}}, & \delta = 1, \\
+% \varnothing, & \delta = 0.
+% \end{cases}
+% \end{equation}
+
+% where $\mathbf{T}^*$ is the final accepted output text. If the reconstructed text satisfies the reliability and consistency thresholds, it is accepted as the final output; otherwise, it is discarded.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Methodology}
+
+The methodology of this research transitions from traditional statistical sequence processing to an agent-based semantic communication framework. By utilizing pre-trained multi-modal modules and a dual-agent verification system, the proposed architecture optimizes the transmission of high-density text—such as novels, news, and academic papers—while ensuring the final output remains verifiably accurate and free of decoding artifacts.
+
+\section{Framework Overview: Optical Compression and Agentic Reconstruction}
+
+The end-to-end pipeline is designed to bypass the limitations of one-dimensional text tokenization by leveraging two-dimensional visual representations. This two-dimensional approach allows us to improve the transmission efficiency while capturing complex semantic content in a compact form.
+
+Initially, let the original textual sequence be denoted as
+
+\begin{equation}
+\mathbf{T} = \{t_1,t_2,\dots,t_N\}, \quad t_i \in \mathcal{V}
+\end{equation}
+
+where $t_i$ represents the $i$-th textual token and $\mathcal{V}$ denotes the vocabulary space. The variable $N$ represents the number of tokens in the original textual sequence. This textual sequence is then processed into a more semantically dense format. We achieve this by applying a rendering operator that converts the original text sequence into a structured visual representation**.
+
+The rendered image $\mathbf{I}$, which serves as a high-density semantic representation, is:
+
+\begin{equation}
+\mathbf{I} = \mathcal{R}(\mathbf{T}) \in \mathbb{R}^{H \times W \times C}
+\end{equation}
+
+where $\mathcal{R}$ denotes the rendering operator, and $\mathbf{I}$ is the generated visual patch grid, with height $H$, width $W$, and $C$ channels. This representation encodes the underlying meaning of the original text in a higher-dimensional space, which is particularly advantageous for preserving semantic fidelity when the text is later transmitted.
+
+Next, the image $\mathbf{I}$ is divided into $P$ visual patches, with each patch $p_j$ having dimensions $k \times k \times C$:
+
+\begin{equation}
+\mathbf{I} = \{p_1,p_2,\dots,p_P\}, \quad p_j \in \mathbb{R}^{k \times k \times C}
+\end{equation}
+
+Each patch is flattened and projected into a latent embedding space, where the embedding of each patch is given by:
+
+\begin{equation}
+e_j = W_e \cdot \text{vec}(p_j) + b_e
+\end{equation}
+
+The flattening process enables the image patches to be processed as a sequence of latent representations, which will be used to communicate the semantic content. These visual patches are then passed through a pre-trained visual encoding module**, which extracts semantic features from the patches and compresses them into a compact set of latent vision tokens:
+
+\begin{equation}
+\mathbf{Z} = f_{\theta}(\mathbf{I}) = \{z_1,z_2,\dots,z_M\}
+\end{equation}
+
+where $\mathbf{Z}$ represents the transmitted vision token sequence and $f_{\theta}$ is the pre-trained encoding function parameterized by $\theta$. This step is crucial for reducing the transmission overhead, as it significantly compresses the information needed to represent the original text.
+
+The semantic compression ratio is defined as:
+
+\begin{equation}
+\eta = \frac{N}{M}
+\end{equation}
+
+where $N$ is the number of original text tokens and $M$ is the number of transmitted vision tokens. A higher compression ratio implies that fewer visual tokens are needed to represent the same amount of semantic information, which in turn reduces the bandwidth required for transmission.
+
+\section{Pre-trained Optical Encoding and Decoding Modules}
+
+The transmission efficiency of the system is powered by a high-resolution pre-trained encoder that combines local window attention with global knowledge extraction**. This approach allows the model to effectively capture both short-range dependencies and long-range contextual information within the visual representation.
+
+The encoding process can be modeled as a nonlinear feature transformation:
+
+\begin{equation}
+\mathbf{Z} = f_{\theta}(\mathbf{I})
+\end{equation}
+
+where $f_{\theta}$ represents the pre-trained visual encoding function. The encoded latent tokens $\mathbf{Z}$ are then sent to the receiver side for decoding.
+
+At the receiver side, a pre-trained large language model (LLM) decoder functions as the primary synthesis engine. This component is responsible for reconstructing the semantic sequence from the received latent tokens:
+
+\begin{equation}
+\hat{\mathbf{T}} = \mathcal{D}(\mathbf{Z})
+\end{equation}
+
+where $\hat{\mathbf{T}}$ is the reconstructed textual sequence and $\mathcal{D}$ represents the decoding function. The decoder is optimized to recover the original meaning of the text rather than replicating each token exactly. This is achieved by minimizing a semantic reconstruction loss**:
+
+\begin{equation}
+\mathcal{L}_{rec} = - \sum_{i=1}^{N} \log P(t_i \mid \mathbf{Z})
+\end{equation}
+
+where $\mathcal{L}_{rec}$ is the reconstruction loss, and $P(t_i \mid \mathbf{Z})$ is the conditional probability of generating token $t_i$ given the latent tokens $\mathbf{Z}$. The objective here is to ensure that the semantic content is preserved, rather than focusing on exact token-level accuracy, which is crucial for high-level applications such as academic text or literature.
+
+\section{Multi-Agent Collaboration and Rejection Protocol}
+
+To guarantee the reliability of the reconstructed content, this research introduces a Multi-Agent Collaborative Framework at the receiver side. The multi-agent approach is vital because it leverages the expertise of two specialized language models, allowing them to work in tandem to evaluate and refine the output.
+
+The Decoder Agent (LLM-A) performs the initial semantic reconstruction as follows:
+
+\begin{equation}
+\hat{\mathbf{T}} = \mathcal{D}_A(\mathbf{Z})
+\end{equation}
+
+where $\mathcal{D}_A$ denotes the decoding agent. This is the first step in generating a reconstructed output based on the received vision tokens.
+
+Next, the Verifier Agent (LLM-B) evaluates the reliability of the reconstructed sequence by producing a confidence score**:
+
+\begin{equation}
+s = \mathcal{V}_B(\hat{\mathbf{T}}, \mathbf{Z})
+\end{equation}
+
+where $s \in [0,1]$ represents the semantic reliability score, indicating how trustworthy the reconstructed sequence $\hat{\mathbf{T}}$ is based on the latent tokens $\mathbf{Z}$. If the score is high enough, the next step of validation proceeds. The confidence score is used to assess whether the reconstruction meets the expected semantic fidelity before moving on to the final decision.
+
+The interaction between these agents is governed by a rejection protocol based on a threshold decision rule**:
+
+\begin{equation}
+\delta =
+\begin{cases}
+1, & s \ge \tau \land C \ge \gamma \\
+0, & \text{otherwise}
+\end{cases}
+\end{equation}
+
+where $\delta$ is the decision variable that determines whether to accept or reject the reconstructed output. The thresholds $\tau$ and $\gamma$ are the reliability and semantic consistency thresholds, respectively. If both conditions are met, the reconstruction is considered valid, and the next stage proceeds.
+
+**Semantic Rationality is assessed through semantic similarity evaluation**, where the cosine similarity between original and reconstructed tokens is computed as follows:
+
+\begin{equation}
+C =
+\frac{1}{N}
+\sum_{i=1}^{N}
+\cos
+\left(
+\mathbf{e}(t_i),
+\mathbf{e}(\hat{t}_i)
+\right)
+\end{equation}
+
+where $\mathbf{e}(t_i)$ and $\mathbf{e}(\hat{t}_i)$ are the embedding representations of the original and reconstructed tokens, respectively. The consistency score $C$ measures the degree of alignment between the original and reconstructed semantic content, ensuring that no critical information is lost during the reconstruction process.
+
+The final output decision is defined as:
+
+\begin{equation}
+\mathbf{T}^* =
+\begin{cases}
+\hat{\mathbf{T}}, & \delta = 1, \\
+\varnothing, & \delta = 0.
+\end{cases}
+\end{equation}
+
+where $\mathbf{T}^*$ is the final accepted output text. If the reconstructed text satisfies the reliability and consistency thresholds, it is accepted as the final output; otherwise, it is discarded.
+
+\section{Summary of the Methodology}
+At this point, we have successfully designed a multi-step semantic communication framework that optimizes both transmission efficiency and the reliability of reconstructed content. By leveraging visual encoding**, we bypass the inefficiencies of one-dimensional text tokenization, compressing textual information into high-density visual tokens that significantly reduce transmission overhead. These visual tokens are then processed using pre-trained multi-modal modules, enabling accurate and efficient transmission of semantic content.
+
+Moreover, the integration of a multi-agent collaborative framework introduces an additional layer of trustworthiness. The dual-agent system ensures that the reconstructed output is not only semantically accurate but also verifiably reliable, safeguarding against errors and hallucinations that could compromise the integrity of the information. By employing a rejection protocol based on confidence and consistency thresholds, we ensure that only high-confidence reconstructions are accepted, further enhancing the robustness of the system.
+
+In conclusion, through these interconnected steps—**visual compression**, semantic encoding and decoding**, and agent-based verification**—we have established a comprehensive methodology that not only reduces transmission costs but also guarantees the fidelity of the transmitted information. This framework provides a scalable and reliable solution for transmitting complex, high-density textual data in a wide range of applications, from academic papers to real-time news and beyond.
+
+\begin{figure}[tbp]
+% \hspace*{-0.7cm}
+% \vspace{-10pt}
+  \centering
+  \includegraphics[scale=0.5]{METHOD.pdf}
+  % \vspace{-10pt}
+  \caption{Overview of the proposed visual semantic communication framework. The system consists of three main components: the Vision Token Compression Module, the Decoder, and the Verifier. The Vision Token Compression Module transforms textual data into compressed visual tokens, which are then passed to the Decoder and Verifier modules. The Decoder reconstructs the semantic sequence, while the Verifier ensures the reliability of the output by verifying the semantic consistency. The Multi-Agent (MOE) architecture is used to enhance the reliability and accuracy of the reconstructed content.}
+  \label{fig:rs_1}
+  % \vspace{-15pt}
+\end{figure}
+
+\begin{algorithm}
+\caption{Dual-Agent Semantic Validation}
+\begin{algorithmic}[1]
+\State \textbf{Input:} Vision Tokens $\mathbf{Z}$, Thresholds $\tau$, $\gamma$
+\State \textbf{Output:} Final Text $\hat{\mathbf{T}}$
+\State Initialize the Decoder Agent $\mathcal{D}_A$: \\
+\hspace{2cm} $\hat{\mathbf{T}} \gets \mathcal{D}_A(\mathbf{Z})$ \Comment{Initial decoding by LLM-A using vision tokens}
+\State Initialize the Verifier Agent $\mathcal{V}_B$: \\
+\hspace{2cm} $s \gets \mathcal{V}_B(\hat{\mathbf{T}}, \mathbf{Z})$ \Comment{Reliability score by LLM-B based on reconstructed text and vision tokens}
+\State Evaluate semantic consistency: \\
+\hspace{2cm} $C \gets \frac{1}{N} \sum_{i=1}^{N} \text{sim}(t_i, \hat{t}_i)$ \Comment{Semantic consistency evaluation based on cosine similarity between original and reconstructed tokens}
+\If{$s \geq \tau$ and $C \geq \gamma$}
+    \State Accept the output: $\hat{\mathbf{T}} \gets \hat{\mathbf{T}}$ \Comment{Output accepted, confidence and consistency thresholds passed}
+\Else
+    \State Reject the output: $\hat{\mathbf{T}} \gets \emptyset$ \Comment{Output rejected, low reliability or semantic inconsistency detected}
+\EndIf
+\State \textbf{Return:} $\hat{\mathbf{T}}$ \Comment{Final semantic reconstruction result}
+\end{algorithmic}
+\end{algorithm}
+% \begin{algorithm}
+% \caption{Dual-Agent Semantic Validation}
+% \begin{algorithmic}[1]
+% \State \textbf{Input:} Vision Tokens $\mathbf{Z}$, Thresholds $\tau$, $\gamma$
+% \State \textbf{Output:} Final Text $\hat{\mathbf{T}}$
+% \State Initialize the Decoder Agent $\mathcal{D}_A$: \\
+% \hspace{2cm} $\hat{\mathbf{T}} \gets \mathcal{O}_A(\mathbf{Z})$ \Comment{Initial decoding by LLM-A}
+% \State Initialize the Verifier Agent $\mathcal{V}_B$: \\
+% \hspace{2cm} $s \gets \mathcal{V}_B(\hat{\mathbf{T}}, \mathbf{Z})$ \Comment{Reliability score by LLM-B}
+% \State Evaluate semantic consistency: \\
+% \hspace{2cm} $C \gets \frac{1}{N} \sum_{i=1}^{N} \text{sim}(t_i, \hat{t}_i)$ \Comment{Semantic consistency evaluation}
+% \If{$s \geq \tau$ and $C \geq \gamma$}
+%     \State Accept the output: $\hat{\mathbf{T}} \gets \hat{\mathbf{T}}$
+% \Else
+%     \State Reject the output: $\hat{\mathbf{T}} \gets \emptyset$
+% \EndIf
+% \State \textbf{Return:} $\hat{\mathbf{T}}$
+% \end{algorithmic}
+% \end{algorithm}

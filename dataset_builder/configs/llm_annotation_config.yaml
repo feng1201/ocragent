@@ -1,0 +1,49 @@
+# =====================================================================
+# llm_annotation_config.yaml
+# Configuration for LLM-assisted annotation step.
+# =====================================================================
+
+llm:
+  api_key: "sk-hncxkqpvvhnzmsjmktfagksmqegdrekvchdzqouxjwkjrvps"
+  base_url: "https://api.siliconflow.cn/v1"
+  model: "Pro/zai-org/GLM-4.7"
+  temperature: 0.0          # deterministic for reproducibility
+  max_tokens: 512
+  request_timeout: 120      # seconds per request
+
+# Rate limiting
+rate_limit:
+  requests_per_minute: 20
+  retry_attempts: 3
+  retry_delay: 5            # seconds between retries
+
+# Annotation tasks to run (set enabled: false to skip)
+tasks:
+  semantic_density:
+    enabled: true
+    prompt_file: "prompts/density_prompt.txt"
+    output_field: "semantic_density_score"   # float 1.0–5.0
+
+  style_tag:
+    enabled: true
+    prompt_file: "prompts/style_prompt.txt"
+    output_field: "style_tag"                # "news" | "academic" | "narrative"
+
+  key_claims:
+    enabled: true
+    prompt_file: "prompts/key_claims_prompt.txt"
+    output_field: "key_claims"               # list[str], max 5 items
+
+  quality_filter:
+    enabled: true
+    prompt_file: "prompts/quality_filter_prompt.txt"
+    output_field: "quality_filter_pass"      # bool
+
+# Which records to annotate
+annotation:
+  # Annotate a random sample from each split to save API costs.
+  # Set to null to annotate everything.
+  max_annotate_per_source: 500
+  sources:
+    - "dailymail"
+    - "arxiv"

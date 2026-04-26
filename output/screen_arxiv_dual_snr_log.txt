@@ -1,0 +1,249 @@
+[init] current keep set: 69
+[init] total candidate pool: 428
+[init] candidates: tier1=46 tier3=24 tier4=102 total=172
+[resume] 89 done, 15 passing
+[resume] 83 to screen
+[load] loading DeepSeek-OCR...
+You are using a model of type deepseek_vl_v2 to instantiate a model of type DeepseekOCR. This is not supported for all configurations of models and can yield errors.
+DeepseekV2ForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly overwritten. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+Some weights of DeepseekOCRForCausalLM were not initialized from the model checkpoint at /root/OCR/DeepSeek-OCR and are newly initialized: ['model.vision_model.embeddings.position_ids']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+/home/vipuser/miniconda3/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+The `seen_tokens` attribute is deprecated and will be removed in v4.41. Use the `cache_position` model input instead.
+`get_max_cache()` is deprecated for all Cache classes. Use `get_max_cache_shape()` instead. Calling `get_max_cache()` will raise error from v4.48
+The attention layers in this model are transitioning from computing the RoPE embeddings internally through `position_ids` (2D tensor with the indexes of the tokens), to using externally computed `position_embeddings` (Tuple of tensors, containing cos and sin). In v4.46 `position_ids` will be removed and `position_embeddings` will be mandatory.
+/home/vipuser/miniconda3/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+  [  1] arxiv-long-0131      @15dB dec=0.998 ver=0.998 OK t=159s
+  [  1] arxiv-long-0131      @20dB dec=0.894 ver=0.894 low t=131s
+  [  1] arxiv-long-0131      RESULT=fail  ver15=0.998 ver20=0.894  passed=15/32
+  [  2] arxiv-long-0160      @15dB dec=0.818 ver=0.818 low t=70s
+  [  2] arxiv-long-0160      @20dB  SKIPPED (15dB failed)
+  [  2] arxiv-long-0160      RESULT=fail  ver15=0.818 ver20=0.000  passed=15/32
+  [  3] arxiv-long-0394      @15dB dec=0.914 ver=0.914 OK t=62s
+  [  3] arxiv-long-0394      @20dB dec=0.482 ver=0.647 low t=101s
+  [  3] arxiv-long-0394      RESULT=fail  ver15=0.914 ver20=0.647  passed=15/32
+  [  4] arxiv-long-0334      @15dB dec=0.961 ver=0.961 OK t=80s
+  [  4] arxiv-long-0334      @20dB dec=0.969 ver=0.837 low t=150s
+  [  4] arxiv-long-0334      RESULT=fail  ver15=0.961 ver20=0.837  passed=15/32
+  [  5] arxiv-long-0426      @15dB dec=0.957 ver=0.963 OK t=167s
+  [  5] arxiv-long-0426      @20dB dec=0.916 ver=0.916 OK t=187s
+  [  5] arxiv-long-0426      RESULT=PASS  ver15=0.963 ver20=0.916  passed=16/32
+  [  6] arxiv-long-0157      @15dB dec=0.535 ver=0.535 low t=69s
+  [  6] arxiv-long-0157      @20dB  SKIPPED (15dB failed)
+  [  6] arxiv-long-0157      RESULT=fail  ver15=0.535 ver20=0.000  passed=16/32
+  [  7] arxiv-long-0249      @15dB dec=0.951 ver=0.951 OK t=68s
+  [  7] arxiv-long-0249      @20dB dec=0.428 ver=0.428 low t=73s
+  [  7] arxiv-long-0249      RESULT=fail  ver15=0.951 ver20=0.428  passed=16/32
+  [  8] arxiv-long-0141      @15dB dec=0.319 ver=0.000 low t=134s
+  [  8] arxiv-long-0141      @20dB  SKIPPED (15dB failed)
+  [  8] arxiv-long-0141      RESULT=fail  ver15=0.000 ver20=0.000  passed=16/32
+  [  9] arxiv-long-0226      @15dB dec=0.703 ver=0.703 low t=131s
+  [  9] arxiv-long-0226      @20dB  SKIPPED (15dB failed)
+  [  9] arxiv-long-0226      RESULT=fail  ver15=0.703 ver20=0.000  passed=16/32
+  [ 10] arxiv-long-0102      @15dB dec=0.966 ver=0.966 OK t=66s
+  [ 10] arxiv-long-0102      @20dB dec=0.029 ver=0.000 low t=121s
+  [ 10] arxiv-long-0102      RESULT=fail  ver15=0.966 ver20=0.000  passed=16/32
+  [ 11] arxiv-long-0027      @15dB dec=0.984 ver=0.984 OK t=127s
+  [ 11] arxiv-long-0027      @20dB dec=0.251 ver=0.808 low t=152s
+  [ 11] arxiv-long-0027      RESULT=fail  ver15=0.984 ver20=0.808  passed=16/32
+  [ 12] arxiv-long-0175      @15dB dec=0.187 ver=0.000 low t=99s
+  [ 12] arxiv-long-0175      @20dB  SKIPPED (15dB failed)
+  [ 12] arxiv-long-0175      RESULT=fail  ver15=0.000 ver20=0.000  passed=16/32
+  [ 13] arxiv-long-0375      @15dB dec=0.393 ver=0.393 low t=101s
+  [ 13] arxiv-long-0375      @20dB  SKIPPED (15dB failed)
+  [ 13] arxiv-long-0375      RESULT=fail  ver15=0.393 ver20=0.000  passed=16/32
+  [ 14] arxiv-long-0412      @15dB dec=0.596 ver=0.596 low t=54s
+  [ 14] arxiv-long-0412      @20dB  SKIPPED (15dB failed)
+  [ 14] arxiv-long-0412      RESULT=fail  ver15=0.597 ver20=0.000  passed=16/32
+  [ 15] arxiv-long-0106      @15dB dec=0.820 ver=0.820 low t=72s
+  [ 15] arxiv-long-0106      @20dB  SKIPPED (15dB failed)
+  [ 15] arxiv-long-0106      RESULT=fail  ver15=0.820 ver20=0.000  passed=16/32
+  [ 16] arxiv-long-0146      @15dB dec=0.147 ver=0.000 low t=91s
+  [ 16] arxiv-long-0146      @20dB  SKIPPED (15dB failed)
+  [ 16] arxiv-long-0146      RESULT=fail  ver15=0.000 ver20=0.000  passed=16/32
+  [ 17] arxiv-long-0172      @15dB dec=0.774 ver=0.774 low t=118s
+  [ 17] arxiv-long-0172      @20dB  SKIPPED (15dB failed)
+  [ 17] arxiv-long-0172      RESULT=fail  ver15=0.774 ver20=0.000  passed=16/32
+  [ 18] arxiv-long-0317      @15dB dec=0.963 ver=0.963 OK t=126s
+  [ 18] arxiv-long-0317      @20dB dec=0.004 ver=0.987 OK t=137s
+  [ 18] arxiv-long-0317      RESULT=PASS  ver15=0.963 ver20=0.987  passed=17/32
+  [ 19] arxiv-long-0329      @15dB dec=0.347 ver=0.000 low t=101s
+  [ 19] arxiv-long-0329      @20dB  SKIPPED (15dB failed)
+  [ 19] arxiv-long-0329      RESULT=fail  ver15=0.000 ver20=0.000  passed=17/32
+  [ 20] arxiv-long-0130      @15dB dec=0.907 ver=0.544 low t=143s
+  [ 20] arxiv-long-0130      @20dB  SKIPPED (15dB failed)
+  [ 20] arxiv-long-0130      RESULT=fail  ver15=0.544 ver20=0.000  passed=17/32
+  [ 21] arxiv-long-0351      @15dB dec=0.241 ver=0.875 low t=144s
+  [ 21] arxiv-long-0351      @20dB  SKIPPED (15dB failed)
+  [ 21] arxiv-long-0351      RESULT=fail  ver15=0.875 ver20=0.000  passed=17/32
+  [ 22] arxiv-long-0011      @15dB dec=0.639 ver=0.639 low t=120s
+  [ 22] arxiv-long-0011      @20dB  SKIPPED (15dB failed)
+  [ 22] arxiv-long-0011      RESULT=fail  ver15=0.639 ver20=0.000  passed=17/32
+  [ 23] arxiv-long-0267      @15dB dec=0.937 ver=0.911 OK t=126s
+  [ 23] arxiv-long-0267      @20dB dec=0.802 ver=0.802 low t=137s
+  [ 23] arxiv-long-0267      RESULT=fail  ver15=0.911 ver20=0.802  passed=17/32
+  [ 24] arxiv-long-0266      @15dB dec=0.970 ver=0.970 OK t=147s
+  [ 24] arxiv-long-0266      @20dB dec=0.751 ver=0.750 low t=150s
+  [ 24] arxiv-long-0266      RESULT=fail  ver15=0.970 ver20=0.750  passed=17/32
+  [ 25] arxiv-long-0370      @15dB dec=0.975 ver=0.975 OK t=120s
+  [ 25] arxiv-long-0370      @20dB dec=0.660 ver=0.833 low t=110s
+  [ 25] arxiv-long-0370      RESULT=fail  ver15=0.975 ver20=0.833  passed=17/32
+  [ 26] arxiv-long-0424      @15dB dec=0.301 ver=0.000 low t=125s
+  [ 26] arxiv-long-0424      @20dB  SKIPPED (15dB failed)
+  [ 26] arxiv-long-0424      RESULT=fail  ver15=0.000 ver20=0.000  passed=17/32
+  [ 27] arxiv-long-0098      @15dB dec=0.311 ver=0.311 low t=98s
+  [ 27] arxiv-long-0098      @20dB  SKIPPED (15dB failed)
+  [ 27] arxiv-long-0098      RESULT=fail  ver15=0.311 ver20=0.000  passed=17/32
+  [ 28] arxiv-long-0297      @15dB dec=0.300 ver=0.000 low t=108s
+  [ 28] arxiv-long-0297      @20dB  SKIPPED (15dB failed)
+  [ 28] arxiv-long-0297      RESULT=fail  ver15=0.000 ver20=0.000  passed=17/32
+  [ 29] arxiv-long-0000      @15dB dec=0.314 ver=0.967 OK t=122s
+  [ 29] arxiv-long-0000      @20dB dec=0.957 ver=0.955 OK t=133s
+  [ 29] arxiv-long-0000      RESULT=PASS  ver15=0.967 ver20=0.955  passed=18/32
+  [ 30] arxiv-long-0192      @15dB dec=0.421 ver=0.047 low t=104s
+  [ 30] arxiv-long-0192      @20dB  SKIPPED (15dB failed)
+  [ 30] arxiv-long-0192      RESULT=fail  ver15=0.047 ver20=0.000  passed=18/32
+  [ 31] arxiv-long-0051      @15dB dec=0.426 ver=0.426 low t=73s
+  [ 31] arxiv-long-0051      @20dB  SKIPPED (15dB failed)
+  [ 31] arxiv-long-0051      RESULT=fail  ver15=0.426 ver20=0.000  passed=18/32
+  [ 32] arxiv-long-0208      @15dB dec=0.897 ver=0.897 low t=144s
+  [ 32] arxiv-long-0208      @20dB  SKIPPED (15dB failed)
+  [ 32] arxiv-long-0208      RESULT=fail  ver15=0.897 ver20=0.000  passed=18/32
+  [ 33] arxiv-long-0103      @15dB dec=0.199 ver=0.000 low t=130s
+  [ 33] arxiv-long-0103      @20dB  SKIPPED (15dB failed)
+  [ 33] arxiv-long-0103      RESULT=fail  ver15=0.000 ver20=0.000  passed=18/32
+  [ 34] arxiv-long-0029      @15dB dec=0.989 ver=0.989 OK t=142s
+  [ 34] arxiv-long-0029      @20dB dec=0.904 ver=0.904 OK t=143s
+  [ 34] arxiv-long-0029      RESULT=PASS  ver15=0.989 ver20=0.904  passed=19/32
+  [ 35] arxiv-long-0059      @15dB dec=0.957 ver=0.957 OK t=63s
+  [ 35] arxiv-long-0059      @20dB dec=0.953 ver=0.953 OK t=143s
+  [ 35] arxiv-long-0059      RESULT=PASS  ver15=0.957 ver20=0.953  passed=20/32
+  [ 36] arxiv-long-0251      @15dB dec=0.363 ver=0.000 low t=151s
+  [ 36] arxiv-long-0251      @20dB  SKIPPED (15dB failed)
+  [ 36] arxiv-long-0251      RESULT=fail  ver15=0.000 ver20=0.000  passed=20/32
+  [ 37] arxiv-long-0194      @15dB dec=0.484 ver=0.000 low t=106s
+  [ 37] arxiv-long-0194      @20dB  SKIPPED (15dB failed)
+  [ 37] arxiv-long-0194      RESULT=fail  ver15=0.000 ver20=0.000  passed=20/32
+  [ 38] arxiv-long-0231      @15dB dec=0.015 ver=0.000 low t=118s
+  [ 38] arxiv-long-0231      @20dB  SKIPPED (15dB failed)
+  [ 38] arxiv-long-0231      RESULT=fail  ver15=0.000 ver20=0.000  passed=20/32
+  [ 39] arxiv-long-0031      @15dB dec=0.956 ver=0.956 OK t=157s
+  [ 39] arxiv-long-0031      @20dB dec=0.666 ver=0.666 low t=127s
+  [ 39] arxiv-long-0031      RESULT=fail  ver15=0.956 ver20=0.666  passed=20/32
+  [ 40] arxiv-long-0034      @15dB dec=0.708 ver=0.708 low t=94s
+  [ 40] arxiv-long-0034      @20dB  SKIPPED (15dB failed)
+  [ 40] arxiv-long-0034      RESULT=fail  ver15=0.708 ver20=0.000  passed=20/32
+  [ 41] arxiv-long-0425      @15dB dec=0.877 ver=0.877 low t=71s
+  [ 41] arxiv-long-0425      @20dB  SKIPPED (15dB failed)
+  [ 41] arxiv-long-0425      RESULT=fail  ver15=0.877 ver20=0.000  passed=20/32
+  [ 42] arxiv-long-0166      @15dB dec=0.235 ver=0.989 OK t=120s
+  [ 42] arxiv-long-0166      @20dB dec=0.238 ver=0.078 low t=111s
+  [ 42] arxiv-long-0166      RESULT=fail  ver15=0.989 ver20=0.078  passed=20/32
+  [ 43] arxiv-long-0272      @15dB dec=0.951 ver=0.951 OK t=138s
+[init] current keep set: 69
+[init] total candidate pool: 428
+[init] candidates: tier1=46 tier3=24 tier4=102 total=172
+[resume] 131 done, 20 passing
+[resume] 41 to screen
+[load] loading DeepSeek-OCR...
+You are using a model of type deepseek_vl_v2 to instantiate a model of type DeepseekOCR. This is not supported for all configurations of models and can yield errors.
+DeepseekV2ForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly overwritten. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+Some weights of DeepseekOCRForCausalLM were not initialized from the model checkpoint at /root/OCR/DeepSeek-OCR and are newly initialized: ['model.vision_model.embeddings.position_ids']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+/home/vipuser/miniconda3/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+The `seen_tokens` attribute is deprecated and will be removed in v4.41. Use the `cache_position` model input instead.
+`get_max_cache()` is deprecated for all Cache classes. Use `get_max_cache_shape()` instead. Calling `get_max_cache()` will raise error from v4.48
+The attention layers in this model are transitioning from computing the RoPE embeddings internally through `position_ids` (2D tensor with the indexes of the tokens), to using externally computed `position_embeddings` (Tuple of tensors, containing cos and sin). In v4.46 `position_ids` will be removed and `position_embeddings` will be mandatory.
+/home/vipuser/miniconda3/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+  [  1] arxiv-long-0272      @15dB dec=0.944 ver=0.000 low t=135s
+  [  1] arxiv-long-0272      @20dB  SKIPPED (15dB failed)
+  [  1] arxiv-long-0272      RESULT=fail  ver15=0.000 ver20=0.000  passed=20/32
+  [  2] arxiv-long-0275      @15dB dec=0.443 ver=0.728 low t=126s
+  [  2] arxiv-long-0275      @20dB  SKIPPED (15dB failed)
+  [  2] arxiv-long-0275      RESULT=fail  ver15=0.728 ver20=0.000  passed=20/32
+  [  3] arxiv-long-0062      @15dB dec=0.985 ver=0.985 OK t=149s
+  [  3] arxiv-long-0062      @20dB dec=0.901 ver=0.901 OK t=80s
+  [  3] arxiv-long-0062      RESULT=PASS  ver15=0.986 ver20=0.901  passed=21/32
+  [  4] arxiv-long-0341      @15dB dec=0.049 ver=0.000 low t=99s
+  [  4] arxiv-long-0341      @20dB  SKIPPED (15dB failed)
+  [  4] arxiv-long-0341      RESULT=fail  ver15=0.000 ver20=0.000  passed=21/32
+  [  5] arxiv-long-0207      @15dB dec=0.905 ver=0.905 OK t=144s
+  [  5] arxiv-long-0207      @20dB dec=0.901 ver=0.901 OK t=116s
+  [  5] arxiv-long-0207      RESULT=PASS  ver15=0.905 ver20=0.901  passed=22/32
+  [  6] arxiv-long-0326      @15dB dec=0.346 ver=0.768 low t=117s
+  [  6] arxiv-long-0326      @20dB  SKIPPED (15dB failed)
+  [  6] arxiv-long-0326      RESULT=fail  ver15=0.768 ver20=0.000  passed=22/32
+  [  7] arxiv-long-0078      @15dB dec=0.904 ver=0.904 OK t=152s
+  [  7] arxiv-long-0078      @20dB dec=0.895 ver=0.895 low t=117s
+  [  7] arxiv-long-0078      RESULT=fail  ver15=0.904 ver20=0.895  passed=22/32
+  [  8] arxiv-long-0363      @15dB dec=0.970 ver=0.970 OK t=151s
+  [  8] arxiv-long-0363      @20dB dec=0.756 ver=0.851 low t=126s
+  [  8] arxiv-long-0363      RESULT=fail  ver15=0.970 ver20=0.851  passed=22/32
+  [  9] arxiv-long-0344      @15dB dec=0.747 ver=0.747 low t=153s
+  [  9] arxiv-long-0344      @20dB  SKIPPED (15dB failed)
+  [  9] arxiv-long-0344      RESULT=fail  ver15=0.747 ver20=0.000  passed=22/32
+  [ 10] arxiv-long-0057      @15dB dec=0.639 ver=0.639 low t=74s
+  [ 10] arxiv-long-0057      @20dB  SKIPPED (15dB failed)
+  [ 10] arxiv-long-0057      RESULT=fail  ver15=0.639 ver20=0.000  passed=22/32
+  [ 11] arxiv-long-0033      @15dB dec=0.969 ver=0.969 OK t=174s
+  [ 11] arxiv-long-0033      @20dB dec=0.716 ver=0.716 low t=146s
+  [ 11] arxiv-long-0033      RESULT=fail  ver15=0.970 ver20=0.717  passed=22/32
+  [ 12] arxiv-long-0352      @15dB dec=0.991 ver=0.991 OK t=87s
+  [ 12] arxiv-long-0352      @20dB dec=0.842 ver=0.842 low t=113s
+  [ 12] arxiv-long-0352      RESULT=fail  ver15=0.991 ver20=0.842  passed=22/32
+  [ 13] arxiv-long-0174      @15dB dec=0.968 ver=0.968 OK t=96s
+  [ 13] arxiv-long-0174      @20dB dec=0.964 ver=0.964 OK t=80s
+  [ 13] arxiv-long-0174      RESULT=PASS  ver15=0.968 ver20=0.964  passed=23/32
+  [ 14] arxiv-long-0137      @15dB dec=0.952 ver=0.952 OK t=68s
+  [ 14] arxiv-long-0137      @20dB dec=0.813 ver=0.813 low t=93s
+  [ 14] arxiv-long-0137      RESULT=fail  ver15=0.952 ver20=0.813  passed=23/32
+  [ 15] arxiv-long-0388      @15dB dec=0.521 ver=0.963 OK t=114s
+  [ 15] arxiv-long-0388      @20dB dec=0.050 ver=0.000 low t=167s
+  [ 15] arxiv-long-0388      RESULT=fail  ver15=0.963 ver20=0.000  passed=23/32
+  [ 16] arxiv-long-0218      @15dB dec=0.974 ver=0.974 OK t=111s
+  [ 16] arxiv-long-0218      @20dB dec=0.920 ver=0.920 OK t=169s
+  [ 16] arxiv-long-0218      RESULT=PASS  ver15=0.974 ver20=0.920  passed=24/32
+  [ 17] arxiv-long-0111      @15dB dec=0.322 ver=0.705 low t=153s
+  [ 17] arxiv-long-0111      @20dB  SKIPPED (15dB failed)
+  [ 17] arxiv-long-0111      RESULT=fail  ver15=0.705 ver20=0.000  passed=24/32
+  [ 18] arxiv-long-0202      @15dB dec=0.046 ver=0.000 low t=99s
+  [ 18] arxiv-long-0202      @20dB  SKIPPED (15dB failed)
+  [ 18] arxiv-long-0202      RESULT=fail  ver15=0.000 ver20=0.000  passed=24/32
+  [ 19] arxiv-long-0014      @15dB dec=0.778 ver=0.783 low t=128s
+  [ 19] arxiv-long-0014      @20dB  SKIPPED (15dB failed)
+  [ 19] arxiv-long-0014      RESULT=fail  ver15=0.782 ver20=0.000  passed=24/32
+  [ 20] arxiv-long-0016      @15dB dec=0.966 ver=0.924 OK t=127s
+  [ 20] arxiv-long-0016      @20dB dec=0.032 ver=0.959 OK t=119s
+  [ 20] arxiv-long-0016      RESULT=PASS  ver15=0.924 ver20=0.960  passed=25/32
+  [ 21] arxiv-long-0339      @15dB dec=0.334 ver=0.334 low t=91s
+  [ 21] arxiv-long-0339      @20dB  SKIPPED (15dB failed)
+  [ 21] arxiv-long-0339      RESULT=fail  ver15=0.334 ver20=0.000  passed=25/32
+  [ 22] arxiv-long-0399      @15dB dec=0.987 ver=0.987 OK t=68s
+  [ 22] arxiv-long-0399      @20dB dec=0.011 ver=0.000 low t=111s
+  [ 22] arxiv-long-0399      RESULT=fail  ver15=0.987 ver20=0.000  passed=25/32
+  [ 23] arxiv-long-0400      @15dB dec=0.062 ver=0.000 low t=92s
+  [ 23] arxiv-long-0400      @20dB  SKIPPED (15dB failed)
+  [ 23] arxiv-long-0400      RESULT=fail  ver15=0.000 ver20=0.000  passed=25/32
+  [ 24] arxiv-long-0321      @15dB dec=0.971 ver=0.971 OK t=139s
+  [ 24] arxiv-long-0321      @20dB dec=0.280 ver=0.000 low t=111s
+  [ 24] arxiv-long-0321      RESULT=fail  ver15=0.971 ver20=0.000  passed=25/32
+  [ 25] arxiv-long-0030      @15dB dec=0.448 ver=0.448 low t=144s
+  [ 25] arxiv-long-0030      @20dB  SKIPPED (15dB failed)
+  [ 25] arxiv-long-0030      RESULT=fail  ver15=0.448 ver20=0.000  passed=25/32
+  [ 26] arxiv-long-0269      @15dB dec=0.333 ver=0.333 low t=131s
+  [ 26] arxiv-long-0269      @20dB  SKIPPED (15dB failed)
+  [ 26] arxiv-long-0269      RESULT=fail  ver15=0.333 ver20=0.000  passed=25/32
+  [ 27] arxiv-long-0193      @15dB dec=0.984 ver=0.984 OK t=140s
+  [ 27] arxiv-long-0193      @20dB dec=0.049 ver=0.000 low t=94s
+  [ 27] arxiv-long-0193      RESULT=fail  ver15=0.984 ver20=0.000  passed=25/32
+  [ 28] arxiv-long-0065      @15dB dec=0.960 ver=0.960 OK t=126s

@@ -1,0 +1,25 @@
+% main.tex - Main document file
+\input{preamble}
+
+\begin{document}
+
+% Front matter with Roman numbering
+\pagenumbering{roman}
+\input{frontmatter}
+
+% Main content with Arabic numbering
+\cleardoublepage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% Input all chapters
+\input{chapters/01-introduction}
+\input{chapters/02-literature}
+\input{chapters/03-methodology}
+\input{chapters/04-results}
+\input{chapters/05-future}
+
+% Back matter
+\input{backmatter}
+
+\end{document}

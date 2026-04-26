@@ -1,0 +1,28 @@
+2026-04-15 21:03:30,400 [INFO] Using default tokenizer.
+2026-04-15 21:03:30,401 [INFO] Loading model...
+2026-04-15 21:03:33,231 [INFO] Loading DeepSeek-OCR from /root/OCR/DeepSeek-OCR (dtype=torch.bfloat16 device=cuda)…
+You are using a model of type deepseek_vl_v2 to instantiate a model of type DeepseekOCR. This is not supported for all configurations of models and can yield errors.
+DeepseekV2ForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly overwritten. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+Some weights of DeepseekOCRForCausalLM were not initialized from the model checkpoint at /root/OCR/DeepSeek-OCR and are newly initialized: ['model.vision_model.embeddings.position_ids']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+2026-04-15 21:03:39,574 [INFO] DeepSeek-OCR loaded.
+2026-04-15 21:03:39,574 [INFO] Model loaded. Starting experiments.
+2026-04-15 21:03:39,577 [INFO] [arxiv@clean] Running 115 remaining (of 115 total)
+2026-04-15 21:03:39,577 [INFO] [arxiv@clean] [1/115] arxiv-long-0009
+/home/vipuser/miniconda3/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+The `seen_tokens` attribute is deprecated and will be removed in v4.41. Use the `cache_position` model input instead.
+`get_max_cache()` is deprecated for all Cache classes. Use `get_max_cache_shape()` instead. Calling `get_max_cache()` will raise error from v4.48
+The attention layers in this model are transitioning from computing the RoPE embeddings internally through `position_ids` (2D tensor with the indexes of the tokens), to using externally computed `position_embeddings` (Tuple of tensors, containing cos and sin). In v4.46 `position_ids` will be removed and `position_embeddings` will be mandatory.
+2026-04-15 21:04:48,738 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|clean|1/115|action=accept_first|dec_only=0.9753|+ver=0.9753|CR=2.23x|69s
+2026-04-15 21:04:49,875 [INFO] [arxiv@clean] [2/115] arxiv-long-0022
+/home/vipuser/miniconda3/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+2026-04-15 21:05:54,955 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-15 21:07:09,641 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|clean|2/115|action=accept_first|dec_only=0.9831|+ver=0.9831|CR=2.46x|140s
+2026-04-15 21:07:10,817 [INFO] [arxiv@clean] [3/115] arxiv-long-0023

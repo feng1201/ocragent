@@ -1,0 +1,18 @@
+# =====================================================================
+# split_config.yaml
+# Deterministic split configuration — val/test only (no training phase).
+# =====================================================================
+
+split:
+  seed: 42
+  # No training phase; all data is split into val and test.
+  val:  0.50
+  test: 0.50
+
+  # Stratify within each source by word_count bucket (short/medium/long)
+  # to ensure balanced length distribution across val and test.
+  stratify_by_length: true
+
+  # Maximum sizes after splitting (null = no limit)
+  max_val:  1000
+  max_test: 1000

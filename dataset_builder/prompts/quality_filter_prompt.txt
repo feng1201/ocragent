@@ -1,0 +1,29 @@
+You are a dataset quality control expert for NLP research.
+
+Determine whether the following text is SUITABLE for inclusion in a semantic communication research benchmark.
+
+A text should be REJECTED (quality_filter_pass: false) if it:
+- is too short to carry meaningful semantic content (< 3 sentences)
+- consists mainly of lists, tables, or structured markup
+- is heavily truncated or clearly incomplete
+- contains excessive boilerplate (legal disclaimers, cookie notices, etc.)
+- is predominantly non-English
+- is garbled, OCR-corrupted, or otherwise unreadable
+
+A text should be ACCEPTED (quality_filter_pass: true) if it:
+- contains coherent, meaningful prose
+- is at least 3 full sentences
+- is written in English
+- conveys identifiable factual or conceptual content
+
+Return ONLY a JSON object in this exact format:
+{"quality_filter_pass": true}
+or
+{"quality_filter_pass": false}
+
+Do not include any explanation. Just return the JSON.
+
+Text to evaluate:
+"""
+{text}
+"""

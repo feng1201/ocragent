@@ -1,0 +1,60 @@
+2026-04-19 15:58:47,276 [INFO] Using default tokenizer.
+2026-04-19 15:58:47,277 [INFO] Loading model...
+2026-04-19 15:58:54,372 [INFO] Loading DeepSeek-OCR from /root/OCR/DeepSeek-OCR (dtype=torch.bfloat16 device=cuda)…
+You are using a model of type deepseek_vl_v2 to instantiate a model of type DeepseekOCR. This is not supported for all configurations of models and can yield errors.
+DeepseekV2ForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly overwritten. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+Some weights of DeepseekOCRForCausalLM were not initialized from the model checkpoint at /root/OCR/DeepSeek-OCR and are newly initialized: ['model.vision_model.embeddings.position_ids']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+2026-04-19 15:59:22,662 [INFO] DeepSeek-OCR loaded.
+2026-04-19 15:59:22,662 [INFO] Model loaded. Starting experiments.
+2026-04-19 15:59:22,664 [INFO] [arxiv@clean] Running 69 remaining (of 69 total)
+2026-04-19 15:59:22,664 [INFO] [arxiv@clean] [1/69] arxiv-long-0009
+/home/vipuser/miniconda3/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+The `seen_tokens` attribute is deprecated and will be removed in v4.41. Use the `cache_position` model input instead.
+`get_max_cache()` is deprecated for all Cache classes. Use `get_max_cache_shape()` instead. Calling `get_max_cache()` will raise error from v4.48
+The attention layers in this model are transitioning from computing the RoPE embeddings internally through `position_ids` (2D tensor with the indexes of the tokens), to using externally computed `position_embeddings` (Tuple of tensors, containing cos and sin). In v4.46 `position_ids` will be removed and `position_embeddings` will be mandatory.
+2026-04-19 16:00:35,818 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+/home/vipuser/miniconda3/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+2026-04-19 16:01:24,972 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|clean|1/69|action=accept_first|dec_only=0.9753|+ver=0.9753|CR=2.23x|122s
+2026-04-19 16:01:26,161 [INFO] [arxiv@clean] [2/69] arxiv-long-0022
+2026-04-19 16:02:33,011 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-19 16:04:09,489 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|clean|2/69|action=accept_revised|dec_only=0.9831|+ver=0.9750|CR=2.46x|163s
+2026-04-19 16:04:10,728 [INFO] [arxiv@clean] [3/69] arxiv-long-0039
+2026-04-19 16:05:13,698 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-19 16:06:56,382 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|clean|3/69|action=accept_first|dec_only=0.9678|+ver=0.9678|CR=2.41x|166s
+2026-04-19 16:06:57,580 [INFO] [arxiv@clean] [4/69] arxiv-long-0054
+2026-04-19 16:08:00,985 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-19 16:09:00,540 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|clean|4/69|action=accept_revised|dec_only=0.9701|+ver=0.9533|CR=2.07x|123s
+2026-04-19 16:09:01,703 [INFO] [arxiv@clean] [5/69] arxiv-long-0092
+2026-04-19 16:10:02,443 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-19 16:11:05,317 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|clean|5/69|action=accept_first|dec_only=0.9458|+ver=0.9458|CR=2.05x|124s
+2026-04-19 16:11:06,456 [INFO] [arxiv@clean] [6/69] arxiv-long-0117
+2026-04-19 16:12:16,493 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-19 16:12:58,161 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|clean|6/69|action=accept_first|dec_only=0.9474|+ver=0.9474|CR=2.49x|112s
+2026-04-19 16:12:59,378 [INFO] [arxiv@clean] [7/69] arxiv-long-0122
+2026-04-19 16:14:13,970 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|clean|7/69|action=accept_first|dec_only=0.9823|+ver=0.9823|CR=2.14x|75s
+2026-04-19 16:14:15,165 [INFO] [arxiv@clean] [8/69] arxiv-long-0123
+2026-04-19 16:15:38,175 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-19 16:16:42,408 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|clean|8/69|action=accept_revised|dec_only=0.9722|+ver=0.8015|CR=2.36x|147s
+2026-04-19 16:16:43,588 [INFO] [arxiv@clean] [9/69] arxiv-long-0176
+2026-04-19 16:17:52,407 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-19 16:18:58,180 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|clean|9/69|action=accept_first|dec_only=0.9758|+ver=0.9758|CR=2.06x|135s
+2026-04-19 16:18:59,353 [INFO] [arxiv@clean] [10/69] arxiv-long-0183
+2026-04-19 16:20:12,243 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-19 16:21:25,974 [INFO] HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+PROGRESS|arxiv|clean|10/69|action=accept_first|dec_only=0.8835|+ver=0.8835|CR=2.24x|147s
+2026-04-19 16:21:27,201 [INFO] [arxiv@clean] [11/69] arxiv-long-0215

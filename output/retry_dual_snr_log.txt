@@ -1,0 +1,95 @@
+[init] 159 screened total, 73 retry candidates (15dB OK but 20dB failed)
+[init] 0 retried, 73 to retry
+[load] loading DeepSeek-OCR...
+You are using a model of type deepseek_vl_v2 to instantiate a model of type DeepseekOCR. This is not supported for all configurations of models and can yield errors.
+DeepseekV2ForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly overwritten. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+Some weights of DeepseekOCRForCausalLM were not initialized from the model checkpoint at /root/OCR/DeepSeek-OCR and are newly initialized: ['model.vision_model.embeddings.position_ids']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+/home/vipuser/miniconda3/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+The `seen_tokens` attribute is deprecated and will be removed in v4.41. Use the `cache_position` model input instead.
+`get_max_cache()` is deprecated for all Cache classes. Use `get_max_cache_shape()` instead. Calling `get_max_cache()` will raise error from v4.48
+The attention layers in this model are transitioning from computing the RoPE embeddings internally through `position_ids` (2D tensor with the indexes of the tokens), to using externally computed `position_embeddings` (Tuple of tensors, containing cos and sin). In v4.46 `position_ids` will be removed and `position_embeddings` will be mandatory.
+/home/vipuser/miniconda3/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+  [  1/73] arxiv-long-0131      @15dB ver=0.998 (was 0.998) OK t=139s
+  [  1/73] arxiv-long-0131      @20dB ver=0.894 (was 0.894) low t=118s
+  [  1/73] arxiv-long-0131      RETRY=still-fail [inverted] v15=0.998 v20=0.894  passed=0
+[init] 159 screened total, 73 retry candidates (15dB OK but 20dB failed)
+[init] 1 retried, 72 to retry
+[load] loading DeepSeek-OCR...
+You are using a model of type deepseek_vl_v2 to instantiate a model of type DeepseekOCR. This is not supported for all configurations of models and can yield errors.
+DeepseekV2ForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly overwritten. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+Some weights of DeepseekOCRForCausalLM were not initialized from the model checkpoint at /root/OCR/DeepSeek-OCR and are newly initialized: ['model.vision_model.embeddings.position_ids']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+/home/vipuser/miniconda3/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+The `seen_tokens` attribute is deprecated and will be removed in v4.41. Use the `cache_position` model input instead.
+`get_max_cache()` is deprecated for all Cache classes. Use `get_max_cache_shape()` instead. Calling `get_max_cache()` will raise error from v4.48
+The attention layers in this model are transitioning from computing the RoPE embeddings internally through `position_ids` (2D tensor with the indexes of the tokens), to using externally computed `position_embeddings` (Tuple of tensors, containing cos and sin). In v4.46 `position_ids` will be removed and `position_embeddings` will be mandatory.
+/home/vipuser/miniconda3/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+  [  1/72] arxiv-long-0207      @15dB ver=0.905 (was 0.905) OK t=131s
+  [  1/72] arxiv-long-0207      @20dB ver=0.901 (was 0.890) OK t=100s
+  [  1/72] arxiv-long-0207      RETRY=PASS-RETRY [inverted] v15=0.905 v20=0.901  passed=1
+  [  2/72] arxiv-long-0410      @15dB ver=0.913 (was 0.919) OK t=99s
+  [  2/72] arxiv-long-0410      @20dB ver=0.966 (was 0.885) OK t=157s
+  [  2/72] arxiv-long-0410      RETRY=PASS-RETRY [mono] v15=0.913 v20=0.966  passed=2
+  [  3/72] arxiv-long-0312      @15dB ver=0.979 (was 0.917) OK t=154s
+  [  3/72] arxiv-long-0312      @20dB ver=0.873 (was 0.879) low t=155s
+  [  3/72] arxiv-long-0312      RETRY=still-fail [inverted] v15=0.979 v20=0.873  passed=2
+  [  4/72] arxiv-long-0245      @15dB ver=0.972 (was 0.972) OK t=147s
+  [  4/72] arxiv-long-0245      @20dB ver=0.864 (was 0.864) low t=128s
+  [  4/72] arxiv-long-0245      RETRY=still-fail [inverted] v15=0.972 v20=0.864  passed=2
+  [  5/72] arxiv-long-0021      @15dB ver=0.982 (was 0.983) OK t=147s
+  [  5/72] arxiv-long-0021      @20dB ver=0.577 (was 0.856) low t=159s
+  [  5/72] arxiv-long-0021      RETRY=still-fail [inverted] v15=0.982 v20=0.577  passed=2
+  [  6/72] arxiv-long-0170      @15dB ver=0.977 (was 0.975) OK t=155s
+  [  6/72] arxiv-long-0170      @20dB ver=0.761 (was 0.855) low t=150s
+  [  6/72] arxiv-long-0170      RETRY=still-fail [inverted] v15=0.977 v20=0.761  passed=2
+  [  7/72] arxiv-long-0052      @15dB ver=0.840 (was 0.969) low t=73s
+  [  7/72] arxiv-long-0052      @20dB ver=0.594 (was 0.855) low t=147s
+  [  7/72] arxiv-long-0052      RETRY=still-fail [inverted] v15=0.840 v20=0.594  passed=2
+  [  8/72] arxiv-long-0132      @15dB ver=0.973 (was 0.907) OK t=152s
+  [  8/72] arxiv-long-0132      @20dB ver=0.000 (was 0.854) low t=111s
+  [  8/72] arxiv-long-0132      RETRY=still-fail [inverted] v15=0.973 v20=0.000  passed=2
+  [  9/72] arxiv-long-0352      @15dB ver=0.991 (was 0.991) OK t=61s
+  [  9/72] arxiv-long-0352      @20dB ver=0.842 (was 0.842) low t=128s
+  [  9/72] arxiv-long-0352      RETRY=still-fail [inverted] v15=0.991 v20=0.842  passed=2
+  [ 10/72] arxiv-long-0184      @15dB ver=0.834 (was 0.990) low t=85s
+  [ 10/72] arxiv-long-0184      @20dB ver=0.974 (was 0.838) OK t=103s
+  [ 10/72] arxiv-long-0184      RETRY=still-fail [mono] v15=0.834 v20=0.974  passed=2
+  [ 11/72] arxiv-long-0334      @15dB ver=0.961 (was 0.961) OK t=155s
+  [ 11/72] arxiv-long-0334      @20dB ver=0.770 (was 0.837) low t=173s
+  [ 11/72] arxiv-long-0334      RETRY=still-fail [inverted] v15=0.961 v20=0.770  passed=2
+  [ 12/72] arxiv-long-0405      @15dB ver=0.961 (was 0.933) OK t=171s
+  [ 12/72] arxiv-long-0405      @20dB ver=0.823 (was 0.823) low t=91s
+  [ 12/72] arxiv-long-0405      RETRY=still-fail [inverted] v15=0.961 v20=0.823  passed=2
+  [ 13/72] arxiv-long-0348      @15dB ver=0.948 (was 0.948) OK t=122s
+  [ 13/72] arxiv-long-0348      @20dB ver=0.415 (was 0.823) low t=127s
+  [ 13/72] arxiv-long-0348      RETRY=still-fail [inverted] v15=0.948 v20=0.415  passed=2
+  [ 14/72] arxiv-long-0320      @15dB ver=0.000 (was 0.967) low t=141s
+  [ 14/72] arxiv-long-0320      @20dB ver=0.814 (was 0.815) low t=104s
+  [ 14/72] arxiv-long-0320      RETRY=still-fail [mono] v15=0.000 v20=0.815  passed=2
+  [ 15/72] arxiv-long-0104      @15dB ver=0.853 (was 0.942) low t=134s
+  [ 15/72] arxiv-long-0104      @20dB ver=0.910 (was 0.806) OK t=118s
+  [ 15/72] arxiv-long-0104      RETRY=still-fail [mono] v15=0.853 v20=0.910  passed=2
+  [ 16/72] arxiv-long-0267      @15dB ver=0.935 (was 0.911) OK t=136s
+  [ 16/72] arxiv-long-0267      @20dB ver=0.000 (was 0.802) low t=127s
+  [ 16/72] arxiv-long-0267      RETRY=still-fail [inverted] v15=0.935 v20=0.000  passed=2
+  [ 17/72] arxiv-long-0023      @15dB ver=0.979 (was 0.979) OK t=128s
+  [ 17/72] arxiv-long-0023      @20dB ver=0.696 (was 0.797) low t=137s
+  [ 17/72] arxiv-long-0023      RETRY=still-fail [inverted] v15=0.979 v20=0.696  passed=2
+  [ 18/72] arxiv-long-0282      @15dB ver=0.691 (was 0.952) low t=124s
+  [ 18/72] arxiv-long-0282      @20dB ver=0.963 (was 0.787) OK t=141s
+  [ 18/72] arxiv-long-0282      RETRY=still-fail [mono] v15=0.691 v20=0.963  passed=2
+  [ 19/72] arxiv-long-0340      @15dB ver=0.994 (was 0.994) OK t=158s
+  [ 19/72] arxiv-long-0340      @20dB ver=0.861 (was 0.776) low t=114s
+  [ 19/72] arxiv-long-0340      RETRY=still-fail [inverted] v15=0.994 v20=0.861  passed=2
+  [ 20/72] arxiv-long-0291      @15dB ver=0.972 (was 0.972) OK t=111s

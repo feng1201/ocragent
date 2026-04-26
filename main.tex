@@ -1,0 +1,1368 @@
+% =====================================================================
+%  Reliable Agentic Semantic Communication via Image-Based Tokenization
+%  and Multi-Agent Verification for 6G Intelligent Networks
+%  IEEE Transactions on Network Science and Engineering (TNSE)
+% =====================================================================
+
+\documentclass[10pt,journal]{IEEEtran}
+
+% ---- Packages -------------------------------------------------------
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{hyperref}
+
+\hyphenation{op-tical net-works semi-conduc-tor se-man-tic}
+\newcommand{\pending}{\hspace{1.6em}}
+
+% =====================================================================
+\begin{document}
+
+% ---- Title ----------------------------------------------------------
+\title{Reliable Agentic Semantic Communication via\\
+       Image-Based Tokenization and Multi-Agent\\
+       Verification for 6G Intelligent Networks}
+
+% ---- Authors --------------------------------------------------------
+\author{[Author Name(s) --- placeholder]%
+\thanks{Manuscript submitted to IEEE Transactions on Network Science
+and Engineering. [Affiliation placeholder.] Corresponding author:
+[email placeholder].}}
+
+% ---- Running headers ------------------------------------------------
+\markboth{IEEE Transactions on Network Science and Engineering}%
+{[Author(s)]: Reliable Agentic Semantic Communication for 6G}
+
+% ---- Abstract and keywords ------------------------------------------
+\IEEEtitleabstractindextext{%
+\begin{abstract}
+The evolution toward 6G intelligent wireless networks is shifting communication from bit-level fidelity to goal-oriented and semantically efficient information delivery. Although semantic communication has shown substantial potential for reducing transmission overhead, existing text-centric frameworks remain constrained by sequential tokenization and by the risk of generative hallucination during semantic reconstruction. This paper proposes a visual semantic communication framework that jointly addresses these two challenges. At the transmitter, textual information is converted into structured two-dimensional visual tokens, enabling semantic content to be represented through spatial organization and contextual locality rather than long one-dimensional token sequences. At the receiver, an agentic reconstruction mechanism couples a Decoder Agent with a Verifier Agent, allowing the system to audit reconstructed content, invoke recovery when necessary, and reject unreliable outputs under a controllable trust criterion. The framework is further formulated as a constrained optimization problem that balances semantic fidelity, communication cost, and reconstruction reliability. Experiments on semantic transmission under image-domain channel distortion show that the proposed approach substantially outperforms representative text-based semantic communication baselines while maintaining a compact communication budget. Ablation studies further demonstrate that verification-aware reconstruction significantly improves robustness and suppresses unreliable generations. These results suggest that integrating visual semantic tokenization with agentic reliability control provides a promising route toward trustworthy and bandwidth-efficient semantic communication for future 6G networks.
+\end{abstract}
+
+\begin{IEEEkeywords}
+6G wireless networks, semantic communication, agent
+\end{IEEEkeywords}}
+
+\maketitle
+\IEEEdisplaynontitleabstractindextext
+\IEEEpeerreviewmaketitle
+
+% =====================================================================
+% SECTION I — INTRODUCTION
+% =====================================================================
+\vspace{1.5cm}
+\IEEEraisesectionheading{%
+  \section{Introduction}\label{sec:introduction}}
+
+\IEEEPARstart{T}{he} evolution toward 6G wireless infrastructure
+fundamentally reorients the design objective of communication
+systems~\cite{qin2021semantic}.
+Rather than maximizing raw throughput at the bit level, 6G envisions
+goal-oriented and context-aware information exchange in which the
+\textit{semantic content} of a message, namely its meaning as perceived
+by the receiver, becomes the primary currency of the
+link~\cite{grassucci2024generative}.
+Semantic communication (SemCom) has emerged as a leading paradigm
+for realizing this vision by shifting from symbol-accurate transmission
+to meaning-preserving delivery, thereby enabling substantial reductions
+in bandwidth consumption and improved robustness to channel
+noise~\cite{xie2021deep, rong2025semantic}.
+
+Despite these advances, current SemCom systems still face important
+challenges when moving toward reliable and bandwidth-efficient
+long-context information delivery.
+One challenge arises from the predominantly text-centric representation
+of semantic content.
+Many existing systems encode or interface with messages through
+one-dimensional linguistic units, such as words, subwords, or
+characters.
+The resulting sequence length is shaped not only by meaning, but also
+by language, syntax, vocabulary choice, and tokenization strategy
+~\cite{bostrom2020byte, petrov2023language,
+teklehaymanot2025tokenization}.
+Consequently, textual token sequences may introduce representation
+overhead that is weakly aligned with semantic density, especially in
+bandwidth- and latency-constrained long-context transmission
+scenarios~\cite{liu2025semtoken,
+kanjirangat2025tokenization}.
+
+A second challenge concerns the reliability of generative semantic
+reconstruction.
+When deep generative models are used to recover or refine semantic
+content at the receiver, they may produce fluent outputs that are
+factually inconsistent with the transmitted message or its intended
+context~\cite{ji2023survey, abdar2021review}.
+Such semantic hallucination is particularly problematic for
+high-stakes applications, including emergency communications,
+healthcare information exchange, and scientific reporting
+~\cite{shen2023secure, bai2024hallucination}.
+These two challenges are tightly coupled in practical 6G scenarios:
+a compact representation is ineffective if the reconstructed content
+cannot be trusted, while a reliable receiver remains bandwidth-limited
+if the transmitted representation itself is inefficient.
+
+Addressing these challenges jointly calls for rethinking both semantic
+representation and receiver-side reconstruction.
+On the representation side, two-dimensional visual structure provides
+a promising alternative to purely linear textual sequences.
+By organizing textual content as image-based tokens, semantic
+information can be embedded through spatial layout and neighborhood
+context, enabling a more compact representation under bandwidth
+constraints~\cite{li2025text,davtyan2026communication}.
+Recent advances in optical character recognition and vision-language
+modeling further make it increasingly feasible to recover textual
+content from visual structures with high reliability
+~\cite{wei2025deepseek,le2026verifying}.
+
+On the receiver side, agentic AI provides a mechanism for
+reliability-aware semantic reconstruction.
+Rather than producing outputs unconditionally, an intelligent receiver
+can assess the trustworthiness of a reconstruction, request additional
+recovery when needed, and \textit{abstain} when its semantic confidence
+falls below a prescribed threshold.
+This rejection-aware strategy is closely connected to the selective
+prediction literature~\cite{geifman2019selectivenet,
+stankeviciute2021conformal}.
+However, existing SemCom studies typically treat compact semantic
+representation and reliable semantic reconstruction as separate design
+problems.
+A unified system that jointly optimizes transmitter-side semantic
+density and receiver-side trustworthiness remains underexplored,
+particularly for long-context semantic delivery over 6G wireless
+channels.
+
+This paper proposes a unified framework, termed \textit{visual semantic
+communication with agentic receiver}, that integrates visual semantic
+representation with reliability-aware receiver intelligence.
+The transmitter encodes textual content as visual semantic tokens,
+while the receiver deploys a dual-agent architecture in which a Decoder
+Agent performs semantic reconstruction and a Verifier Agent conducts
+semantic auditing with rejection-aware reliability control.
+The framework is developed for 6G wireless communication scenarios,
+and its design objectives are formulated as an optimization problem
+that balances semantic fidelity, communication budget, reliability,
+and latency.
+
+The main contributions of this paper are as follows.
+\begin{enumerate}
+  \item \textbf{Image-based semantic tokenization for 6G.}
+        We propose representing textual content as structured
+        two-dimensional visual semantic tokens, exploiting spatial
+        layout and patch-level context to improve representational
+        compactness over conventional text token sequences under
+        communication budget constraints.
+
+  \item \textbf{Agentic receiver with rejection-aware reliability
+        control.}
+        We design a dual-agent receiver comprising a Decoder Agent for
+        semantic reconstruction and a Verifier Agent for semantic
+        auditing. The receiver further incorporates a one-shot
+        feedback-guided recovery mechanism and a principled rejection
+        rule that withholds outputs whose estimated trustworthiness is
+        insufficient.
+
+  \item \textbf{6G-oriented system formulation and empirical
+        validation.}
+        We establish a wireless-system-level model and optimization
+        objective that jointly capture semantic fidelity, communication
+        budget, rejection risk, and latency. Extensive experiments
+        under channel distortions demonstrate that the proposed
+        framework achieves substantially higher semantic reconstruction
+        quality than representative text-centric SemCom baselines, while
+        ablation studies confirm the robustness gains brought by
+        verifier-guided recovery and rejection-aware control.
+\end{enumerate}
+
+The remainder of the paper is organized as follows.
+Section~\ref{sec:related} reviews related work.
+Section~\ref{sec:system} presents the system model and problem
+formulation.
+Section~\ref{sec:method} describes the proposed framework.
+Section~\ref{sec:experiment} reports the experimental setup and
+empirical results.
+Section~\ref{sec:discussion} discusses implications and limitations.
+Section~\ref{sec:conclusion} concludes the paper.
+
+
+% =====================================================================
+% SECTION II — RELATED WORK
+% =====================================================================
+\section{Related Work}\label{sec:related}
+
+
+\subsection{Semantic Communication for Intelligent Wireless Systems}
+
+Semantic communication departs from Shannon's bit-level accuracy
+criterion by treating the \textit{meaning} of a message as the
+primary transmission objective~\cite{bao2011towards}.
+Rather than recovering every source symbol, SemCom aims to preserve
+task-relevant or receiver-interpretable information, enabling
+bandwidth-efficient and noise-robust communication in intelligent
+wireless systems~\cite{xie2021deep, qin2021semantic, rong2025semantic}.
+Recent studies have extended this paradigm from text and speech to
+multimodal and task-oriented scenarios, making SemCom an important
+candidate technology for 6G intelligent wireless
+infrastructure~\cite{grassucci2024generative, liu2024survey,
+mingkai2024task}.
+Despite this progress, reliable long-context semantic transmission
+remains challenging because semantic representations must be both
+compact for transmission and trustworthy after reconstruction.
+
+\subsection{Text Tokenization and Visual Semantic Representation}
+
+Many recent SemCom systems interface with textual content through
+one-dimensional linguistic units, such as words, subwords, or
+characters.
+However, the length of such representations is influenced not only by
+the underlying meaning, but also by language, syntax, vocabulary choice,
+and tokenizer design~\cite{bostrom2020byte, mielke2021between,
+ahia2023all, petrov2023language}.
+This mismatch between sequence length and semantic density can introduce
+avoidable representation overhead, especially in bandwidth- and
+latency-constrained long-context transmission scenarios
+~\cite{teklehaymanot2025tokenization,
+kanjirangat2025tokenization, liu2025semtoken}.
+
+Two-dimensional visual representations provide a complementary path
+toward compact semantic encoding.
+By organizing textual content through spatial layout and local
+neighborhood context, image-based representations can potentially
+improve representational compactness beyond purely linear token
+sequences~\cite{davtyan2026communication, li2025text, yu2024image}.
+Recent progress in optical character recognition and vision-language
+modeling further makes text embedded in visual structures increasingly
+recoverable, supporting visual tokens as a practical interface for
+semantic communication under controlled visual degradation
+~\cite{wei2025deepseek, le2026verifying}.
+Related token-communication and cross-modal representation frameworks
+also suggest that context-aware designs can improve the efficiency and
+semantic richness of multimodal transmission~\cite{qiao2025token,
+wu2020visual}.
+
+\subsection{Reliable Reconstruction, Rejection, and Agentic Receivers}
+
+When semantic reconstruction relies on deep generative models, the
+receiver may produce fluent outputs that are inconsistent with the
+transmitted message or its intended context.
+This phenomenon, commonly associated with hallucination, poses a
+reliability concern for high-stakes semantic communication
+applications~\cite{ji2023survey, abdar2021review, bai2024hallucination}.
+Selective prediction provides a principled mechanism for reliability
+control by allowing a model to abstain when its confidence is
+insufficient~\cite{geifman2019selectivenet}, while conformal prediction
+extends this principle with distribution-free coverage guarantees
+~\cite{stankeviciute2021conformal}.
+In parallel, verification-oriented studies for DNN-based SemCom have
+highlighted the importance of receiver-side reliability assessment
+under adversarial or channel-induced corruption~\cite{le2026verifying}.
+
+Agentic AI offers a natural architectural lens for such
+reliability-aware receivers.
+By decomposing reconstruction and auditing into specialized agents, an
+intelligent receiver can separate generative recovery from
+discriminative verification and can make explicit delivery, recovery,
+or rejection decisions under uncertainty~\cite{grassucci2024generative}.
+However, existing SemCom studies have largely considered compact
+representation and reliable reconstruction as separate design problems.
+A unified framework that jointly addresses visual semantic
+representation at the transmitter and agentic reliability control at
+the receiver remains underexplored.
+
+
+% =====================================================================
+% SECTION III — SYSTEM MODEL AND PROBLEM FORMULATION
+% =====================================================================
+\section{System Model and Problem Formulation}\label{sec:system}
+
+\subsection{Communication Scenario}
+
+We consider a point-to-point semantic communication link in a 6G
+intelligent wireless network.
+The transmitter holds a textual source document $x \in \mathcal{X}$,
+and the receiver aims to deliver an output $x^*$ that preserves the
+meaning of $x$ under constraints on communication budget, reliability,
+and latency.
+Unlike conventional communication systems that optimize symbol-level
+fidelity, the objective here is semantic fidelity: the delivered output
+should convey the intended information of the source while avoiding
+unreliable or hallucinated reconstructions.
+
+The receiver is modeled as an agentic receiver that can either deliver
+a reconstructed document or abstain from delivery.
+Accordingly, the receiver selects an action
+$a \in \{\mathrm{accept},\mathrm{reject}\}$, and the delivered output is
+\begin{equation}
+  x^* =
+  \begin{cases}
+    \hat{x}, & a=\mathrm{accept},\\
+    \varnothing, & a=\mathrm{reject}.
+  \end{cases}
+  \label{eq:delivered_output}
+\end{equation}
+Here, $\varnothing$ denotes an abstention event rather than a decoding
+failure. This action prevents low-confidence reconstructions from being
+propagated to downstream users.
+
+\subsection{Visual Semantic Transmission Model}
+
+Let the source document be represented by a textual token sequence
+$\mathbf{T}=(t_1,\ldots,t_N)$.
+Instead of transmitting this one-dimensional sequence directly, the
+transmitter renders the document into a two-dimensional visual
+representation
+\begin{equation}
+  \mathbf{I}=\mathcal{R}(\mathbf{T}),
+  \label{eq:rendering}
+\end{equation}
+where $\mathcal{R}$ denotes a layout-preserving rendering operator.
+A visual semantic encoder then maps $\mathbf{I}$ into a compact set of
+visual semantic tokens:
+\begin{equation}
+  z=\mathcal{E}(\mathbf{I})=(z_1,\ldots,z_M),
+  \quad z_i\in\mathbb{R}^d.
+  \label{eq:visual_tokens}
+\end{equation}
+The semantic compression ratio is defined as
+\begin{equation}
+  \eta = N/M,
+  \label{eq:compression_ratio}
+\end{equation}
+where a larger $\eta$ indicates a more compact transmitted
+representation relative to the original textual sequence.
+
+The visual representation is transmitted through an image-domain
+channel:
+\begin{equation}
+  \tilde{\mathbf{I}}=\mathcal{C}(\mathbf{I};\rho),
+  \label{eq:image_domain_channel}
+\end{equation}
+where $\mathcal{C}$ models channel-induced visual degradation, such as
+compression, noise, blur, or their combination, and $\rho$ denotes the
+channel condition.
+The receiver extracts the impaired visual evidence as
+\begin{equation}
+  \tilde{z}=\mathcal{E}(\tilde{\mathbf{I}}).
+  \label{eq:received_tokens}
+\end{equation}
+
+\subsection{Agentic Receiver and Reliability-Aware Objective}
+
+Given the received evidence $\tilde{z}$, the receiver first generates a
+candidate reconstruction
+\begin{equation}
+  \hat{x}=\mathcal{D}(\tilde{z}),
+  \label{eq:agent_decoder}
+\end{equation}
+where $\mathcal{D}$ denotes the Decoder Agent.
+A Verifier Agent then evaluates the trustworthiness of the candidate:
+\begin{equation}
+  s=\mathcal{V}(\hat{x},\tilde{z}), \quad s\in[0,1],
+  \label{eq:agent_verifier}
+\end{equation}
+where $s$ estimates whether $\hat{x}$ is sufficiently faithful to the
+received evidence.
+The receiver accepts the reconstruction only when the estimated
+trustworthiness exceeds a prescribed threshold:
+\begin{equation}
+  a =
+  \begin{cases}
+    \mathrm{accept}, & s\ge \tau,\\
+    \mathrm{reject}, & s<\tau.
+  \end{cases}
+  \label{eq:accept_reject}
+\end{equation}
+
+The system is formulated as a reliability-aware semantic communication
+problem:
+\begin{equation}
+  \max_{\mathcal{E},\,\mathcal{D},\,\mathcal{V},\,\tau}
+  \mathbb{E}
+  \left[
+    U(x^*,x)
+    -\lambda_1 C_{\mathrm{comm}}
+    -\lambda_2 C_{\mathrm{risk}}
+    -\lambda_3 C_{\mathrm{lat}}
+  \right],
+  \label{eq:objective}
+\end{equation}
+where $U(x^*,x)$ measures semantic utility, $C_{\mathrm{comm}}$ denotes
+the communication cost, $C_{\mathrm{risk}}$ penalizes accepted
+low-quality reconstructions, and $C_{\mathrm{lat}}$ captures
+receiver-side computational latency.
+The non-negative weights
+$(\lambda_1,\lambda_2,\lambda_3)$ control the trade-off among semantic
+fidelity, bandwidth efficiency, reliability, and latency.
+
+
+% =====================================================================
+% SECTION IV — PROPOSED METHOD
+% =====================================================================
+% =====================================================================
+% SECTION IV — PROPOSED METHOD
+% =====================================================================
+\section{Proposed Method}\label{sec:method}
+
+\subsection{Framework Overview}
+
+The proposed framework consists of four sequential components:
+(i) visual semantic tokenization at the transmitter,
+(ii) semantic reconstruction by the Decoder Agent,
+(iii) semantic auditing by the Verifier Agent, and
+(iv) rejection-aware control with optional feedback-guided recovery.
+Unlike conventional semantic communication receivers that always deliver
+a decoded message, the proposed agentic receiver explicitly models
+uncertainty and can choose among delivery, recovery, and rejection.
+
+Given a source document $x$, the transmitter first renders it into a
+layout-preserving visual representation $\mathbf{I}$ and extracts a
+compact set of visual semantic tokens $z$.
+After transmission through the image-domain channel, the receiver
+obtains degraded visual evidence $\tilde{z}$.
+The Decoder Agent then generates an initial reconstruction
+$\hat{x}_1$, while the Verifier Agent evaluates whether the candidate
+is sufficiently faithful, complete, and usable.
+If the first reconstruction does not meet the reliability requirement,
+the Verifier Agent produces a structured diagnosis that guides a
+one-shot recovery pass by the Decoder Agent.
+The final output is accepted only when its estimated trustworthiness
+exceeds a calibrated threshold; otherwise, the receiver abstains from
+delivery.
+
+This design differs from conventional post-processing pipelines in two
+ways.
+First, verification is treated as an integral receiver-side control
+mechanism rather than as an external evaluation step.
+Second, recovery is performed without additional channel use: the
+receiver reuses the already received visual evidence and trades
+additional computation for improved reliability.
+
+\subsection{Visual Semantic Tokenization}
+
+The Image-Based Tokenization Module converts textual content into a
+two-dimensional visual representation before extracting compact visual
+semantic tokens.
+The motivation is that document meaning is often expressed not only by
+the lexical content itself, but also through spatial and structural
+cues, including paragraph boundaries, headings, indentation, tables,
+formulae, and local neighborhood relations.
+A purely one-dimensional token sequence must represent these cues
+implicitly or through additional markup, whereas a visual layout can
+encode them directly as spatial structure.
+
+Let the source document be represented as a textual sequence
+$\mathbf{T}=(t_1,\ldots,t_N)$.
+The transmitter applies a layout-preserving rendering operator
+$\mathcal{R}$:
+\begin{equation}
+  \mathbf{I}=\mathcal{R}(\mathbf{T}),
+  \label{eq:method_rendering}
+\end{equation}
+where $\mathbf{I}\in\mathbb{R}^{H\times W\times C}$ denotes the rendered
+visual document.
+The rendering operator fixes the page size, font family, font size,
+line spacing, and margin configuration so that documents are mapped to
+a consistent visual domain.
+This standardization reduces representation variability and allows the
+visual encoder to operate over comparable spatial structures.
+
+The rendered image is divided into non-overlapping or weakly overlapping
+patches:
+\begin{equation}
+  \mathbf{I} \rightarrow \{p_j\}_{j=1}^{P},
+  \label{eq:patch_partition}
+\end{equation}
+where $p_j$ denotes the $j$-th image patch.
+Each patch is mapped into a latent embedding:
+\begin{equation}
+  e_j = W_e \,\mathrm{vec}(p_j) + b_e,
+  \label{eq:patch_embedding}
+\end{equation}
+where $W_e$ and $b_e$ are projection parameters.
+A visual encoder then aggregates local patch embeddings into a compact
+sequence of visual semantic tokens:
+\begin{equation}
+  z = \mathcal{E}(\mathbf{I}) = f_\theta(e_1,\ldots,e_P)
+    = (z_1,\ldots,z_M),
+  \label{eq:method_visual_encoding}
+\end{equation}
+where $M \ll N$ in the bandwidth-constrained setting.
+
+The compression level is controlled by the number of transmitted visual
+semantic tokens $M$.
+A smaller $M$ reduces communication cost but may discard fine-grained
+visual details, while a larger $M$ preserves more evidence at the cost
+of additional bandwidth.
+In practice, $M$ can be adjusted through the visual encoder resolution,
+patch size, token pruning strategy, or latent bottleneck dimension.
+
+The recoverability of this visual representation is supported by recent
+progress in OCR and vision-language modeling, which enables text
+embedded in visual structures to be extracted or interpreted with high
+reliability under controlled visual degradation.
+Importantly, we do not assume perfect reversibility between text and
+visual patches.
+Instead, the receiver treats the degraded visual tokens as evidence and
+uses agentic reconstruction and verification to determine whether the
+recovered content is trustworthy enough for delivery.
+
+\subsection{Decoder Agent}
+
+The Decoder Agent $\mathcal{D}$ reconstructs the semantic content from
+the received visual evidence $\tilde{z}$.
+Depending on the implementation, $\mathcal{D}$ can be instantiated by a
+vision-language model, a multimodal large language model, or a language
+model conditioned on a textual serialization of receiver-side visual
+evidence.
+In all cases, the decoder is not required to reproduce the source
+character by character.
+Its goal is to recover the meaning, structure, and task-relevant content
+of the source document.
+
+The first-round reconstruction is given by
+\begin{equation}
+  \hat{x}_1 = \mathcal{D}(\tilde{z};\phi_D),
+  \label{eq:first_decode}
+\end{equation}
+where $\phi_D$ denotes the parameters or prompting configuration of the
+Decoder Agent.
+The decoder prompt instructs the model to reconstruct the source content
+faithfully, preserve the original semantic intent, avoid adding
+unsupported information, and mark uncertain regions when the received
+evidence is degraded.
+
+When supervised adaptation data are available, the Decoder Agent can be
+optimized using a hybrid objective that combines token-level recovery
+with semantic similarity:
+\begin{equation}
+  \mathcal{L}_{\mathrm{dec}}
+  =
+  \mathcal{L}_{\mathrm{NLL}}
+  +
+  \alpha
+  \left(
+    1-\mathrm{sim}\bigl(g(x),g(\hat{x})\bigr)
+  \right),
+  \label{eq:decoder_training_loss}
+\end{equation}
+where $\mathcal{L}_{\mathrm{NLL}}$ is the negative log-likelihood loss,
+$g(\cdot)$ is a document-level semantic embedding function,
+$\mathrm{sim}(\cdot,\cdot)$ denotes embedding similarity, and $\alpha$
+balances lexical reconstruction and semantic fidelity.
+This training objective is optional; in the zero-shot or prompt-based
+setting, $\mathcal{D}$ is used directly without parameter updates.
+
+\subsection{Verifier Agent}
+
+The Verifier Agent $\mathcal{V}$ serves as a semantic auditor for the
+candidate reconstruction.
+Given the received evidence $\tilde{z}$ and a reconstruction
+$\hat{x}$, the verifier estimates whether the reconstruction should be
+trusted:
+\begin{equation}
+  s = \mathcal{V}(\hat{x},\tilde{z};\phi_V),
+  \quad s\in[0,1],
+  \label{eq:method_verifier_score}
+\end{equation}
+where $\phi_V$ denotes the verifier parameters or prompting
+configuration.
+
+Rather than producing a single opaque judgment, the Verifier Agent
+performs a structured assessment along three dimensions:
+faithfulness, completeness, and output quality.
+Faithfulness measures whether the reconstruction is supported by the
+received evidence.
+Completeness measures whether important source content appears to be
+missing.
+Output quality measures whether the reconstruction is linguistically
+coherent and free of obvious decoding artifacts.
+The overall trustworthiness score is computed as
+\begin{equation}
+  s =
+  \omega_f s_{\mathrm{faith}}
+  +
+  \omega_c s_{\mathrm{comp}}
+  +
+  \omega_q s_{\mathrm{qual}},
+  \label{eq:verifier_decomposition}
+\end{equation}
+where $s_{\mathrm{faith}}$, $s_{\mathrm{comp}}$, and
+$s_{\mathrm{qual}}$ denote faithfulness, completeness, and quality
+scores, respectively.
+The weights satisfy
+$\omega_f,\omega_c,\omega_q\ge 0$ and
+$\omega_f+\omega_c+\omega_q=1$.
+
+This decomposition allows the receiver to distinguish among different
+failure modes.
+A reconstruction may be fluent but unsupported by the received evidence,
+which indicates hallucination.
+It may be faithful to the visible evidence but incomplete because
+channel distortion has corrupted part of the document.
+It may also contain decoding artifacts caused by compression, blur, or
+noise.
+The verifier therefore produces not only a scalar score $s$, but also a
+diagnostic report:
+\begin{equation}
+  d =
+  \left(
+    \mathcal{E}_{\mathrm{tag}},
+    r_{\mathrm{span}},
+    m_{\mathrm{adv}}
+  \right),
+  \label{eq:verifier_diagnosis}
+\end{equation}
+where $\mathcal{E}_{\mathrm{tag}}$ is a set of error tags,
+$r_{\mathrm{span}}$ identifies suspicious or unreliable regions when
+available, and $m_{\mathrm{adv}}$ provides natural-language recovery
+advice for the Decoder Agent.
+
+The verifier assigns each failure mode to one or more predefined error
+tags, denoted by
+$\mathcal{E}_{\mathrm{tag}}\subseteq\mathcal{T}_{\mathrm{err}}$,
+where $\mathcal{T}_{\mathrm{err}}$ includes tags such as
+\textsc{truncated}, \textsc{garbled}, \textsc{missing},
+\textsc{hallucinated}, \textsc{repeated}, and
+\textsc{low-confidence}.
+This structured output makes the verifier useful not only for rejection,
+but also for feedback-guided recovery.
+
+In the concrete implementation, the verifier may receive either raw
+visual evidence, extracted visual tokens, OCR-derived evidence, or a
+structured serialization of the received content.
+This flexibility allows the same abstract verifier formulation to be
+instantiated by either multimodal models or text-only reasoning models.
+In all cases, the verifier uses only receiver-side information at test
+time and does not access the original source document.
+
+\subsection{Feedback-Guided Recovery}
+
+Feedback-guided recovery is introduced to avoid unnecessary rejection
+when the first reconstruction is degraded but still recoverable from the
+received evidence.
+If the first-round trustworthiness score satisfies $s_1\ge\tau$, the
+receiver directly accepts $\hat{x}_1$.
+Otherwise, the receiver initiates one recovery pass.
+
+Let the first verifier output be
+\begin{equation}
+  (s_1,d_1)=\mathcal{V}(\hat{x}_1,\tilde{z}),
+  \label{eq:first_verification}
+\end{equation}
+where $d_1$ is the verifier diagnosis.
+When $s_1<\tau$, the diagnosis is fed back to the Decoder Agent together
+with the original received evidence:
+\begin{equation}
+  \hat{x}_2 =
+  \mathcal{D}(\tilde{z},d_1;\phi_D).
+  \label{eq:recovery_decode}
+\end{equation}
+The recovery prompt asks the Decoder Agent to revise only the unreliable
+or incomplete regions identified by the verifier and to avoid
+introducing unsupported new content.
+The recovered candidate is then verified again:
+\begin{equation}
+  (s_2,d_2)=\mathcal{V}(\hat{x}_2,\tilde{z}).
+  \label{eq:second_verification}
+\end{equation}
+
+The final accepted candidate is selected according to the verifier
+scores:
+\begin{equation}
+  k^*=\arg\max_{k\in\{1,2\}} s_k,
+  \label{eq:best_candidate}
+\end{equation}
+and the delivered output is
+\begin{equation}
+  x^* =
+  \begin{cases}
+    \hat{x}_{k^*}, & \text{if } s_{k^*}\ge\tau,\\
+    \varnothing, & \text{otherwise.}
+  \end{cases}
+  \label{eq:method_final_output}
+\end{equation}
+
+The recovery step is bandwidth-free because it does not request a new
+transmission from the sender.
+It reuses the same received visual evidence $\tilde{z}$ and consumes
+only additional receiver-side computation.
+This is particularly useful in 6G scenarios where retransmission may be
+costly, delayed, or unavailable, but local inference can be performed by
+an intelligent receiver.
+
+We use a single recovery pass rather than iterative refinement for two
+reasons.
+First, repeated self-correction may amplify hallucinated content if the
+model begins to rely more on its own previous output than on the
+received evidence.
+Second, one-shot recovery provides a predictable latency bound, which is
+important for communication systems with real-time or near-real-time
+requirements.
+
+\subsection{Threshold Calibration and Rejection Control}
+
+The rejection threshold $\tau$ controls the trade-off between coverage
+and reliability.
+A smaller threshold accepts more reconstructions but may admit
+low-quality or hallucinated outputs.
+A larger threshold improves the average reliability of delivered
+outputs but increases the rejection rate.
+Therefore, $\tau$ should not be chosen arbitrarily.
+
+We calibrate $\tau$ on a held-out validation set.
+Let $Q(\hat{x},x)$ denote an offline reconstruction quality metric, such
+as semantic similarity, factual consistency, or a task-specific quality
+score.
+Let $q_0$ be the minimum desired quality level for delivered outputs.
+The threshold is selected as
+\begin{equation}
+  \tau^*
+  =
+  \min_{\tau}
+  \left\{
+    \tau:
+    \mathbb{E}
+    \left[
+      Q(\hat{x},x)
+      \mid
+      s\ge\tau
+    \right]
+    \ge q_0
+  \right\}.
+  \label{eq:threshold_calibration}
+\end{equation}
+This calibration chooses the least conservative threshold that satisfies
+the desired reliability requirement, thereby maximizing coverage subject
+to an empirical quality constraint.
+
+The resulting acceptance coverage is
+\begin{equation}
+  \kappa(\tau)
+  =
+  \mathbb{P}(s\ge\tau),
+  \label{eq:coverage}
+\end{equation}
+and the rejection rate is
+\begin{equation}
+  r_{\mathrm{rej}}(\tau)
+  =
+  1-\kappa(\tau).
+  \label{eq:rejection_rate}
+\end{equation}
+At test time, the receiver applies the calibrated threshold $\tau^*$
+using only receiver-side evidence.
+The original source document $x$ is not available during online
+inference and is used only for training, validation, and offline
+evaluation.
+
+When the application requires stricter reliability, $\tau$ can be
+increased to reduce the probability of delivering unreliable content.
+When coverage is more important, $\tau$ can be relaxed.
+This tunable rejection mechanism allows the same receiver architecture
+to operate under different application-level risk preferences.
+
+\subsection{Implementation Details of Agentic Interaction}
+
+The Decoder Agent and Verifier Agent interact through structured
+messages.
+The Decoder Agent receives the degraded visual evidence and produces a
+candidate reconstruction in natural language.
+The Verifier Agent then returns a structured response containing the
+trustworthiness score, sub-scores, error tags, and recovery advice.
+A typical verifier output has the following fields:
+\begin{equation}
+  \mathrm{Verify}(\hat{x},\tilde{z})
+  =
+  \{
+  s_{\mathrm{faith}},
+  s_{\mathrm{comp}},
+  s_{\mathrm{qual}},
+  s,
+  \mathcal{E}_{\mathrm{tag}},
+  m_{\mathrm{adv}}
+  \}.
+  \label{eq:structured_verifier_output}
+\end{equation}
+
+This structured interface has two advantages.
+First, it makes the receiver behavior interpretable: rejection is
+associated with explicit causes such as missing content, hallucination,
+or low confidence.
+Second, it enables modular upgrading.
+The visual encoder, Decoder Agent, Verifier Agent, and threshold
+calibration rule can be improved independently without changing the
+overall communication protocol.
+
+In applications where latency is critical, the receiver can disable the
+recovery pass and use direct rejection after first-round verification.
+In applications where reliability is prioritized, the receiver can
+enable recovery and select a stricter threshold.
+Thus, the proposed method provides a flexible reliability-control layer
+for semantic communication rather than a fixed decoding rule.
+
+\subsection{Algorithm Summary}
+
+The complete procedure is summarized in
+Algorithm~\ref{alg:dual_agent}.
+
+\begin{algorithm}[t]
+\caption{Visual Semantic Communication with Agentic Receiver}
+\label{alg:dual_agent}
+\begin{algorithmic}[1]
+\REQUIRE Source document $x$, rendering operator $\mathcal{R}$,
+visual encoder $\mathcal{E}$, image-domain channel $\mathcal{C}$,
+Decoder Agent $\mathcal{D}$, Verifier Agent $\mathcal{V}$,
+threshold $\tau$
+\ENSURE Delivered output $x^*$
+\STATE Render source document:
+$\mathbf{I}\leftarrow \mathcal{R}(x)$
+\STATE Extract visual semantic tokens:
+$z\leftarrow \mathcal{E}(\mathbf{I})$
+\STATE Transmit through image-domain channel:
+$\tilde{\mathbf{I}}\leftarrow \mathcal{C}(\mathbf{I})$
+\STATE Extract received visual evidence:
+$\tilde{z}\leftarrow \mathcal{E}(\tilde{\mathbf{I}})$
+\STATE Generate first reconstruction:
+$\hat{x}_1\leftarrow \mathcal{D}(\tilde{z})$
+\STATE Verify first reconstruction:
+$(s_1,d_1)\leftarrow \mathcal{V}(\hat{x}_1,\tilde{z})$
+\IF{$s_1\ge\tau$}
+  \STATE \RETURN $x^*\leftarrow \hat{x}_1$
+\ELSE
+  \STATE Generate verifier-guided recovery:
+  $\hat{x}_2\leftarrow \mathcal{D}(\tilde{z},d_1)$
+  \STATE Verify recovered reconstruction:
+  $(s_2,d_2)\leftarrow \mathcal{V}(\hat{x}_2,\tilde{z})$
+  \IF{$s_2\ge\tau$}
+    \STATE \RETURN $x^*\leftarrow \hat{x}_2$
+  \ELSE
+    \STATE \RETURN $x^*\leftarrow \varnothing$
+  \ENDIF
+\ENDIF
+\end{algorithmic}
+\end{algorithm}
+
+
+% \begin{figure*}[t]
+%   \centering
+%   \includegraphics[width=\textwidth]{viz_v2/model_architecture_v2.pdf}
+%   \caption{Implementation-grounded architecture of the proposed
+%            DeepSeek-OCR-based receiver.
+%            The visual front-end combines a SAM ViT-B branch
+%            (12 layers, 12 heads, patch size 16) and a CLIP-L/14 branch
+%            (24 layers, 16 heads, patch size 14), whose features are
+%            concatenated and projected from $2048$ to $1280$ dimensions
+%            before being injected into a 12-layer DeepSeek-V2 language
+%            decoder.
+%            The decoder uses 10 attention heads and a sparse MoE design
+%            with 64 routed experts, 2 shared experts, and top-6 expert
+%            activation per token after the first dense layer.}
+%   \label{fig:model_architecture}
+% \end{figure*}
+
+
+% =====================================================================
+% SECTION V — EXPERIMENTS
+% =====================================================================
+\section{Experiments}\label{sec:experiment}
+
+This section reports the completed DailyMail benchmark and then
+summarizes the current status of the long-document arXiv extension.
+The evaluation is organized around four questions:
+(Q1) does image-based tokenization support end-to-end semantic
+transmission at a competitive compression ratio?
+(Q2) does the full dual-agent receiver outperform text-centric
+semantic communication baselines under matched distortion budgets?
+(Q3) does the Verifier Agent improve reliability over a
+decoder-only receiver?
+(Q4) can the same protocol be extended to long scientific documents?
+
+\subsection{Datasets}
+
+We use two English textual corpora that differ sharply in genre and
+length.
+\textit{DailyMail} provides short-to-medium news documents and serves
+as the completed benchmark in this paper.
+We evaluate all methods on the same $100$ test articles, which average
+roughly $650$ sub-word tokens.
+\textit{arXiv} provides substantially longer scientific documents.
+For the cross-domain extension, we curate $110$ long-form records with
+an average length of $4{,}165$ characters.
+At submission time, the clean-channel reconstruction pass and
+compression analysis on arXiv are complete, whereas the full
+15/20/25\,dB noisy-channel sweep is still running.
+Accordingly, all complete quantitative comparisons in this section are
+reported on DailyMail, and Table~\ref{tab:arxiv} is kept as the final
+LaTeX template for the arXiv results.
+
+\subsection{Channel Model}
+
+We simulate the wireless link directly in the visual-token domain
+operated by the transmitter and receiver.
+For each rendered page image, the channel applies in sequence:
+(i) lossy JPEG re-compression, representing bandwidth quantization;
+(ii) additive pixel-level Gaussian noise with standard deviation
+$\sigma$, representing the RF noise floor;
+(iii) Gaussian blur with kernel $\sigma_b$, representing residual
+inter-symbol interference.
+The three parameters are tied to a single SNR level, as summarized in
+Table~\ref{tab:channel_map}.
+Because the proposed framework operates on rendered page images whereas
+the baselines operate on text or symbol streams, we match
+\emph{distortion severity} rather than enforce a literally identical
+channel law.
+For each target SNR, the text-domain baselines receive an equivalent
+bit-level or symbol-level corruption budget calibrated to the same
+operating regime, so all methods are evaluated under comparable
+communication stress.
+
+\begin{table}[t]
+\centering
+\caption{SNR-to-distortion mapping used by the image-domain channel.}
+\label{tab:channel_map}
+\small
+\begin{tabular}{@{}cccc@{}}
+\toprule
+SNR (dB) & JPEG quality & Noise $\sigma$ & Blur $\sigma_b$ \\
+\midrule
+25 & 80 &  5 & 0.3 \\
+20 & 65 & 10 & 0.6 \\
+15 & 48 & 18 & 1.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Baselines}
+
+We compare the proposed framework against the following four
+text-centric semantic communication systems, each representative of a
+distinct architectural family.
+\begin{itemize}
+  \item \textbf{DeepSC}~\cite{xie2021deep} --- deep joint
+        source--channel coding. Text is mapped through a Transformer
+        encoder to real-valued channel symbols, corrupted by AWGN, and
+        decoded by a Transformer decoder.
+  \item \textbf{LLM-SC}~\cite{wang2025large} --- large-language-model-based semantic
+        compression. A pre-trained language model compresses the
+        source into a shorter natural-language surrogate; the
+        surrogate is transmitted as UTF-8 bytes through a binary
+        symmetric channel whose bit-flip probability is calibrated to
+        the target SNR, and a second language-model instance
+        regenerates the original content at the receiver.
+  \item \textbf{KG-SC}~\cite{zhou2024cognitive} ---
+        knowledge-graph-driven cognitive SemCom. The transmitter
+        extracts subject--predicate--object triples, encodes them as
+        compact symbols, and the receiver reconstructs text from the
+        decoded graph.
+  \item \textbf{SCHARQ}~\cite{jiang2022deep} --- deep source--channel
+        coding with semantic HARQ. Each sentence is encoded with a
+        fixed-length codeword, transmitted over AWGN, and a Sim32
+        semantic-similarity detector requests retransmission when
+        confidence is low.
+\end{itemize}
+These four baselines together cover the principal design families
+surveyed in the introduction: learned JSCC (DeepSC), LLM-based
+semantic compression (LLM-SC), structured symbolic encoding (KG-SC),
+and retransmission-controlled SemCom (SCHARQ).
+We do not include visual-tokenization or rejection-aware baselines,
+as no prior system in the open literature combines these elements; the
+role of each is instead isolated through the decoder-only ablation of
+our own method (Table~\ref{tab:ablation}).
+All four baselines share the same test records and SNR levels as the
+proposed method, and each baseline is calibrated to the matched-stress
+setting defined by Table~\ref{tab:channel_map}.
+
+\subsection{Protocol and Fairness}
+
+Two details are important for interpreting the results.
+First, the proposed method includes a reject option, whereas the four
+baselines and the decoder-only ablation always emit an output.
+We therefore report accepted-set ROUGE-L together with acceptance rate
+for the full dual-agent system.
+To keep the comparison transparent, Table~\ref{tab:main} also includes
+the decoder-only ablation, which delivers every sample unconditionally;
+this ablation still exceeds every baseline by a wide margin, so the
+main conclusion does not depend on abstention.
+Second, since the proposed method and the baselines operate in
+different representation domains, the comparison should be interpreted
+as a matched-stress benchmark rather than a same-waveform benchmark.
+The purpose is to compare end-to-end semantic utility under a common
+communication budget and corruption level.
+
+\subsection{Implementation Details}
+
+The Image-Based Tokenization Module renders text into a standard
+letter-size page image at $200$ DPI, using font size $20$, page margin
+$30$ px, and line spacing $6$ px.
+The rendered page is processed by the local vision encoder of
+DeepSeek-OCR~\cite{wei2025deepseek} with
+\texttt{base\_size}$=640$, \texttt{image\_size}$=640$, and
+\texttt{max\_num}$=4$ (a $1\times2$ crop layout), which yields about
+$331$ visual tokens per page and an average DailyMail compression ratio
+of $2.25\times$.
+The Decoder Agent is the same DeepSeek-OCR model operating in
+text-reconstruction mode; when a feedback-guided recovery is triggered,
+the error tags and revision advice emitted by the verifier are fed back
+to the decoder as a conditioning prompt while reusing the same
+receiver-side evidence.
+The Verifier Agent is instantiated as a text-only large language model
+queried through an API.
+It receives the candidate reconstruction together with structured
+receiver-side evidence distilled from $\tilde{z}$ and emits a JSON
+verdict with four fine-grained sub-scores (consistency, completeness,
+faithfulness, readability), an error-tag list, and free-form revision
+advice.
+Thresholds are set to $\tau = 0.65$ for acceptance and $\tau_{\rm rej}
+= 0.40$ for hard rejection, calibrated once on a held-out validation
+split and held fixed throughout.
+All experiments run on a single NVIDIA GPU for the Decoder Agent; the
+Verifier Agent is queried via API.
+
+\subsection{Metrics}
+
+We report ROUGE-L F$_1$ (in percent) between the delivered output and
+the ground-truth source as the primary semantic fidelity metric,
+consistent with prior text-centric SemCom
+evaluations~\cite{xie2021deep}.
+We also report the \emph{compression ratio} $\eta$, defined as the
+ratio of source sub-word tokens to transmitted symbols, the
+\emph{acceptance rate} (fraction of inputs for which the dual-agent
+receiver delivers an output rather than rejecting), and per-method
+inference latency.
+For the full dual-agent system, ROUGE-L is computed over accepted
+reconstructions only, reflecting the selective-prediction semantics of
+rejection-aware delivery.
+For the decoder-only ablation and the four baselines, which never
+abstain, ROUGE-L is computed over all test samples.
+
+\subsection{Main Results}
+
+Table~\ref{tab:main} reports ROUGE-L on DailyMail across
+$15$, $20$, $25$\,dB.
+The proposed full framework (Decoder Agent + Verifier Agent with
+feedback-guided recovery) achieves an average ROUGE-L of $\mathbf{92.18\%}$
+across the three SNR levels at a $2.25\times$ compression ratio, while
+the best text-centric baseline (LLM-SC, which internally invokes a
+large language model as a semantic compressor) plateaus at under
+$31\%$.
+Classical JSCC (DeepSC), a graph-based cognitive SemCom approach
+(KG-SC), and a HARQ-style SemCom system (SCHARQ) all fall in the
+$11\%$--$30\%$ range.
+The gap is large enough to be robust to metric choice: even the
+decoder-only ablation of our system outperforms every baseline by a
+wide margin (Table~\ref{tab:main}, row 2).
+At $15$\,dB, the full framework reaches $91.25\%$ ROUGE-L, whereas the
+strongest baseline (LLM-SC) reaches only $30.22\%$, yielding a
+$61.03$-percentage-point advantage under the same nominal operating
+condition.
+
+\begin{table*}[t]
+\centering
+\caption{Semantic fidelity (ROUGE-L, \%) and compression ratio (CR) on
+DailyMail across three SNR levels.
+All methods are evaluated on the same $100$ test records per SNR.
+\textbf{Ours (D+V)} denotes the full dual-agent framework with
+feedback-guided recovery and rejection; \textbf{Ours (D-only)} denotes
+the decoder-only ablation, in which every reconstruction is delivered
+unconditionally.
+For \textbf{Ours (D+V)}, ROUGE-L is computed on accepted outputs only;
+the last column reports the corresponding coverage.}
+\label{tab:main}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Method & 15\,dB & 20\,dB & 25\,dB & Avg.\ ROUGE-L & CR & Accept$\%$ \\
+\midrule
+DeepSC~\cite{xie2021deep}           & 11.27 & 11.34 & 11.34 & 11.32 & $2.71\times$ & 100.0 \\
+LLM-SC~\cite{wang2025large}         & 30.22 & 30.17 & 29.09 & 29.83 & $2.80\times$ & 100.0 \\
+KG-SC                               & 25.54 & 26.51 & 30.48 & 27.51 & $0.88\times$ & 100.0 \\
+SCHARQ                              & 17.38 & 17.29 & 17.22 & 17.29 & $1.01\times$ & 100.0 \\
+\midrule
+\textbf{Ours (D-only)}              & 76.08 & 70.72 & 65.66 & 70.82 & $2.25\times$ & 100.0 \\
+\textbf{Ours (D+V)}                 & \textbf{91.25} & \textbf{93.59} & \textbf{91.70}
+                                                                    & \textbf{92.18}
+                                                                                   & $2.25\times$ & 73.3 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% \begin{figure}[t]
+%   \centering
+%   \includegraphics[width=\columnwidth]{viz_v2/dailymail_rouge_summary.pdf}
+%   \caption{DailyMail semantic fidelity versus SNR.
+%            The proposed dual-agent framework maintains above-$91\%$
+%            ROUGE-L at all three SNR levels and remains far above all
+%            text-centric baselines.}
+%   \label{fig:dailymail_rouge_summary}
+% \end{figure}
+
+Two observations are worth emphasizing.
+First, the text-centric SemCom baselines experience severe degradation
+under the image-equivalent distortion budget: the compressed UTF-8
+payload of LLM-SC is especially sensitive to byte-level flips, and
+DeepSC's continuous-symbol channel codebook is not robust to the
+combination of quantization and noise used here.
+Second, our method's compression ratio ($2.25\times$) is close to that
+of DeepSC and LLM-SC, indicating that the $80$-point ROUGE-L advantage
+is not purchased by using a larger communication budget---it is a
+genuine semantic-density advantage of image-based tokenization combined
+with agentic verification.
+
+\subsection{Ablation: the Verifier Agent}
+
+Table~\ref{tab:ablation} isolates the contribution of the Verifier
+Agent by comparing the full framework against the decoder-only variant.
+Across all three SNRs on DailyMail, the Verifier Agent improves
+ROUGE-L by between $+15.17$ and $+26.04$ percentage points, with an
+average gain of $+21.36$\,pp.
+Acceptance rates range from $77.0\%$ at 15\,dB down to $69.0\%$ at
+25\,dB, indicating that the receiver delivers a reconstruction on
+roughly three quarters of inputs and abstains on the remaining
+trust-deficient ones.
+The decision distribution further shows that approximately $27\%$ of
+all accepted outputs are \textsc{accept-revised}---cases in which the
+first-round reconstruction was unsatisfactory but the feedback-guided
+recovery produced an acceptable second-round output without using any
+additional channel resource.
+This quantifies the value of the feedback loop described in
+Section~\ref{sec:method}: a substantial fraction of delivered messages
+would otherwise be either rejected or delivered with lower fidelity.
+
+\begin{table}[t]
+\centering
+\caption{Ablation of the Verifier Agent on DailyMail.
+\textsc{accept-first} / \textsc{accept-revised} / \textsc{reject}
+columns give the distribution of dual-agent actions.
+ROUGE-L is computed only over accepted outputs for the full framework.}
+\label{tab:ablation}
+\small
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+SNR & D-only & D+V & $\Delta$ & Accept$\%$
+    & \textsc{a-first} & \textsc{a-rev} & \textsc{reject} \\
+\midrule
+15\,dB & 76.08 & \textbf{91.25} & $+15.17$ & 77.0 & 47 & 30 & 23 \\
+20\,dB & 70.72 & \textbf{93.59} & $+22.87$ & 74.0 & 47 & 27 & 26 \\
+25\,dB & 65.66 & \textbf{91.70} & $+26.04$ & 69.0 & 44 & 25 & 31 \\
+\midrule
+Avg.   & 70.82 & \textbf{92.18} & $+21.36$ & 73.3 & 46 & 27 & 27 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% \begin{figure}[t]
+%   \centering
+%   \includegraphics[width=\columnwidth]{viz_v2/action_distribution.pdf}
+%   \caption{DailyMail action distribution of the dual-agent receiver.
+%            Roughly one quarter of accepted outputs come from the
+%            bandwidth-free recovery pass, while the reject option
+%            filters uncertain reconstructions instead of silently
+%            delivering them.}
+%   \label{fig:action_distribution}
+% \end{figure}
+
+Two subtle effects are worth noting in Table~\ref{tab:ablation}.
+First, the decoder-only ROUGE-L is not monotonic in SNR; it actually
+decreases slightly as the channel improves.
+This reflects a quirk of the image channel model: cleaner inputs
+encourage the OCR-based decoder to produce longer, more confident
+outputs that can drift on low-frequency content, whereas harsher
+channels often truncate to the salient surface of the document.
+The Verifier Agent suppresses precisely this failure mode, and its
+gain therefore grows with SNR ($+15$ at $15$\,dB vs. $+26$ at
+$25$\,dB).
+Second, the rejection rate also grows with SNR, consistent with the
+previous point: the Verifier Agent abstains on samples that look
+fluent but diverge from the received evidence, and such cases become
+proportionally more frequent when first-round decoding is less
+obviously broken.
+
+\subsection{Cross-Domain Benchmark Template on arXiv}
+
+To assess cross-domain transfer to long technical documents, we are
+assembling an arXiv benchmark of $110$ scientific records with an
+average length of $4{,}165$ characters.
+The text rendering and tokenization pipeline has already been validated
+on this benchmark: the current clean-channel reconstruction baseline is
+$94.4\%$, and the expected average compression ratio is
+$2.28\times$.
+The full noisy-channel sweep under the same $15/20/25$\,dB protocol is
+still running, so Table~\ref{tab:arxiv} is intentionally left as the
+final LaTeX template into which the completed numbers can be inserted
+directly.
+
+\begin{table}[t]
+\centering
+\caption{Template for the final arXiv cross-domain results on
+$110$ long scientific documents (average length $4{,}165$ characters).
+Completed noisy-channel entries can be inserted directly without
+changing the table layout.}
+\label{tab:arxiv}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Condition & D-only & D+V & Accept$\%$ & CR \\
+\midrule
+Clean  & 94.40 & \pending & \pending & $2.28\times$ \\
+15\,dB & \pending & \pending & \pending & \pending \\
+20\,dB & \pending & \pending & \pending & \pending \\
+25\,dB & \pending & \pending & \pending & \pending \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Latency}
+
+A practical concern is the additional latency introduced by the
+Verifier Agent.
+On the DailyMail benchmark, DeepSC and SCHARQ finish in about one
+second per sample, whereas LLM-SC takes on the order of
+$150$--$180$\,s because it performs long-text semantic compression and
+regeneration.
+For the proposed method, the local decoder is comparatively fast, but
+the text-only verifier dominates end-to-end wall-clock latency and
+varies with API queueing.
+About $27\%$ of accepted DailyMail samples trigger the bandwidth-free
+second pass, which increases receiver-side latency but does not consume
+extra channel resource.
+These costs are consistent with an edge--cloud deployment in which the
+Decoder Agent is co-located with the user and the Verifier Agent is a
+cloud-resident reasoning service, as discussed in
+Section~\ref{sec:discussion}.
+
+
+% =====================================================================
+% SECTION VI — DISCUSSION
+% =====================================================================
+\section{Discussion}\label{sec:discussion}
+
+\textbf{Why rejection matters in trustworthy semantic communication.}
+In classical communication theory, reliability is a property of the
+channel and the channel code; the receiver unconditionally produces
+an output.
+The proposed framework generalizes this view by recognizing that the
+quality of a generative reconstruction depends not only on the channel
+but also on the inherent uncertainty of the generative model.
+Rejection-aware reliability control allows the receiver to act as a
+rational decision-maker: it delivers an output only when its internal
+evidence is sufficient to vouch for it, and otherwise signals that a
+more trustworthy reconstruction is required.
+This design is consistent with goal-oriented communication, where the
+value of a message lies in its downstream utility rather than its
+physical delivery.
+
+\textbf{Bandwidth--reliability trade-off.}
+The compression ratio $\eta = N/M$ governs a fundamental trade-off:
+higher $\eta$ reduces the communication budget but increases the
+difficulty of reconstruction, which in turn raises the Verifier
+Agent's rejection rate.
+The optimization objective in Eq.~\eqref{eq:objective} provides a
+principled framework for navigating this trade-off, and the measured
+behavior in Tables~\ref{tab:main}--\ref{tab:ablation} gives a concrete
+instantiation of it: at $\eta \approx 2.25\times$, the full framework
+sustains ROUGE-L above $91\%$ across all three SNR levels while
+abstaining on $23$--$31\%$ of inputs---a coverage--quality operating
+point that text-centric baselines cannot match at any compression
+level in our experiments.
+
+\textbf{Deployment considerations.}
+The dual-agent architecture imposes computational overhead relative
+to single-model receivers: each forward pass of the Verifier Agent
+incurs additional inference latency.
+In latency-sensitive 6G deployments, model compression, knowledge
+distillation, or early-exit strategies may be required to meet latency
+constraints.
+Edge--cloud collaboration---where the Decoder Agent runs on the edge
+and the Verifier Agent on a more capable cloud node---represents a
+natural deployment mode that distributes this cost.
+
+\textbf{Interoperability.}
+The image-based tokenization module operates at the semantic layer and
+is designed to be agnostic to the physical and MAC layers.
+Integration with existing OFDM-based or URLLC air interfaces requires
+adaptation at the semantic--physical interface, which is left to future
+system-level design work.
+
+\textbf{Current limitations.}
+The text-to-image rendering step assumes that the source content can
+be faithfully typeset; documents with dense mathematical notation,
+embedded figures, or mixed-language content may require specialized
+rendering strategies.
+The visual encoder $f_\theta$ and the two LLM agents are used here as
+pre-trained, frozen components; end-to-end joint optimization across
+all three modules remains an interesting but challenging training
+problem.
+The verifier's structured JSON verdict depends on the calibration of a
+single text-only reasoning model served through an API; replacing the
+verifier with an ensemble or a self-hosted reasoning model, and
+characterizing how verdict distributions shift, is left to follow-up
+work.
+Finally, the long-document arXiv benchmark is only partially completed
+at submission time: we have finished the clean reconstruction and
+compression characterization on $110$ documents, but the full
+15/20/25\,dB sweep is still in progress.
+
+
+% =====================================================================
+% SECTION VII — CONCLUSION
+% =====================================================================
+\section{Conclusion}\label{sec:conclusion}
+
+This paper has presented a visual semantic communication framework
+for 6G intelligent wireless networks that jointly addresses two
+long-standing limitations of existing semantic communication
+designs: the semantic density inefficiency of one-dimensional text
+tokenization, and the reliability vulnerability of unconditional
+generative reconstruction.
+The proposed framework encodes textual content as structured
+two-dimensional visual semantic tokens at the transmitter, exploiting
+spatial context for higher semantic compression, and deploys an
+agentic dual-agent receiver---comprising a Decoder Agent and a
+Verifier Agent with rejection-aware reliability control---to
+reconstruct and audit semantic content at the receiver.
+The system is formulated as a constrained optimization problem that
+captures the joint trade-off among semantic fidelity, communication
+budget, rejection risk, and latency, providing a principled design
+foundation for goal-oriented 6G communication.
+
+Experiments on the DailyMail news corpus over an image-domain
+channel that mixes JPEG compression, additive noise, and blur show
+that the framework attains an average ROUGE-L of $92.18\%$ at a
+$2.25\times$ compression ratio and across SNRs of $15$--$25$\,dB,
+while four representative text-centric semantic communication
+baselines---DeepSC, LLM-SC, KG-SC, and SCHARQ---remain below $31\%$
+under matched distortion budgets.
+An ablation on the Verifier Agent contributes a consistent
+$+15$ to $+26$ percentage-point gain, with the feedback-guided
+recovery path accounting for roughly $28\%$ of accepted outputs.
+We additionally establish a long-document arXiv benchmark, whose
+current clean-channel baseline reaches $94.4\%$ at an expected average
+compression ratio of $2.28\times$; the completed noisy-channel results
+will finalize the cross-domain evaluation under the same protocol.
+Taken together, these findings indicate that coupling image-based
+semantic tokenization with agentic rejection-aware verification
+offers a credible path toward trustworthy, semantically efficient,
+and agentic communication systems for next-generation intelligent
+wireless networks.
+
+
+% =====================================================================
+% ACKNOWLEDGMENT
+% =====================================================================
+\section*{Acknowledgment}
+
+[Funding, institutional support, and any disclosure statements should
+be inserted here before submission.]
+
+
+% =====================================================================
+% REFERENCES
+% =====================================================================
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

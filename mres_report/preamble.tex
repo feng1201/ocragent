@@ -1,0 +1,99 @@
+% preamble.tex - All packages and technical settings
+\documentclass[12pt, a4paper, oneside]{report}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{amsfonts}
+\newtheorem{theorem}{Theorem}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{titlesec} 
+\usepackage{tocloft}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{siunitx}
+\usepackage{float}
+\usepackage{appendix}
+\usepackage[natbib, style=apa]{biblatex} 
+\addbibresource{references.bib}
+\usepackage{hyperref}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{enumitem}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{amsmath}
+
+% Heading formatting
+\titleformat{\chapter}[block]
+    {\normalfont\fontsize{15}{18}\bfseries\fontfamily{ptm}\selectfont}
+    {\thechapter.\hspace{0.5em}}
+    {0pt}
+    {}                                
+
+\titleformat{name=\chapter,numberless}[block]
+    {\normalfont\fontsize{15}{18}\bfseries\fontfamily{ptm}\selectfont}
+    {}
+    {0pt}
+    {}  
+
+\titleformat{\section}
+    {\normalfont\fontsize{14}{17}\bfseries\fontfamily{ptm}\selectfont}
+    {\thesection}
+    {1em}
+    {}
+
+\titleformat{\subsection}
+    {\normalfont\fontsize{13}{16}\bfseries\fontfamily{ptm}\selectfont}
+    {\thesubsection}
+    {1em}
+    {}
+
+% Page layout
+\geometry{
+    left=1in,
+    right=1in,
+    top=1in,
+    bottom=1in,
+    includeheadfoot
+}
+
+% Font settings
+\usepackage{times}
+\renewcommand{\familydefault}{\rmdefault}
+\onehalfspacing
+
+% Table of Contents formatting
+\renewcommand{\cfttoctitlefont}{\fontsize{15}{18}\selectfont\bfseries\fontfamily{ptm}\selectfont}
+\renewcommand{\cftchapfont}{\normalfont\bfseries}
+\renewcommand{\cftchappagefont}{\normalfont}
+\setcounter{tocdepth}{2}
+\renewcommand{\contentsname}{\fontsize{15}{18}\bfseries\fontfamily{ptm}\selectfont Table of Contents}
+\renewcommand{\cftchapaftersnum}{.}
+\renewcommand{\cftchapnumwidth}{2.5em}
+
+\makeatletter
+\renewcommand\tableofcontents{%
+    \chapter*{\contentsname
+        \@mkboth{%
+           \MakeUppercase\contentsname}{\MakeUppercase\contentsname}}%
+    \@starttoc{toc}%
+}
+\makeatother
+
+% Page numbering
+\pagestyle{plain}
+\numberwithin{equation}{chapter}
+
+% Hyperref
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    filecolor=blue,
+    urlcolor=blue,
+    pdftitle={Your Dissertation Title},
+    pdfauthor={Your Name}
+}

@@ -1,0 +1,31 @@
+.venv/
+.DS_Store
+__pycache__/
+*.pyc
+.env
+.idea/
+.vscode/
+*.log
+coverage/
+dist/
+build/
+*.egg-info/
+node_modules/
+.ipynb_checkpoints/
+.cache/
+
+# Model weights / checkpoints
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.ckpt
+DeepSeek-OCR/model-*.safetensors
+baseline/checkpoints/
+
+# Large archives / raw datasets
+OCR_archive.tar.gz
+*.tar.gz
+*.tgz
+dataset/cnn/*.tgz
+dataset_builder/data/raw/
